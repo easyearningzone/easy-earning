@@ -6,15 +6,16 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   // Dynamically discover all root and admin html entry points
-  const rootHtml = fs.readdirSync(__dirname)
+  const rootDir = import.meta.dirname;
+  const rootHtml = fs.readdirSync(rootDir)
     .filter(file => file.endsWith('.html'))
     .reduce((acc, file) => {
       const name = file.replace('.html', '');
-      acc[name] = path.resolve(__dirname, file);
+      acc[name] = path.resolve(rootDir, file);
       return acc;
     }, {} as Record<string, string>);
 
-  const adminDir = path.resolve(__dirname, 'admin');
+  const adminDir = path.resolve(rootDir, 'admin');
   const adminHtml = fs.existsSync(adminDir)
     ? fs.readdirSync(adminDir)
         .filter(file => file.endsWith('.html'))
@@ -29,7 +30,7 @@ export default defineConfig(() => {
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(rootDir, '.'),
       },
     },
     build: {
@@ -39,6 +40,9 @@ export default defineConfig(() => {
           ...adminHtml,
         },
       },
+    },
+    preview: {
+      allowedHosts: true as const,
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
