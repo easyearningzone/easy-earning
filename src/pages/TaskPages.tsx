@@ -19,26 +19,48 @@ export const MicroJobsPage: React.FC = () => {
 
   return (
     <div className="space-y-4 pb-6 max-w-2xl mx-auto">
-      {/* Top Action Card: Work History (Matches reference screenshot) */}
-      <a
-        href="/my-tasks.html"
-        className="flex items-center justify-between gap-3.5 p-4 rounded-[24px] bg-white border border-slate-200/80 shadow-sm hover:border-blue-300 hover:shadow-md transition-all active:scale-[0.99]"
-      >
-        <div className="flex items-center gap-3.5 min-w-0">
-          <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#1d4ed8] flex items-center justify-center text-xl shrink-0">
-            <i className="fa-solid fa-clock-rotate-left"></i>
+      {/* Top Action Cards: Work History & Post a New Job */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <a
+          href="/my-tasks.html"
+          className="flex items-center justify-between gap-3 p-4 rounded-[22px] bg-white border border-slate-200/80 shadow-sm hover:border-blue-300 hover:shadow-md transition-all active:scale-[0.99]"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-11 h-11 rounded-2xl bg-blue-50 text-[#1d4ed8] flex items-center justify-center text-lg shrink-0">
+              <i className="fa-solid fa-clock-rotate-left"></i>
+            </div>
+            <div className="min-w-0">
+              <h2 className="text-[15px] font-extrabold text-slate-900 leading-snug">
+                কাজের ইতিহাস
+              </h2>
+              <p className="text-[11px] text-slate-500 font-medium mt-0.5 truncate">
+                আপনার জমা দেওয়া কাজগুলো দেখুন
+              </p>
+            </div>
           </div>
-          <div className="min-w-0">
-            <h2 className="text-[16px] font-extrabold text-slate-900 leading-snug">
-              কাজের ইতিহাস
-            </h2>
-            <p className="text-xs text-slate-500 font-medium mt-0.5 truncate">
-              আপনার জমা দেওয়া কাজগুলো দেখুন
-            </p>
+          <i className="fa-solid fa-chevron-right text-slate-400 text-xs shrink-0"></i>
+        </a>
+
+        <a
+          href="/job-post.html"
+          className="flex items-center justify-between gap-3 p-4 rounded-[22px] bg-gradient-to-r from-[#1e3a8a] to-[#1d4ed8] text-white shadow-sm hover:shadow-md transition-all active:scale-[0.99]"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-11 h-11 rounded-2xl bg-white/15 text-white flex items-center justify-center text-lg shrink-0">
+              <i className="fa-solid fa-circle-plus"></i>
+            </div>
+            <div className="min-w-0">
+              <h2 className="text-[15px] font-extrabold text-white leading-snug">
+                নতুন কাজ পোস্ট
+              </h2>
+              <p className="text-[11px] text-blue-100 font-medium mt-0.5 truncate">
+                নিজের অফার বা কাজ যোগ করুন
+              </p>
+            </div>
           </div>
-        </div>
-        <i className="fa-solid fa-chevron-right text-slate-400 text-sm shrink-0 pr-1"></i>
-      </a>
+          <i className="fa-solid fa-chevron-right text-blue-200 text-xs shrink-0"></i>
+        </a>
+      </div>
 
       {/* Compact Lock Banner if unverified */}
       {!isVerified && (

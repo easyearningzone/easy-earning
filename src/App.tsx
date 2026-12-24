@@ -29,10 +29,10 @@ import {
   MobileRechargePage,
   DriveOffersPage,
   TypingJobsPage,
-  QuizPage,
   BonusPage,
   LeaderboardPage
 } from './pages/ProjectPages';
+import { QuizJobPage } from './pages/QuizJobPage';
 import {
   ProfilePage,
   EditProfilePage,
@@ -40,15 +40,17 @@ import {
   NotificationsPage,
   AnnouncementsPage,
   ReferralPage,
-  NetworkPage,
   SupportPage,
   SettingsPage,
   PrivacyPolicyPage,
   TermsPage
 } from './pages/UserAccountPages';
+import { NetworkPage } from './pages/NetworkPage';
 import { GmailMarketingPage, GmailHistoryPage } from './pages/GmailMarketingPage';
 import { FbMarketingPage, FbHistoryPage } from './pages/FbMarketingPage';
 import { SpinPage } from './pages/SpinPage';
+import { WelcomeOfferPage } from './pages/WelcomeOfferPage';
+import { JobPostPage, JobPostHistoryPage } from './pages/JobPostPage';
 
 // Admin Multi-Page Views
 import { AdminDashboard } from './components/admin/AdminDashboard';
@@ -96,6 +98,9 @@ export default function App() {
     if (pathname.includes('fb-history')) return 'fb-history';
     if (pathname.includes('projects')) return 'projects';
     if (pathname.includes('bonus')) return 'bonus';
+    if (pathname.includes('welcome-offer')) return 'welcome-offer';
+    if (pathname.includes('job-post-history')) return 'job-post-history';
+    if (pathname.includes('job-post')) return 'job-post';
     if (pathname.includes('/spin')) return 'spin';
     if (pathname.includes('leaderboard')) return 'leaderboard';
     if (pathname.includes('profile')) return 'profile';
@@ -191,7 +196,7 @@ export default function App() {
       case 'typing-jobs':
         return <TypingJobsPage />;
       case 'quiz':
-        return <QuizPage />;
+        return <QuizJobPage />;
       case 'projects':
         return <ProjectsPage />;
       case 'bonus':
@@ -230,6 +235,12 @@ export default function App() {
         return <FbHistoryPage />;
       case 'spin':
         return <SpinPage />;
+      case 'welcome-offer':
+        return <WelcomeOfferPage />;
+      case 'job-post':
+        return <JobPostPage />;
+      case 'job-post-history':
+        return <JobPostHistoryPage />;
       case 'dashboard':
       default:
         // Main Dashboard / Landing Page
@@ -285,6 +296,7 @@ export default function App() {
                 if (project.modal_id === 'typing_jobs') target = '/typing-jobs.html';
                 if (project.modal_id === 'quiz_jobs') target = '/quiz.html';
                 if (project.modal_id === 'daily_bonus' || project.modal_id === 'gift_code') target = '/bonus.html';
+                if (project.modal_id === 'welcome_bonus' || project.id === 'p13') target = '/welcome-offer.html';
                 if (project.modal_id === 'spin_wheel' || project.id === 'p10') target = '/spin.html';
                 if (project.modal_id === 'referral') target = '/referral.html';
                 if (project.modal_id === 'leaderboard') target = '/leaderboard.html';

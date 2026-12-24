@@ -10,10 +10,13 @@ export const SPIN_PACKAGES: SpinPackage[] = [
   { id: 'sp-mega', name: 'MEGA SPIN', badge: 'Mega Spin', spins: 35, price: 900 },
 ];
 
+export const DEFAULT_LOGO_URL = '/assets/aistudio/WhatsApp_Image_2026-12-24_at_5.35.08_PM_65520de9.jpeg';
+
 export const INITIAL_SETTINGS: SiteSettings = {
   site_name: 'Mahim Earning',
   tagline: 'হালাল উপায়ে ইনকাম করুন • বাংলাদেশের বিশ্বস্ত অনলাইন ইনকাম প্ল্যাটফর্ম',
   developer_credit: 'DEVELOPER AHAD',
+  logo_url: DEFAULT_LOGO_URL,
   currency_symbol: '৳',
   min_withdrawal: 50,
   max_withdrawal: 25000,
@@ -251,9 +254,9 @@ export const INITIAL_PROJECTS: ProjectItem[] = [
     requires_verification: false,
     action_type: 'modal',
     modal_id: 'quiz_jobs',
-    badge: 'কামিং সুন',
-    is_coming_soon: true,
-    description: 'সহজ সাধারণ জ্ঞান ও প্রযুক্তি বিষয়ক কুইজ কনটেস্ট খুব শীঘ্রই শুরু হবে।'
+    badge: '৳২ / কুইজ',
+    is_coming_soon: false,
+    description: 'সহজ ইসলামী ও সাধারণ জ্ঞান কুইজ খেলে প্রতিদিন আয় করুন।'
   },
   {
     id: 'p7',
@@ -347,17 +350,18 @@ export const INITIAL_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'p13',
-    title: 'Welcome Bonus',
-    title_bn: 'ওয়েলকাম বোনাস',
+    title: 'Welcome Offer',
+    title_bn: 'ওয়েলকাম অফার',
     category: 'bonus',
     icon: 'fa-solid fa-gift',
-    icon_color: '#a855f7',
+    icon_color: '#1d4ed8',
     status: 'active',
     requires_verification: false,
     action_type: 'modal',
     modal_id: 'welcome_bonus',
-    badge: '২৫৳ ফ্রি',
-    description: 'নতুন রেজিস্ট্রেশন করলেই এক ক্লিকে পেয়ে যান ২৫ টাকা ওয়েলকাম উপহার।'
+    badge: '৳১,০০০ বোনাস',
+    is_coming_soon: false,
+    description: '৩০টি ভেরিফাইড রেফারেল ও ৬টি টিউটোরিয়াল ভিডিও সম্পন্ন করে ৳১,০০০ বোনাস নিন।'
   },
   {
     id: 'p14',

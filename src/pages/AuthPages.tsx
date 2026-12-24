@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { store } from '../lib/store';
+import { DEFAULT_LOGO_URL } from '../lib/initialData';
 
 export const RegisterPage: React.FC = () => {
   const [fullName, setFullName] = useState('');
@@ -58,7 +59,7 @@ export const RegisterPage: React.FC = () => {
         <div className="text-center space-y-1">
           <a href="/login.html" className="inline-block">
             <img
-              src="/assets/aistudio/WhatsApp_Image_2026-12-24_at_5.35.08_PM_65520de9.jpeg"
+              src={store.getSettings().logo_url || DEFAULT_LOGO_URL}
               alt="Mahim Earning Logo"
               className="w-24 h-24 object-cover mx-auto drop-shadow-lg rounded-full ring-2 ring-blue-100 hover:scale-105 transition-transform"
             />
@@ -204,7 +205,7 @@ export const LoginPage: React.FC = () => {
         <div className="text-center space-y-1">
           <a href="/login.html" className="inline-block">
             <img
-              src="/assets/aistudio/WhatsApp_Image_2026-12-24_at_5.35.08_PM_65520de9.jpeg"
+              src={store.getSettings().logo_url || DEFAULT_LOGO_URL}
               alt="Mahim Earning Logo"
               className="w-24 h-24 object-cover mx-auto drop-shadow-lg rounded-full ring-2 ring-blue-100 hover:scale-105 transition-transform"
             />

@@ -1,5 +1,6 @@
 import React from 'react';
 import { SiteSettings } from '../../types/database';
+import { DEFAULT_LOGO_URL } from '../../lib/initialData';
 
 interface FooterProps {
   settings: SiteSettings;
@@ -11,7 +12,7 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
       <div className="max-w-4xl mx-auto space-y-4 text-center">
         <div className="flex flex-col items-center justify-center">
           <img
-            src="/assets/aistudio/WhatsApp_Image_2026-12-24_at_5.35.08_PM_65520de9.jpeg"
+            src={settings.logo_url || DEFAULT_LOGO_URL}
             alt="Logo"
             className="w-14 h-14 object-cover rounded-full ring-2 ring-slate-200 drop-shadow-sm mb-1 hover:scale-105 transition-transform"
           />

@@ -215,6 +215,7 @@ export interface SiteSettings {
   site_name: string;
   tagline: string;
   developer_credit: string;
+  logo_url?: string;
   currency_symbol: string;
   min_withdrawal: number;
   max_withdrawal: number;
@@ -281,6 +282,36 @@ export interface SpinPurchaseRequest {
   rejection_reason?: string;
   created_at: string;
   reviewed_at?: string;
+}
+
+export interface JobPost {
+  id: string;
+  user_id: string;
+  user_name?: string;
+  user_email?: string;
+  title: string;
+  link: string;
+  limit: number;
+  amount: number;
+  service_charge: number;
+  total_cost: number;
+  photo_url?: string;
+  description: string;
+  status: 'pending' | 'approved' | 'rejected';
+  rejection_reason?: string;
+  published_task_id?: string;
+  created_at: string;
+  reviewed_at?: string;
+}
+
+export interface WelcomeOfferClaim {
+  id: string;
+  user_id: string;
+  user_name?: string;
+  verified_referrals: number;
+  videos_watched: number;
+  amount: number;
+  claimed_at: string;
 }
 
 export interface AuditLog {

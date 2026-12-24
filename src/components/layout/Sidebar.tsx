@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { UserProfile, SiteSettings } from '../../types/database';
+import { DEFAULT_LOGO_URL } from '../../lib/initialData';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -36,7 +37,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
         { href: '/dashboard.html', pageId: 'dashboard', label: 'ড্যাশবোর্ড', icon: 'fa-solid fa-gauge-high' },
         { href: '/projects.html', pageId: 'projects', label: 'সকল আর্নিং প্রজেক্ট', icon: 'fa-solid fa-shapes' },
         { href: '/micro-jobs.html', pageId: 'micro-jobs', label: 'মাইক্রো জবস (Micro Jobs)', icon: 'fa-solid fa-list-check' },
+        { href: '/job-post.html', pageId: 'job-post', label: 'নতুন কাজ পোস্ট করুন', icon: 'fa-solid fa-circle-plus' },
         { href: '/my-tasks.html', pageId: 'my-tasks', label: 'আমার জমা দেওয়া কাজ', icon: 'fa-solid fa-clipboard-check' },
+        { href: '/welcome-offer.html', pageId: 'welcome-offer', label: 'ওয়েলকাম অফার (৳১,০০০)', icon: 'fa-solid fa-award' },
         { href: '/bonus.html', pageId: 'bonus', label: 'বোনাস ও রিওয়ার্ড (Bonus)', icon: 'fa-solid fa-gift' },
         { href: '/spin.html', pageId: 'spin', label: 'স্পিন & আর্ন (Spin)', icon: 'fa-solid fa-dharmachakra' },
         { href: '/leaderboard.html', pageId: 'leaderboard', label: 'লিডারবোর্ড (Leaderboard)', icon: 'fa-solid fa-trophy' },
@@ -169,7 +172,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           ) : (
             <div className="py-2 text-center">
               <img
-                src="/assets/aistudio/WhatsApp_Image_2026-12-24_at_5.35.08_PM_65520de9.jpeg"
+                src={settings.logo_url || DEFAULT_LOGO_URL}
                 alt="Logo"
                 className="w-16 h-16 object-cover rounded-full ring-2 ring-white/50 drop-shadow-md mx-auto mb-2"
               />

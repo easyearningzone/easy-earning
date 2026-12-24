@@ -17,7 +17,9 @@ import {
   GmailSubmission,
   FbSubmission,
   SpinHistoryItem,
-  SpinPurchaseRequest
+  SpinPurchaseRequest,
+  JobPost,
+  WelcomeOfferClaim
 } from '../types/database';
 import {
   INITIAL_SETTINGS,
@@ -53,6 +55,9 @@ const KEY_SPIN_CREDITS = STORAGE_PREFIX + 'spin_credits';
 const KEY_SPIN_HISTORY = STORAGE_PREFIX + 'spin_history';
 const KEY_SPIN_REQUESTS = STORAGE_PREFIX + 'spin_requests';
 const KEY_SPIN_PLAN_QUEUE = STORAGE_PREFIX + 'spin_plan_queue';
+const KEY_WELCOME_VIDEOS = STORAGE_PREFIX + 'welcome_videos';
+const KEY_WELCOME_CLAIMS = STORAGE_PREFIX + 'welcome_offer_claims';
+const KEY_JOB_POSTS = STORAGE_PREFIX + 'job_posts';
 
 export const ADMIN_EMAILS = ['songworld061@gmail.com', 'admin@easyearningbd.com'];
 
@@ -1824,6 +1829,231 @@ export class AppStore {
     localStorage.setItem(KEY_SPIN_REQUESTS, JSON.stringify(reqs));
 
     this.logAudit(adminId, 'SPIN_PACKAGE_REJECTED', 'spin_request', reqId, req.rejection_reason);
+    this.notify();
+    return true;
+  }
+
+  // --- WELCOME OFFER (30 VERIFIED REFERRALS + 6 VIDEOS = ৳1,000) ---
+  public getWelcomeVerifiedReferralCount(userId: string): number {
+    const users = this.getAllUsers();
+    const user = users.find((u) => u.id === userId);
+    if (!user?.referral_code) return 0;
+    const code = user.referral_code.trim().toLowerCase();
+    return users.filter(
+      (u) =>
+        u.id !== userId &&
+        u.referred_by?.trim().toLowerCase() === code &&
+        u.is_verified === 'verified'
+    ).length;
+  }
+
+  public getWatchedWelcomeVideos(userId: string): string[] {
+    const raw = localStorage.getItem(KEY_WELCOME_VIDEOS);
+    try {
+      const map: Record<string, string[]> = raw ? JSON.parse(raw) : {};
+      return Array.isArray(map[userId]) ? map[userId] : [];
+    } catch {
+      return [];
+    }
+  }
+
+  public markWelcomeVideoWatched(userId: string, videoId: string): string[] {
+    const raw = localStorage.getItem(KEY_WELCOME_VIDEOS);
+    let map: Record<string, string[]> = {};
+    try {
+      map = raw ? JSON.parse(raw) : {};
+    } catch {
+      map = {};
+    }
+    const current = Array.isArray(map[userId]) ? map[userId] : [];
+    if (!current.includes(videoId)) {
+      map[userId] = [...current, videoId];
+      localStorage.setItem(KEY_WELCOME_VIDEOS, JSON.stringify(map));
+      this.notify();
+    }
+    return map[userId] || current;
+  }
+
+  public getWelcomeOfferClaims(userId?: string): WelcomeOfferClaim[] {
+    const raw = localStorage.getItem(KEY_WELCOME_CLAIMS);
+    let all: WelcomeOfferClaim[] = [];
+    try {
+      all = raw ? JSON.parse(raw) : [];
+    } catch {
+      all = [];
+    }
+    const list = userId ? all.filter((c) => c.user_id === userId) : all;
+    return list.sort((a, b) => new Date(b.claimed_at).getTime() - new Date(a.claimed_at).getTime());
+  }
+
+  public claimWelcomeOffer(userId: string): { success: boolean; message: string } {
+    const existing = this.getWelcomeOfferClaims(userId);
+    if (existing.length > 0) {
+      return { success: false, message: 'আপনি ইতিমধ্যেই ওয়েলকাম অফার বোনাস ক্লেইম করেছেন।' };
+    }
+    const verifiedRefs = this.getWelcomeVerifiedReferralCount(userId);
+    const watchedCount = this.getWatchedWelcomeVideos(userId).length;
+    if (verifiedRefs < 30) {
+      return { success: false, message: `আরও ${30 - verifiedRefs} টি ভেরিফাইড রেফারেল প্রয়োজন।` };
+    }
+    if (watchedCount < 6) {
+      return { success: false, message: `আরও ${6 - watchedCount} টি টিউটোরিয়াল ভিডিও সম্পূর্ণ করুন।` };
+    }
+
+    const rewardAmount = 1000;
+    const user = this.getAllUsers().find((u) => u.id === userId);
+    const claim: WelcomeOfferClaim = {
+      id: 'woc-' + Date.now(),
+      user_id: userId,
+      user_name: user?.full_name,
+      verified_referrals: verifiedRefs,
+      videos_watched: watchedCount,
+      amount: rewardAmount,
+      claimed_at: new Date().toISOString(),
+    };
+    const all = this.getWelcomeOfferClaims();
+    all.unshift(claim);
+    localStorage.setItem(KEY_WELCOME_CLAIMS, JSON.stringify(all));
+
+    this.creditBalance(
+      userId,
+      rewardAmount,
+      'welcome_bonus',
+      '🎉 ওয়েলকাম অফার টার্গেট বোনাস (৩০ ভেরিফাইড রেফার + ৬ ভিডিও)',
+      claim.id
+    );
+    this.notify();
+    return { success: true, message: 'অভিনন্দন! আপনার মেইন ওয়ালেটে ৳১,০০০ ওয়েলকাম অফার বোনাস যোগ হয়েছে!' };
+  }
+
+  // --- USER JOB POSTING SYSTEM ---
+  public getJobPosts(userId?: string): JobPost[] {
+    const raw = localStorage.getItem(KEY_JOB_POSTS);
+    let all: JobPost[] = [];
+    try {
+      all = raw ? JSON.parse(raw) : [];
+    } catch {
+      all = [];
+    }
+    const list = userId ? all.filter((j) => j.user_id === userId) : all;
+    return list.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+  }
+
+  public submitJobPost(
+    userId: string,
+    payload: {
+      title: string;
+      link: string;
+      limit: number;
+      amount: number;
+      photo_url?: string;
+      description: string;
+    }
+  ): { success: boolean; message: string; job?: JobPost } {
+    const title = payload.title.trim();
+    const link = payload.link.trim();
+    const description = payload.description.trim();
+    const limit = Math.floor(Number(payload.limit));
+    const amount = Number(payload.amount);
+
+    if (!title || !link || !description) {
+      return { success: false, message: 'শিরোনাম, লিংক এবং বিবরণ সঠিকভাবে পূরণ করুন।' };
+    }
+    if (!Number.isFinite(limit) || limit < 1) {
+      return { success: false, message: 'কাজের পরিমাণ কমপক্ষে ১ হতে হবে।' };
+    }
+    if (!Number.isFinite(amount) || amount <= 0) {
+      return { success: false, message: 'সঠিক প্রতি কাজের মূল্য লিখুন।' };
+    }
+
+    const subtotal = parseFloat((limit * amount).toFixed(2));
+    const serviceCharge = parseFloat((subtotal * 0.1).toFixed(2)); // 10% service charge
+    const totalCost = parseFloat((subtotal + serviceCharge).toFixed(2));
+
+    const user = this.getAllUsers().find((u) => u.id === userId);
+    const job: JobPost = {
+      id: 'jp-' + Date.now(),
+      user_id: userId,
+      user_name: user?.full_name,
+      user_email: user?.email,
+      title,
+      link,
+      limit,
+      amount: parseFloat(amount.toFixed(2)),
+      service_charge: serviceCharge,
+      total_cost: totalCost,
+      photo_url: payload.photo_url,
+      description,
+      status: 'pending',
+      created_at: new Date().toISOString(),
+    };
+
+    const all = this.getJobPosts();
+    all.unshift(job);
+    try {
+      localStorage.setItem(KEY_JOB_POSTS, JSON.stringify(all.slice(0, 200)));
+    } catch {
+      return { success: false, message: 'ছবির ফাইলটি অনেক বড়। অনুগ্রহ করে ছোট আকারের ছবি দিন।' };
+    }
+
+    this.notify();
+    return {
+      success: true,
+      job,
+      message: 'আপনার জব পোস্ট সফলভাবে জমা হয়েছে! অ্যাডমিন রিভিউ শেষে কাজটি লাইভ হবে।',
+    };
+  }
+
+  public approveJobPost(adminId: string, postId: string): boolean {
+    const all = this.getJobPosts();
+    const post = all.find((j) => j.id === postId && j.status === 'pending');
+    if (!post) return false;
+
+    const newTaskId = 'task-jp-' + Date.now();
+    const newTask: Task = {
+      id: newTaskId,
+      title: post.title,
+      category: 'ওয়েবসাইট',
+      description: post.description,
+      instructions: [
+        'দেওয়া লিংকে ভিজিট করে কাজটি সঠিকভাবে সম্পন্ন করুন।',
+        post.description,
+        'কাজ শেষ হলে স্পষ্ট স্ক্রিনশট বা প্রয়োজনীয় প্রমাণ জমা দিন।',
+      ],
+      reward_amount: post.amount,
+      task_link: post.link,
+      required_proof: 'কাজের স্ক্রিনশট ও প্রয়োজনীয় তথ্য দিন',
+      max_participants: post.limit,
+      current_participants: 0,
+      status: 'active',
+      thumbnail_url: post.photo_url,
+      created_at: new Date().toISOString(),
+    };
+
+    const tasks = this.getTasks();
+    this.saveTasks([newTask, ...tasks]);
+
+    post.status = 'approved';
+    post.published_task_id = newTaskId;
+    post.reviewed_at = new Date().toISOString();
+    localStorage.setItem(KEY_JOB_POSTS, JSON.stringify(all));
+
+    this.logAudit(adminId, 'JOB_POST_APPROVED', 'job_post', postId, `Approved & published "${post.title}"`);
+    this.notify();
+    return true;
+  }
+
+  public rejectJobPost(adminId: string, postId: string, reason?: string): boolean {
+    const all = this.getJobPosts();
+    const post = all.find((j) => j.id === postId && j.status === 'pending');
+    if (!post) return false;
+
+    post.status = 'rejected';
+    post.rejection_reason = reason || 'তথ্য অসম্পূর্ণ বা নীতিমালা পরিপন্থী হওয়ায় বাতিল করা হয়েছে।';
+    post.reviewed_at = new Date().toISOString();
+    localStorage.setItem(KEY_JOB_POSTS, JSON.stringify(all));
+
+    this.logAudit(adminId, 'JOB_POST_REJECTED', 'job_post', postId, post.rejection_reason);
     this.notify();
     return true;
   }

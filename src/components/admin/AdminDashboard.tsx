@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { store } from '../../lib/store';
 import {
   UserProfile,
@@ -11,10 +11,20 @@ import {
   SiteSettings
 } from '../../types/database';
 import {
+  supabase,
   testSupabaseConnection,
   DEFAULT_SUPABASE_URL,
   DEFAULT_SUPABASE_ANON_KEY
 } from '../../lib/supabaseClient';
+import {
+  registerAdminServiceWorker,
+  getNotificationPermissionState,
+  requestAdminNotificationPermission,
+  isAdminSoundEnabled,
+  setAdminSoundEnabled,
+  triggerAdminAlert,
+} from '../../lib/adminNotifications';
+import { DEFAULT_LOGO_URL } from '../../lib/initialData';
 
 interface AdminDashboardProps {
   onBackToApp: () => void;
@@ -26,7 +36,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   currentUser,
 }) => {
   const [activeTab, setActiveTab] = useState<
-    'overview' | 'users' | 'verification' | 'tasks' | 'submissions' | 'gmail' | 'fb' | 'spin' | 'withdrawals' | 'transactions' | 'banners' | 'settings' | 'sql'
+    'overview' | 'users' | 'verification' | 'tasks' | 'submissions' | 'job-posts' | 'gmail' | 'fb' | 'spin' | 'withdrawals' | 'transactions' | 'banners' | 'settings' | 'sql'
   >('overview');
 
   // Trigger re-render on store update
@@ -41,6 +51,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const gmailSubmissions = store.getGmailSubmissions();
   const fbSubmissions = store.getFbSubmissions();
   const spinRequests = store.getSpinPurchaseRequests();
+  const jobPosts = store.getJobPosts();
   const withdrawals = store.getWithdrawals();
   const transactions = store.getTransactions();
   const banners = store.getBanners();
@@ -57,10 +68,186 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const pendingGmails = gmailSubmissions.filter((g) => g.status === 'pending').length;
   const pendingFbs = fbSubmissions.filter((f) => f.status === 'pending').length;
   const pendingSpins = spinRequests.filter((r) => r.status === 'pending').length;
+  const pendingJobPosts = jobPosts.filter((j) => j.status === 'pending').length;
   const pendingWithdrawals = withdrawals.filter((w) => w.status === 'pending').length;
   const totalPayouts = withdrawals
     .filter((w) => w.status === 'approved')
     .reduce((sum, w) => sum + w.amount, 0);
+
+  // Admin Phone Notification states
+  const [notifPerm, setNotifPerm] = useState<NotificationPermission | 'unsupported'>(() =>
+    getNotificationPermissionState()
+  );
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(() => isAdminSoundEnabled());
+  const [liveToast, setLiveToast] = useState<{
+    title: string;
+    body: string;
+    tab: typeof activeTab;
+  } | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+  const prevCountsRef = useRef({
+    submissions: pendingSubmissions,
+    gmail: pendingGmails,
+    fb: pendingFbs,
+    spin: pendingSpins,
+    jobPosts: pendingJobPosts,
+    withdrawals: pendingWithdrawals,
+    verification: pendingVerifications,
+  });
+
+  const fireAdminAlert = (title: string, body: string, tab: typeof activeTab) => {
+    setLiveToast({ title, body, tab });
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => setLiveToast(null), 6500);
+    triggerAdminAlert(title, body, '/admin/dashboard.html');
+  };
+
+  // Register SW & listen to Supabase Realtime for cross-device phone alerts
+  useEffect(() => {
+    registerAdminServiceWorker();
+    setNotifPerm(getNotificationPermissionState());
+
+    if (!supabase) return;
+
+    const channel = supabase
+      .channel('mahim-admin-live-alerts')
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'task_submissions' },
+        (payload) => {
+          const row = payload.new as any;
+          fireAdminAlert(
+            'নতুন টাস্ক জমা পড়েছে!',
+            `${row?.task_title || 'মাইক্রো জব'} (৳${Number(row?.reward_amount || 0).toFixed(2)}) রিভিউয়ের অপেক্ষায়।`,
+            'submissions'
+          );
+          store.syncWithSupabase().catch(() => {});
+        }
+      )
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'gmail_submissions' },
+        (payload) => {
+          const row = payload.new as any;
+          fireAdminAlert(
+            'নতুন জিমেইল সেল জমা পড়েছে!',
+            `${row?.gmail_address || 'নতুন জিমেইল'} যাচাইয়ের অপেক্ষায়।`,
+            'gmail'
+          );
+        }
+      )
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'withdrawal_requests' },
+        (payload) => {
+          const row = payload.new as any;
+          fireAdminAlert(
+            'নতুন উইথড্র রিকোয়েস্ট!',
+            `${String(row?.method || '').toUpperCase()} • ৳${Number(row?.amount || 0).toFixed(2)} উত্তোলন অনুরোধ এসেছে।`,
+            'withdrawals'
+          );
+        }
+      )
+      .on(
+        'postgres_changes',
+        { event: 'UPDATE', schema: 'public', table: 'profiles' },
+        (payload) => {
+          const row = payload.new as any;
+          const oldRow = payload.old as any;
+          if (row?.is_verified === 'pending' && oldRow?.is_verified !== 'pending') {
+            fireAdminAlert(
+              'নতুন ভেরিফিকেশন রিকোয়েস্ট!',
+              `${row?.full_name || 'একজন ইউজার'} একাউন্ট ভেরিফাইয়ের আবেদন করেছেন।`,
+              'verification'
+            );
+            store.syncWithSupabase().catch(() => {});
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase?.removeChannel(channel);
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
+  // Also trigger alert when local store pending counts increase (same-device testing, FB sell, Job post, Spin)
+  useEffect(() => {
+    const prev = prevCountsRef.current;
+    if (pendingSubmissions > prev.submissions) {
+      fireAdminAlert('নতুন টাস্ক জমা পড়েছে!', `মোট ${pendingSubmissions}টি টাস্ক প্রুফ পেন্ডিং আছে।`, 'submissions');
+    } else if (pendingGmails > prev.gmail) {
+      fireAdminAlert('নতুন জিমেইল সেল!', `মোট ${pendingGmails}টি জিমেইল পেন্ডিং আছে।`, 'gmail');
+    } else if (pendingFbs > prev.fb) {
+      fireAdminAlert('নতুন ফেসবুক সেল!', `মোট ${pendingFbs}টি ফেসবুক আইডি পেন্ডিং আছে।`, 'fb');
+    } else if (pendingJobPosts > prev.jobPosts) {
+      fireAdminAlert('নতুন জব পোস্ট!', `মোট ${pendingJobPosts}টি জব পোস্ট রিভিউয়ের অপেক্ষায়।`, 'job-posts');
+    } else if (pendingSpins > prev.spin) {
+      fireAdminAlert('নতুন স্পিন রিকোয়েস্ট!', `মোট ${pendingSpins}টি স্পিন প্যাকেজ অনুরোধ পেন্ডিং আছে।`, 'spin');
+    } else if (pendingWithdrawals > prev.withdrawals) {
+      fireAdminAlert('নতুন উইথড্র রিকোয়েস্ট!', `মোট ${pendingWithdrawals}টি উইথড্র পেন্ডিং আছে।`, 'withdrawals');
+    } else if (pendingVerifications > prev.verification) {
+      fireAdminAlert('নতুন ভেরিফিকেশন আবেদন!', `মোট ${pendingVerifications}টি আইডি যাচাই বাকি আছে।`, 'verification');
+    }
+
+    prevCountsRef.current = {
+      submissions: pendingSubmissions,
+      gmail: pendingGmails,
+      fb: pendingFbs,
+      spin: pendingSpins,
+      jobPosts: pendingJobPosts,
+      withdrawals: pendingWithdrawals,
+      verification: pendingVerifications,
+    };
+  }, [
+    pendingSubmissions,
+    pendingGmails,
+    pendingFbs,
+    pendingSpins,
+    pendingJobPosts,
+    pendingWithdrawals,
+    pendingVerifications,
+  ]);
+
+  const handleEnablePhoneAlerts = async () => {
+    const res = await requestAdminNotificationPermission();
+    setNotifPerm(res);
+    if (res === 'granted') {
+      fireAdminAlert(
+        'এডমিন এলার্ট চালু হয়েছে!',
+        'এখন থেকে ইউজার নতুন কাজ বা রিকোয়েস্ট জমা দিলেই আপনার ফোনে নোটিফিকেশন বাজবে।',
+        'overview'
+      );
+    } else if (res === 'denied') {
+      setLiveToast({
+        title: 'নোটিফিকেশন ব্লক করা আছে',
+        body: 'ফোনের ব্রাউজার Settings → Notifications থেকে এই সাইটের অনুমতি দিন।',
+        tab: 'overview',
+      });
+    }
+  };
+
+  const handleToggleSound = () => {
+    const next = !soundEnabled;
+    setSoundEnabled(next);
+    setAdminSoundEnabled(next);
+    if (next) {
+      fireAdminAlert('সাউন্ড চালু হয়েছে', 'নতুন টাস্ক এলে রিং/চাইম বাজবে।', 'overview');
+    }
+  };
+
+  const handleTestAlert = async () => {
+    if (notifPerm === 'default') {
+      const res = await requestAdminNotificationPermission();
+      setNotifPerm(res);
+    }
+    fireAdminAlert(
+      'টেস্ট এলার্ট: নতুন টাস্ক জমা পড়েছে!',
+      'Mahim Earning • আপনার ফোনের সাউন্ড ও নোটিফিকেশন সঠিকভাবে কাজ করছে।',
+      'submissions'
+    );
+  };
 
   // States for sub-forms
   const [searchTerm, setSearchTerm] = useState('');
@@ -90,6 +277,178 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
   // Settings form state
   const [siteForm, setSiteForm] = useState<SiteSettings>({ ...settings });
+
+  // Logo & Banner manager state
+  const [logoDraft, setLogoDraft] = useState<string>(settings.logo_url || DEFAULT_LOGO_URL);
+  const [logoFeedback, setLogoFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [noticeFeedback, setNoticeFeedback] = useState<string | null>(null);
+
+  const [newBannerTitle, setNewBannerTitle] = useState('');
+  const [newBannerBadge, setNewBannerBadge] = useState('');
+  const [newBannerImage, setNewBannerImage] = useState('');
+  const [newBannerLink, setNewBannerLink] = useState('');
+  const [bannerFeedback, setBannerFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+
+  const [editingBannerId, setEditingBannerId] = useState<string | null>(null);
+  const [editBannerTitle, setEditBannerTitle] = useState('');
+  const [editBannerBadge, setEditBannerBadge] = useState('');
+  const [editBannerImage, setEditBannerImage] = useState('');
+  const [editBannerLink, setEditBannerLink] = useState('');
+  const [confirmDeleteBannerId, setConfirmDeleteBannerId] = useState<string | null>(null);
+
+  useEffect(() => {
+    setLogoDraft(settings.logo_url || DEFAULT_LOGO_URL);
+  }, [settings.logo_url]);
+
+  const readImageAsDataUrl = (
+    file: File,
+    maxMb: number,
+    onLoaded: (dataUrl: string) => void,
+    onError: (msg: string) => void
+  ) => {
+    if (!file.type.startsWith('image/')) {
+      onError('অনুগ্রহ করে একটি সঠিক ইমেজ ফাইল (JPG, PNG, WEBP) সিলেক্ট করুন।');
+      return;
+    }
+    if (file.size > maxMb * 1024 * 1024) {
+      onError(`ফাইলের সাইজ সর্বোচ্চ ${maxMb}MB হতে পারবে। ছোট ইমেজ অথবা ইমেজ লিংক ব্যবহার করুন।`);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        onLoaded(reader.result);
+      } else {
+        onError('ছবিটি লোড করা যায়নি। আবার চেষ্টা করুন।');
+      }
+    };
+    reader.onerror = () => onError('ছবিটি পড়তে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
+    reader.readAsDataURL(file);
+  };
+
+  const handleSaveLogo = () => {
+    const cleanUrl = logoDraft.trim();
+    if (!cleanUrl) {
+      setLogoFeedback({ type: 'error', text: 'লোগোর ছবি আপলোড করুন অথবা সঠিক লিংক দিন।' });
+      return;
+    }
+    try {
+      const updated = { ...settings, logo_url: cleanUrl };
+      store.saveSettings(updated);
+      setSiteForm((prev) => ({ ...prev, logo_url: cleanUrl }));
+      setLogoFeedback({ type: 'success', text: 'ওয়েবসাইটের লোগো সফলভাবে পরিবর্তন হয়েছে!' });
+    } catch {
+      setLogoFeedback({
+        type: 'error',
+        text: 'স্টোরেজ পূর্ণ হয়ে গেছে। ছোট সাইজের ছবি অথবা ইমেজ লিংক ব্যবহার করুন।',
+      });
+    }
+  };
+
+  const handleResetLogo = () => {
+    try {
+      const updated = { ...settings, logo_url: DEFAULT_LOGO_URL };
+      store.saveSettings(updated);
+      setSiteForm((prev) => ({ ...prev, logo_url: DEFAULT_LOGO_URL }));
+      setLogoDraft(DEFAULT_LOGO_URL);
+      setLogoFeedback({ type: 'success', text: 'ডিফল্ট লোগো সফলভাবে ফিরিয়ে আনা হয়েছে।' });
+    } catch {
+      setLogoFeedback({ type: 'error', text: 'রিসেট করতে সমস্যা হয়েছে।' });
+    }
+  };
+
+  const handleAddBanner = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newBannerTitle.trim() || !newBannerImage.trim()) {
+      setBannerFeedback({ type: 'error', text: 'ব্যানারের শিরোনাম এবং ছবি (আপলোড বা লিংক) আবশ্যক।' });
+      return;
+    }
+    const maxOrder = banners.reduce((m, b) => Math.max(m, b.order_index || 0), 0);
+    const created: Banner = {
+      id: 'b-' + Date.now(),
+      title: newBannerTitle.trim(),
+      badge: newBannerBadge.trim() || undefined,
+      image_url: newBannerImage.trim(),
+      link: newBannerLink.trim() || undefined,
+      status: 'active',
+      order_index: maxOrder + 1,
+    };
+    try {
+      store.saveBanners([...banners, created]);
+      setNewBannerTitle('');
+      setNewBannerBadge('');
+      setNewBannerImage('');
+      setNewBannerLink('');
+      setBannerFeedback({ type: 'success', text: 'নতুন ব্যানার সফলভাবে যোগ করা হয়েছে!' });
+    } catch {
+      setBannerFeedback({
+        type: 'error',
+        text: 'ব্যানার সেভ করতে পারেনি — স্টোরেজ পূর্ণ। ছোট সাইজের ছবি বা ইমেজ লিংক ব্যবহার করুন।',
+      });
+    }
+  };
+
+  const startEditBanner = (b: Banner) => {
+    setEditingBannerId(b.id);
+    setEditBannerTitle(b.title);
+    setEditBannerBadge(b.badge || '');
+    setEditBannerImage(b.image_url);
+    setEditBannerLink(b.link || '');
+    setBannerFeedback(null);
+  };
+
+  const handleSaveEditBanner = (id: string) => {
+    if (!editBannerTitle.trim() || !editBannerImage.trim()) {
+      setBannerFeedback({ type: 'error', text: 'শিরোনাম ও ছবি খালি রাখা যাবে না।' });
+      return;
+    }
+    try {
+      const updated = banners.map((b) =>
+        b.id === id
+          ? {
+              ...b,
+              title: editBannerTitle.trim(),
+              badge: editBannerBadge.trim() || undefined,
+              image_url: editBannerImage.trim(),
+              link: editBannerLink.trim() || undefined,
+            }
+          : b
+      );
+      store.saveBanners(updated);
+      setEditingBannerId(null);
+      setBannerFeedback({ type: 'success', text: 'ব্যানার সফলভাবে আপডেট হয়েছে!' });
+    } catch {
+      setBannerFeedback({
+        type: 'error',
+        text: 'আপডেট সেভ করা যায়নি — ছোট সাইজের ছবি অথবা লিংক ব্যবহার করুন।',
+      });
+    }
+  };
+
+  const handleToggleBannerStatus = (id: string) => {
+    const updated = banners.map((b) =>
+      b.id === id ? { ...b, status: (b.status === 'active' ? 'inactive' : 'active') as 'active' | 'inactive' } : b
+    );
+    store.saveBanners(updated);
+  };
+
+  const handleMoveBanner = (index: number, direction: -1 | 1) => {
+    const target = index + direction;
+    if (target < 0 || target >= banners.length) return;
+    const copy = [...banners];
+    const [item] = copy.splice(index, 1);
+    copy.splice(target, 0, item);
+    const reordered = copy.map((b, i) => ({ ...b, order_index: i + 1 }));
+    store.saveBanners(reordered);
+  };
+
+  const handleDeleteBanner = (id: string) => {
+    const updated = banners.filter((b) => b.id !== id).map((b, i) => ({ ...b, order_index: i + 1 }));
+    store.saveBanners(updated);
+    setConfirmDeleteBannerId(null);
+    if (editingBannerId === id) setEditingBannerId(null);
+    setBannerFeedback({ type: 'success', text: 'ব্যানার মুছে ফেলা হয়েছে।' });
+  };
 
   // Supabase test form
   const [sbUrl, setSbUrl] = useState(localStorage.getItem('supabase_custom_url') || DEFAULT_SUPABASE_URL);
@@ -251,7 +610,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </button>
             <div className="flex items-center gap-2">
               <img
-                src="/assets/aistudio/WhatsApp_Image_2026-12-24_at_5.35.08_PM_65520de9.jpeg"
+                src={settings.logo_url || DEFAULT_LOGO_URL}
                 alt="Logo"
                 className="w-9 h-9 object-cover rounded-full ring-2 ring-amber-400/60 drop-shadow"
               />
@@ -266,13 +625,81 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="hidden sm:inline-block px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold">
-              <i className="fa-solid fa-signal mr-1 text-[10px]"></i> সিস্টেম রানিং
-            </span>
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            {notifPerm === 'granted' ? (
+              <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">
+                <i className="fa-solid fa-bell text-[10px]"></i> এলার্ট চালু
+              </span>
+            ) : (
+              <button
+                type="button"
+                onClick={handleEnablePhoneAlerts}
+                className="px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[11px] flex items-center gap-1.5 shadow-sm transition-all"
+                title="ফোনে নোটিফিকেশন চালু করুন"
+              >
+                <i className="fa-solid fa-bell"></i>
+                <span className="hidden sm:inline">এলার্ট চালু করুন</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={handleToggleSound}
+              className={`w-8 h-8 rounded-xl flex items-center justify-center text-xs transition-all border ${
+                soundEnabled
+                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+                  : 'bg-slate-800 text-slate-400 border-slate-700'
+              }`}
+              title={soundEnabled ? 'সাউন্ড চালু আছে (বন্ধ করতে ক্লিক করুন)' : 'সাউন্ড বন্ধ আছে (চালু করতে ক্লিক করুন)'}
+            >
+              <i className={`fa-solid ${soundEnabled ? 'fa-volume-high' : 'fa-volume-xmark'}`}></i>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleTestAlert}
+              className="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 text-[11px] font-bold flex items-center gap-1 transition-all"
+              title="টেস্ট নোটিফিকেশন বাজান"
+            >
+              <i className="fa-solid fa-bolt text-amber-400 text-[10px]"></i>
+              <span className="hidden sm:inline">টেস্ট</span>
+            </button>
           </div>
         </div>
       </header>
+
+      {/* Floating Live Alert Toast */}
+      {liveToast && (
+        <div
+          onClick={() => {
+            setActiveTab(liveToast.tab);
+            setLiveToast(null);
+          }}
+          className="fixed top-20 right-4 z-50 max-w-sm w-[calc(100%-2rem)] bg-slate-900 text-white border border-amber-400/50 rounded-2xl p-4 shadow-2xl cursor-pointer flex items-start gap-3 animate-bounce"
+        >
+          <span className="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center text-base shrink-0">
+            <i className="fa-solid fa-bell"></i>
+          </span>
+          <div className="flex-1 min-w-0">
+            <h4 className="text-xs font-black text-amber-300">{liveToast.title}</h4>
+            <p className="text-[11px] text-slate-200 mt-0.5 leading-snug">{liveToast.body}</p>
+            <span className="inline-block text-[10px] font-bold text-emerald-400 mt-1">
+              দেখতে এখানে ক্লিক করুন →
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setLiveToast(null);
+            }}
+            className="text-slate-400 hover:text-white text-xs"
+            aria-label="Close"
+          >
+            <i className="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      )}
 
       {/* Admin Content Area */}
       <div className="max-w-7xl mx-auto px-4 py-6 flex-1 w-full flex flex-col md:flex-row gap-6">
@@ -285,11 +712,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             { id: 'gmail', label: `জিমেইল সেল (${pendingGmails})`, icon: 'fa-solid fa-envelope', badge: pendingGmails > 0 ? pendingGmails : undefined },
             { id: 'fb', label: `ফেসবুক সেল (${pendingFbs})`, icon: 'fa-brands fa-facebook', badge: pendingFbs > 0 ? pendingFbs : undefined },
             { id: 'spin', label: `স্পিন রিকোয়েস্ট (${pendingSpins})`, icon: 'fa-solid fa-dharmachakra', badge: pendingSpins > 0 ? pendingSpins : undefined },
+            { id: 'job-posts', label: `জব পোস্ট (${pendingJobPosts})`, icon: 'fa-solid fa-bullhorn', badge: pendingJobPosts > 0 ? pendingJobPosts : undefined },
             { id: 'verification', label: `ইউজার ভেরিফিকেশন (${pendingVerifications})`, icon: 'fa-solid fa-id-card', badge: pendingVerifications > 0 ? pendingVerifications : undefined },
             { id: 'users', label: 'ইউজার ম্যানেজমেন্ট', icon: 'fa-solid fa-users' },
             { id: 'tasks', label: 'টাস্ক তৈরি ও পরিচালনা', icon: 'fa-solid fa-briefcase' },
             { id: 'transactions', label: 'ওয়ালেট ও ব্যালেন্স এডজাস্ট', icon: 'fa-solid fa-wallet' },
-            { id: 'banners', label: 'ব্যানার ও নোটিশ', icon: 'fa-solid fa-images' },
+            { id: 'banners', label: 'ব্যানার, লোগো ও নোটিশ', icon: 'fa-solid fa-images' },
             { id: 'settings', label: 'ওয়েবসাইট সেটিংস', icon: 'fa-solid fa-sliders' },
             { id: 'sql', label: 'Supabase SQL সেটাপ', icon: 'fa-solid fa-database' },
           ].map((tab) => (
@@ -323,6 +751,43 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <div>
                 <h2 className="text-base font-bold text-slate-900">এডমিন ড্যাশবোর্ড ওভারভিউ</h2>
                 <p className="text-xs text-slate-500">প্ল্যাটফর্মের সামগ্রিক পরিসংখ্যান ও লেনদেনের সারসংক্ষেপ</p>
+              </div>
+
+              {/* Admin Phone Alert Setup Card */}
+              <div className="p-4 rounded-2xl bg-gradient-to-r from-[#1e3a8a] to-[#1d4ed8] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+                <div className="flex items-center gap-3">
+                  <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center text-xl shrink-0">
+                    <i className={`fa-solid ${notifPerm === 'granted' ? 'fa-bell text-emerald-300' : 'fa-bell-slash text-amber-300'}`}></i>
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-black">
+                      {notifPerm === 'granted'
+                        ? 'ফোন নোটিফিকেশন ও সাউন্ড এলার্ট চালু আছে'
+                        : 'ফোন নোটিফিকেশন এলার্ট চালু করুন'}
+                    </h3>
+                    <p className="text-[11px] text-blue-100 leading-snug mt-0.5">
+                      ইউজার কোনো টাস্ক, জিমেইল/ফেসবুক সেল, জব পোস্ট, স্পিন বা উইথড্র সাবমিট করলেই রিং ও নোটিফিকেশন বাজবে।
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  {notifPerm !== 'granted' && (
+                    <button
+                      type="button"
+                      onClick={handleEnablePhoneAlerts}
+                      className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-sm"
+                    >
+                      অনুমতি দিন
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleTestAlert}
+                    className="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs border border-white/20"
+                  >
+                    টেস্ট সাউন্ড
+                  </button>
+                </div>
               </div>
 
               {/* Stat Cards Grid */}
@@ -961,6 +1426,106 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </div>
           )}
 
+          {/* 3B. USER JOB POSTS REVIEW */}
+          {activeTab === 'job-posts' && (
+            <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-base font-black text-slate-900">ইউজার জব পোস্ট রিভিউ ({pendingJobPosts} পেন্ডিং)</h2>
+                  <p className="text-xs text-slate-500">অনুমোদন করলে কাজটি সাথে সাথে মাইক্রো জবস পেজে লাইভ হয়ে যাবে।</p>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                {jobPosts.length === 0 ? (
+                  <div className="py-10 text-center text-xs text-slate-400">
+                    এখনো কোনো ইউজার জব পোস্ট জমা দেয়নি।
+                  </div>
+                ) : (
+                  jobPosts.map((post) => (
+                    <div
+                      key={post.id}
+                      className="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row gap-4"
+                    >
+                      {post.photo_url ? (
+                        <img
+                          src={post.photo_url}
+                          alt={post.title}
+                          className="w-full sm:w-32 h-28 object-cover rounded-xl border border-slate-200 shrink-0"
+                        />
+                      ) : (
+                        <div className="w-full sm:w-32 h-24 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center text-2xl shrink-0">
+                          <i className="fa-solid fa-briefcase"></i>
+                        </div>
+                      )}
+
+                      <div className="flex-1 min-w-0 space-y-2">
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <div>
+                            <h3 className="text-sm font-black text-slate-900">{post.title}</h3>
+                            <p className="text-[11px] text-slate-500">
+                              পোস্ট করেছেন: <strong>{post.user_name || 'User'}</strong> ({post.user_email || ''})
+                            </p>
+                          </div>
+                          <span
+                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                              post.status === 'approved'
+                                ? 'bg-emerald-100 text-emerald-800'
+                                : post.status === 'rejected'
+                                ? 'bg-rose-100 text-rose-800'
+                                : 'bg-amber-100 text-amber-800'
+                            }`}
+                          >
+                            {post.status === 'approved' ? 'লাইভ / অনুমোদিত' : post.status === 'rejected' ? 'বাতিল' : 'পেন্ডিং'}
+                          </span>
+                        </div>
+
+                        <p className="text-xs text-slate-700 leading-relaxed">{post.description}</p>
+
+                        <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-bold text-slate-800 bg-white px-3 py-2 rounded-xl border border-slate-200">
+                          <span>পরিমাণ: {post.limit}টি</span>
+                          <span>প্রতি কাজ: ৳{post.amount.toFixed(2)}</span>
+                          <span>চার্জ: ৳{post.service_charge.toFixed(2)}</span>
+                          <span className="text-blue-800">মোট: ৳{post.total_cost.toFixed(2)}</span>
+                        </div>
+
+                        <div className="text-[11px]">
+                          <a
+                            href={post.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-blue-700 font-bold hover:underline break-all"
+                          >
+                            {post.link}
+                          </a>
+                        </div>
+
+                        {post.status === 'pending' && currentUser && (
+                          <div className="flex gap-2 pt-1">
+                            <button
+                              type="button"
+                              onClick={() => store.approveJobPost(currentUser.id, post.id)}
+                              className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs"
+                            >
+                              অনুমোদন ও লাইভ করুন
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => store.rejectJobPost(currentUser.id, post.id)}
+                              className="px-3.5 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-lg text-xs"
+                            >
+                              বাতিল
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          )}
+
           {/* 4. USER VERIFICATION (100 TK ACTIVATION) */}
           {activeTab === 'verification' && (
             <div className="space-y-4">
@@ -1485,12 +2050,438 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </div>
           )}
 
-          {/* 8. BANNERS & NOTICES */}
+          {/* 8. BANNERS, LOGO & NOTICES */}
           {activeTab === 'banners' && (
             <div className="space-y-6">
               <div>
-                <h2 className="text-base font-bold text-slate-900">হোম ব্যানার ও ঘোষণা নোটিশ</h2>
-                <p className="text-xs text-slate-500">হোমপেজের ব্যানার স্লাইডার ও নোটিশ পপআপ পরিচালনা</p>
+                <h2 className="text-base font-bold text-slate-900">ব্যানার, লোগো ও ঘোষণা নোটিশ</h2>
+                <p className="text-xs text-slate-500">ওয়েবসাইটের লোগো, হোমপেজের ব্যানার স্লাইডার ও নোটিশ পপআপ এখান থেকে পরিবর্তন করুন</p>
+              </div>
+
+              {/* Website Logo Manager */}
+              <div className="p-4 sm:p-5 bg-gradient-to-br from-blue-50 to-slate-50 rounded-2xl border border-blue-200 space-y-4">
+                <div className="flex items-center gap-2">
+                  <span className="w-8 h-8 rounded-xl bg-blue-700 text-white flex items-center justify-center text-sm shrink-0">
+                    <i className="fa-solid fa-crown"></i>
+                  </span>
+                  <div>
+                    <h3 className="text-sm font-bold text-slate-900">ওয়েবসাইট লোগো পরিবর্তন</h3>
+                    <p className="text-[11px] text-slate-600">নতুন লোগো আপলোড করুন অথবা ছবির লিংক দিন — পুরো সাইটে সাথে সাথে আপডেট হবে</p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col sm:flex-row items-center gap-4">
+                  <div className="shrink-0 flex flex-col items-center gap-1.5">
+                    <img
+                      src={logoDraft || DEFAULT_LOGO_URL}
+                      alt="Website Logo Preview"
+                      onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).src = DEFAULT_LOGO_URL;
+                      }}
+                      className="w-20 h-20 rounded-full object-cover ring-4 ring-white shadow-md bg-white"
+                    />
+                    <span className="text-[10px] font-bold text-slate-500">লাইভ প্রিভিউ</span>
+                  </div>
+
+                  <div className="flex-1 w-full space-y-2.5">
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                        লোগোর ইমেজ লিংক (URL)
+                      </label>
+                      <input
+                        type="text"
+                        value={logoDraft}
+                        onChange={(e) => {
+                          setLogoDraft(e.target.value);
+                          setLogoFeedback(null);
+                        }}
+                        placeholder="https://example.com/logo.png"
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      />
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <label className="px-3 py-2 rounded-xl bg-white hover:bg-blue-50 border border-blue-300 text-blue-800 text-xs font-bold cursor-pointer flex items-center gap-1.5 transition-all">
+                        <i className="fa-solid fa-upload"></i>
+                        <span>ফোন/কম্পিউটার থেকে আপলোড</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            if (file) {
+                              readImageAsDataUrl(
+                                file,
+                                1.5,
+                                (url) => {
+                                  setLogoDraft(url);
+                                  setLogoFeedback({ type: 'success', text: 'ছবি সিলেক্ট হয়েছে — এখন "লোগো সেভ করুন" বাটনে ক্লিক করুন।' });
+                                },
+                                (err) => setLogoFeedback({ type: 'error', text: err })
+                              );
+                            }
+                            e.target.value = '';
+                          }}
+                        />
+                      </label>
+
+                      <button
+                        type="button"
+                        onClick={handleSaveLogo}
+                        className="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all"
+                      >
+                        <i className="fa-solid fa-check"></i>
+                        <span>লোগো সেভ করুন</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={handleResetLogo}
+                        className="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition-all"
+                      >
+                        <i className="fa-solid fa-rotate-left"></i>
+                        <span>ডিফল্ট রিসেট</span>
+                      </button>
+                    </div>
+
+                    {logoFeedback && (
+                      <p
+                        className={`text-[11px] font-bold px-3 py-1.5 rounded-lg inline-block ${
+                          logoFeedback.type === 'success'
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : 'bg-rose-100 text-rose-700'
+                        }`}
+                      >
+                        {logoFeedback.text}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Home Banners Manager */}
+              <div className="p-4 sm:p-5 bg-white rounded-2xl border border-slate-200 space-y-5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="w-8 h-8 rounded-xl bg-indigo-700 text-white flex items-center justify-center text-sm shrink-0">
+                      <i className="fa-solid fa-images"></i>
+                    </span>
+                    <div>
+                      <h3 className="text-sm font-bold text-slate-900">হোম ব্যানার পরিচালনা ({banners.length})</h3>
+                      <p className="text-[11px] text-slate-500">নতুন ব্যানার যোগ করুন, ছবি বদলান, চালু/বন্ধ করুন বা মুছে ফেলুন</p>
+                    </div>
+                  </div>
+                </div>
+
+                {bannerFeedback && (
+                  <div
+                    className={`text-xs font-bold px-3 py-2 rounded-xl flex items-center justify-between ${
+                      bannerFeedback.type === 'success'
+                        ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                        : 'bg-rose-50 text-rose-700 border border-rose-200'
+                    }`}
+                  >
+                    <span>{bannerFeedback.text}</span>
+                    <button
+                      type="button"
+                      onClick={() => setBannerFeedback(null)}
+                      className="text-xs opacity-70 hover:opacity-100"
+                    >
+                      <i className="fa-solid fa-xmark"></i>
+                    </button>
+                  </div>
+                )}
+
+                {/* Add New Banner Form */}
+                <form onSubmit={handleAddBanner} className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
+                  <h4 className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                    <i className="fa-solid fa-plus-circle text-blue-600"></i>
+                    <span>নতুন ব্যানার যোগ করুন</span>
+                  </h4>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-600 mb-1">ব্যানার শিরোনাম *</label>
+                      <input
+                        type="text"
+                        value={newBannerTitle}
+                        onChange={(e) => setNewBannerTitle(e.target.value)}
+                        placeholder="যেমন: প্রতি রেফারে ৳১০ বোনাস!"
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-600 mb-1">ব্যাজ টেক্সট (ঐচ্ছিক)</label>
+                      <input
+                        type="text"
+                        value={newBannerBadge}
+                        onChange={(e) => setNewBannerBadge(e.target.value)}
+                        placeholder="যেমন: নতুন অফার / বিশেষ"
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-600 mb-1">ব্যানার ছবির লিংক (URL) *</label>
+                      <input
+                        type="text"
+                        value={newBannerImage}
+                        onChange={(e) => setNewBannerImage(e.target.value)}
+                        placeholder="https://example.com/banner.jpg"
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-600 mb-1">ক্লিক লিংক (ঐচ্ছিক)</label>
+                      <input
+                        type="text"
+                        value={newBannerLink}
+                        onChange={(e) => setNewBannerLink(e.target.value)}
+                        placeholder="/spin.html বা https://..."
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      />
+                    </div>
+                  </div>
+
+                  {newBannerImage && (
+                    <div className="rounded-xl overflow-hidden border border-slate-200 max-h-36 bg-slate-100">
+                      <img src={newBannerImage} alt="New Banner Preview" className="w-full h-32 object-cover" />
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <label className="px-3 py-2 rounded-xl bg-white hover:bg-blue-50 border border-blue-300 text-blue-800 text-xs font-bold cursor-pointer flex items-center gap-1.5 transition-all">
+                      <i className="fa-solid fa-cloud-arrow-up"></i>
+                      <span>ব্যানার ছবি আপলোড (সর্বোচ্চ 2MB)</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) {
+                            readImageAsDataUrl(
+                              file,
+                              2,
+                              (url) => {
+                                setNewBannerImage(url);
+                                setBannerFeedback(null);
+                              },
+                              (err) => setBannerFeedback({ type: 'error', text: err })
+                            );
+                          }
+                          e.target.value = '';
+                        }}
+                      />
+                    </label>
+                    <button
+                      type="submit"
+                      className="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all"
+                    >
+                      <i className="fa-solid fa-plus"></i>
+                      <span>ব্যানার যোগ করুন</span>
+                    </button>
+                  </div>
+                </form>
+
+                {/* Existing Banners List */}
+                <div className="space-y-3">
+                  {banners.length === 0 ? (
+                    <p className="text-xs text-slate-400 text-center py-6 bg-slate-50 rounded-xl border border-dashed border-slate-300">
+                      এখনো কোনো ব্যানার নেই। উপরের ফর্ম থেকে নতুন ব্যানার যোগ করুন।
+                    </p>
+                  ) : (
+                    banners.map((b, idx) => {
+                      const isEditing = editingBannerId === b.id;
+                      return (
+                        <div
+                          key={b.id}
+                          className={`p-3 rounded-xl border transition-all ${
+                            b.status === 'active' ? 'bg-white border-slate-200' : 'bg-slate-50 border-slate-200 opacity-80'
+                          }`}
+                        >
+                          {isEditing ? (
+                            <div className="space-y-3">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <input
+                                  type="text"
+                                  value={editBannerTitle}
+                                  onChange={(e) => setEditBannerTitle(e.target.value)}
+                                  placeholder="ব্যানার শিরোনাম"
+                                  className="px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold"
+                                />
+                                <input
+                                  type="text"
+                                  value={editBannerBadge}
+                                  onChange={(e) => setEditBannerBadge(e.target.value)}
+                                  placeholder="ব্যাজ টেক্সট (ঐচ্ছিক)"
+                                  className="px-3 py-2 rounded-lg border border-slate-300 text-xs"
+                                />
+                                <input
+                                  type="text"
+                                  value={editBannerImage}
+                                  onChange={(e) => setEditBannerImage(e.target.value)}
+                                  placeholder="ছবির লিংক (URL)"
+                                  className="px-3 py-2 rounded-lg border border-slate-300 text-xs"
+                                />
+                                <input
+                                  type="text"
+                                  value={editBannerLink}
+                                  onChange={(e) => setEditBannerLink(e.target.value)}
+                                  placeholder="ক্লিক লিংক (ঐচ্ছিক)"
+                                  className="px-3 py-2 rounded-lg border border-slate-300 text-xs"
+                                />
+                              </div>
+
+                              {editBannerImage && (
+                                <img
+                                  src={editBannerImage}
+                                  alt="Edit Preview"
+                                  className="w-full h-28 object-cover rounded-lg border border-slate-200"
+                                />
+                              )}
+
+                              <div className="flex flex-wrap items-center gap-2">
+                                <label className="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-800 text-xs font-bold cursor-pointer flex items-center gap-1.5">
+                                  <i className="fa-solid fa-image"></i>
+                                  <span>নতুন ছবি আপলোড</span>
+                                  <input
+                                    type="file"
+                                    accept="image/*"
+                                    className="hidden"
+                                    onChange={(e) => {
+                                      const file = e.target.files?.[0];
+                                      if (file) {
+                                        readImageAsDataUrl(
+                                          file,
+                                          2,
+                                          (url) => setEditBannerImage(url),
+                                          (err) => setBannerFeedback({ type: 'error', text: err })
+                                        );
+                                      }
+                                      e.target.value = '';
+                                    }}
+                                  />
+                                </label>
+                                <button
+                                  type="button"
+                                  onClick={() => handleSaveEditBanner(b.id)}
+                                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
+                                >
+                                  <i className="fa-solid fa-check mr-1"></i>সেভ করুন
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setEditingBannerId(null)}
+                                  className="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold"
+                                >
+                                  বাতিল
+                                </button>
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                              <div className="flex items-center gap-3 min-w-0">
+                                <img
+                                  src={b.image_url}
+                                  alt={b.title}
+                                  className="w-24 h-14 object-cover rounded-lg border border-slate-200 shrink-0 bg-slate-100"
+                                />
+                                <div className="min-w-0">
+                                  <p className="text-xs font-bold text-slate-900 truncate">{b.title}</p>
+                                  <div className="flex flex-wrap items-center gap-1.5 mt-1">
+                                    {b.badge && (
+                                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">
+                                        {b.badge}
+                                      </span>
+                                    )}
+                                    <span
+                                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                                        b.status === 'active'
+                                          ? 'bg-emerald-100 text-emerald-700'
+                                          : 'bg-slate-200 text-slate-600'
+                                      }`}
+                                    >
+                                      {b.status === 'active' ? 'সক্রিয়' : 'নিষ্ক্রিয়'}
+                                    </span>
+                                  </div>
+                                  {b.link && (
+                                    <p className="text-[10px] text-slate-400 truncate mt-0.5">{b.link}</p>
+                                  )}
+                                </div>
+                              </div>
+
+                              <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                                <button
+                                  type="button"
+                                  onClick={() => handleMoveBanner(idx, -1)}
+                                  disabled={idx === 0}
+                                  className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-700 text-xs flex items-center justify-center"
+                                  title="উপরে নিন"
+                                >
+                                  <i className="fa-solid fa-arrow-up"></i>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleMoveBanner(idx, 1)}
+                                  disabled={idx === banners.length - 1}
+                                  className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-700 text-xs flex items-center justify-center"
+                                  title="নিচে নিন"
+                                >
+                                  <i className="fa-solid fa-arrow-down"></i>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleToggleBannerStatus(b.id)}
+                                  className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold ${
+                                    b.status === 'active'
+                                      ? 'bg-amber-100 hover:bg-amber-200 text-amber-800'
+                                      : 'bg-emerald-100 hover:bg-emerald-200 text-emerald-800'
+                                  }`}
+                                >
+                                  {b.status === 'active' ? 'বন্ধ করুন' : 'চালু করুন'}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => startEditBanner(b)}
+                                  className="px-2.5 py-1.5 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-800 text-[11px] font-bold"
+                                >
+                                  <i className="fa-solid fa-pen mr-1"></i>এডিট
+                                </button>
+                                {confirmDeleteBannerId === b.id ? (
+                                  <>
+                                    <button
+                                      type="button"
+                                      onClick={() => handleDeleteBanner(b.id)}
+                                      className="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold"
+                                    >
+                                      নিশ্চিত
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => setConfirmDeleteBannerId(null)}
+                                      className="px-2 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-bold"
+                                    >
+                                      না
+                                    </button>
+                                  </>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    onClick={() => setConfirmDeleteBannerId(b.id)}
+                                    className="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold"
+                                  >
+                                    <i className="fa-solid fa-trash"></i>
+                                  </button>
+                                )}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
               </div>
 
               {/* Notice Editor */}
@@ -1509,7 +2500,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   onChange={(e) => store.saveNotice({ ...notice, message: e.target.value })}
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
                 />
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <label className="flex items-center gap-2 text-xs text-slate-700 font-semibold cursor-pointer">
                     <input
                       type="checkbox"
@@ -1520,29 +2511,22 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <span>নোটিশ সক্রিয় রাখুন</span>
                   </label>
                   <button
-                    onClick={() => alert('নোটিশ আপডেট সেভ হয়েছে!')}
-                    className="px-3 py-1 bg-blue-600 text-white font-bold text-xs rounded-lg"
+                    type="button"
+                    onClick={() => {
+                      store.saveNotice({ ...notice });
+                      setNoticeFeedback('নোটিশ আপডেট সেভ হয়েছে!');
+                      window.setTimeout(() => setNoticeFeedback(null), 3000);
+                    }}
+                    className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-lg"
                   >
                     সেভ করুন
                   </button>
+                  {noticeFeedback && (
+                    <span className="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">
+                      {noticeFeedback}
+                    </span>
+                  )}
                 </div>
-              </div>
-
-              {/* Banners List */}
-              <div className="space-y-2">
-                <h3 className="text-xs font-bold text-slate-800">হোম ব্যানার সমূহ ({banners.length}):</h3>
-                {banners.map((b) => (
-                  <div key={b.id} className="p-3 bg-white rounded-xl border border-slate-200 flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-3">
-                      <img src={b.image_url} alt="" className="w-16 h-10 object-cover rounded-lg" />
-                      <div>
-                        <span className="font-bold text-slate-800">{b.title}</span>
-                        <span className="text-[10px] text-slate-400 block">{b.badge}</span>
-                      </div>
-                    </div>
-                    <span className="text-green-600 font-bold">সক্রিয়</span>
-                  </div>
-                ))}
               </div>
             </div>
           )}

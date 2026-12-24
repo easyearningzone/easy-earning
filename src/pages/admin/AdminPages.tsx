@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AdminGuard } from '../../components/layout/AdminGuard';
 import { store } from '../../lib/store';
+import { DEFAULT_LOGO_URL } from '../../lib/initialData';
 import { Task, SiteSettings } from '../../types/database';
 
 export const AdminLoginPage: React.FC = () => {
@@ -23,7 +24,7 @@ export const AdminLoginPage: React.FC = () => {
       <div className="bg-slate-900 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-800 space-y-4">
         <div className="text-center space-y-1">
           <img
-            src="/assets/aistudio/WhatsApp_Image_2026-12-24_at_5.35.08_PM_65520de9.jpeg"
+            src={store.getSettings().logo_url || DEFAULT_LOGO_URL}
             alt="Logo"
             className="w-20 h-20 object-cover mx-auto drop-shadow-md rounded-full ring-2 ring-amber-400/50"
           />
