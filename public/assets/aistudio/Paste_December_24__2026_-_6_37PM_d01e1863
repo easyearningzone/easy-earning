@@ -1,0 +1,2902 @@
+<!DOCTYPE html><html lang="bn"><head>
+<meta charset="UTF-8"/><title>ফেসবুক মার্কেটিং</title><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="description" content="QUICK ZONE BD.COM"/><link rel="canonical" href="https://quickzonebd.com/fb/marketing"/><meta property="og:title" content="QUICK ZONE BD"/><meta property="og:description" content="QUICK ZONE BD.COM"/><meta property="og:type" content="website"/><meta property="og:url" content="https://quickzonebd.com/fb/marketing"/><meta property="og:image" content="https://quickzonebd.com/images/og-default.jpg"/><meta name="csrf-token" content="zpC0fZwgVwvz7WNAgUrouXbfHQWZS07nrpr80CiD"/><meta name="referrer" content="strict-origin-when-cross-origin"/><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><link rel="icon" type="image/png" href="https://quickzonebd.com/favicon.png?v=1788040400">
+<link rel="shortcut icon" type="image/png" href="https://quickzonebd.com/favicon.png?v=1788040400">
+<link rel="apple-touch-icon" href="https://quickzonebd.com/favicon.png?v=1788040400">
+<meta name="msapplication-TileImage" content="https://quickzonebd.com/favicon.png?v=1788040400">
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet"/><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>:root{--header-h:60px;--footer-h:82px;--bg:#fffdf0;--icon:#2689ED;--hover:#2689ED;--text:#000000;}html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:'Noto Sans Bengali',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;scroll-behavior:smooth;overflow-x:hidden}.main-shell{padding-top:calc(var(--header-h) + 14px);padding-bottom:calc(var(--footer-h) + env(safe-area-inset-bottom) + 18px)}#fixed-header{position:fixed;top:0;left:0;right:0;z-index:11050;background:transparent}a,a:hover,a:focus,a:active,a:visited{color:var(--icon);text-decoration:none!important;-webkit-text-decoration-skip:objects}a:hover,a:focus{color:var(--hover)}.btn,a.btn,button,[role="button"]{text-decoration:none!important}*,*::before,*::after{-webkit-tap-highlight-color:transparent}a:focus,button:focus,.btn:focus{outline:none!important;box-shadow:none!important}a:focus-visible,button:focus-visible,.btn:focus-visible{outline:2px solid rgba(0,0,0,.15)!important;outline-offset:2px;border-radius:10px}.skip-link{position:absolute;left:-9999px;top:auto}.skip-link:focus{left:8px;top:8px;background:#111;color:#fff;padding:8px 12px;z-index:10000;border-radius:6px}input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none!important;margin:0!important}input[type="number"]{-moz-appearance:textfield!important}@media (min-width:768px){.main-shell{padding-bottom:calc(var(--footer-h) + 24px)}}</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to content</a>
+<div id="fixed-header"><style>
+    .db-topbar{
+        position:relative;
+        display:grid;
+        grid-template-columns:minmax(44px, auto) minmax(0, 1fr) minmax(72px, auto);
+        align-items:center;
+        width:100%;
+        gap:10px;
+        min-height:56px;
+        padding:8px 12px;
+        color:#fff;
+        background:#FF6600;
+        box-shadow:0 10px 24px rgba(255, 102, 0, .26);
+        border-bottom:1px solid rgba(255,255,255,.18);
+        z-index:1;
+        overflow:hidden;
+    }
+    .db-topbar::before{
+        content:"";
+        position:absolute;
+        inset:0;
+        pointer-events:none;
+        background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0));
+    }
+    .db-topbar__left,
+    .db-topbar__right{
+        display:flex;
+        align-items:center;
+        gap:6px;
+        position:relative;
+        z-index:2;
+    }
+    .db-topbar__left{
+        justify-content:flex-start;
+    }
+    .db-topbar__right{
+        justify-content:flex-end;
+    }
+    .db-topbar__menu,
+    .db-topbar__icon,
+    .db-topbar__profile{
+        flex:0 0 auto;
+        width:32px;
+        height:32px;
+        border:none;
+        border-radius:11px;
+        color:#fff;
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        background:rgba(255,255,255,.18);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.2);
+        backdrop-filter:blur(10px);
+        -webkit-tap-highlight-color:transparent;
+    }
+    .db-topbar__menu{
+        cursor:pointer;
+        font-size:14px;
+    }
+    .db-topbar__icon,
+    .db-topbar__profile{
+        text-decoration:none;
+    }
+    .db-topbar__center{
+        display:flex;
+        justify-content:center;
+        min-width:0;
+        position:relative;
+        z-index:2;
+    }
+    .db-brand{
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        min-width:0;
+        color:#fff;
+        width:100%;
+    }
+    .db-brand:hover{
+        color:#fff;
+    }
+    .db-brand__title{
+        display:block;
+        max-width:min(70vw, 420px);
+        text-align:center;
+        font-size:17px;
+        font-weight:900;
+        letter-spacing:.05em;
+        white-space:nowrap;
+        overflow:hidden;
+        text-overflow:ellipsis;
+        text-transform:uppercase;
+        color:rgba(255,255,255,.98);
+        text-shadow:0 1px 10px rgba(6, 18, 45, .24);
+    }
+    .db-topbar__profile{
+        overflow:hidden;
+        font-size:11px;
+        font-weight:800;
+        letter-spacing:.08em;
+        background:rgba(255,255,255,.16);
+    }
+    @media (max-width: 640px){
+        .db-topbar{
+            grid-template-columns:minmax(42px, auto) minmax(0, 1fr) minmax(66px, auto);
+            min-height:52px;
+            padding:6px 8px;
+            gap:6px;
+        }
+        .db-topbar__menu,
+        .db-topbar__icon,
+        .db-topbar__profile{
+            width:28px;
+            height:28px;
+            border-radius:9px;
+        }
+        .db-brand__title{
+            max-width:min(62vw, 240px);
+            font-size:13px;
+        }
+    }
+</style>
+
+<header class="db-topbar">
+    <div class="db-topbar__left">
+        <button onclick="toggleSidebar && toggleSidebar()" aria-label="Sidebar" class="db-topbar__menu" type="button">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+
+    <div class="db-topbar__center">
+        <a href="https://quickzonebd.com/dashboard" class="db-brand" aria-label="Dashboard home">
+            <span class="db-brand__title">QUICK ZONE BD</span>
+        </a>
+    </div>
+
+    <div class="db-topbar__right">
+                    <a href="https://quickzonebd.com/dashboard?notice=1" class="db-topbar__icon" aria-label="Notice" title="নোটিশ" data-dashboard-notice-trigger>
+                <i class="fa-solid fa-bell"></i>
+            </a>
+        
+        <a href="https://quickzonebd.com/profile" class="db-topbar__profile" title="Profile" aria-label="Profile">
+            <i class="fa-solid fa-user"></i>
+        </a>
+    </div>
+</header>
+</div>
+<style>
+    :root {
+        --sb-primary: #FF6600;
+        --sb-secondary: #C2410C;
+        --sb-danger: #DC2626;
+        --sb-ink: #431407;
+        --sb-surface: rgba(255, 255, 255, 0.16);
+        --sb-line: rgba(255, 255, 255, 0.22);
+        --sb-menu-bg: #fff7ed;
+        --sb-menu-active: #fff;
+        --sb-menu-text: #7c2d12;
+        --sb-shadow: rgba(124, 45, 18, 0.24);
+    }
+
+    .sb-reset,
+    .sb-reset:focus,
+    .sb-reset:hover,
+    .sb-reset:active {
+        text-decoration: none !important;
+        outline: none !important;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .sb-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 12000;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        background: rgba(7, 16, 38, 0.54);
+        backdrop-filter: blur(8px);
+        transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+
+    .sb-backdrop.is-visible {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .sb-shell {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 13000;
+        width: min(86vw, 336px);
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        color: #fff;
+        background: var(--sb-primary);
+        border-right: 1px solid rgba(124, 45, 18, 0.18);
+        box-shadow: 24px 0 54px var(--sb-shadow);
+        transform: translateX(-104%);
+        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        overflow: hidden;
+    }
+
+    .sb-shell.is-open {
+        transform: translateX(0);
+    }
+
+    .sb-shell::before,
+    .sb-shell::after {
+        display: none;
+    }
+
+    .sb-top {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex: 0 0 auto;
+        padding: 16px 16px 12px;
+    }
+
+    .sb-top__eyebrow {
+        display: block;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.78);
+    }
+
+    .sb-top__title {
+        display: block;
+        margin-top: 4px;
+        font-size: 18px;
+        font-weight: 900;
+        letter-spacing: 0.01em;
+        color: #fff;
+    }
+
+    .sb-close {
+        width: 34px;
+        height: 34px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 12px;
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.16);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        transition: transform 0.22s ease, background 0.22s ease;
+        cursor: pointer;
+    }
+
+    .sb-close:hover {
+        transform: scale(1.04);
+        background: rgba(255, 255, 255, 0.24);
+    }
+
+    .sb-profile-box {
+        text-align: center;
+        padding: 16px 14px 4px;
+        margin: 0 14px 10px;
+        background: #ffffff;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        box-shadow: 0 10px 25px rgba(124, 45, 18, 0.15);
+    }
+
+    .side-img-wrap {
+        width: 84px;
+        height: 84px;
+        margin: 0 auto 10px;
+        padding: 3px;
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    .side-img-wrap img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: #fff;
+        object-fit: cover;
+        border: 2px solid #fff;
+    }
+
+    .side-avatar-fallback {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: #fff;
+        color: #d97706;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        font-weight: 900;
+        border: 2px solid #fff;
+    }
+
+    .side-user-name {
+        font-size: 18px;
+        font-weight: 800;
+        color: #1e293b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1.25;
+    }
+
+    .side-account-badge {
+        background: #FB8C00;
+        color: #ffffff !important;
+        min-height: 32px;
+        height: 32px;
+        padding: 0 20px;
+        border-radius: 8px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 12.5px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        vertical-align: middle;
+        margin-top: 8px;
+        border: 2px solid #000080;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 8px rgba(251, 140, 0, 0.3);
+        transition: background 0.2s, box-shadow 0.2s;
+        box-sizing: border-box;
+    }
+
+    .side-account-badge span {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+    }
+
+    .side-account-badge.is-super {
+        background: #007bff !important;
+        border: 2px solid #000080 !important;
+        box-shadow: 0 2px 8px rgba(0, 123, 255, 0.45) !important;
+        color: #ffffff !important;
+    }
+
+    .side-affiliate {
+        font-size: 14.5px;
+        color: #334155;
+        margin-top: 10px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        cursor: pointer;
+        transition: transform 0.15s;
+    }
+
+    .side-affiliate:hover {
+        transform: scale(1.02);
+    }
+
+    .progress-line-divider {
+        height: 4px;
+        background: linear-gradient(90deg, #FB8C00, #ffaa40);
+        width: 90%;
+        margin: 14px auto 6px;
+        border-radius: 999px;
+    }
+
+    .sb-scroll {
+        position: relative;
+        z-index: 1;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        padding: 0 14px 108px;
+    }
+
+    .sb-scroll::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .sb-scroll::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.38);
+        border-radius: 999px;
+    }
+
+    .sb-section + .sb-section {
+        margin-top: 18px;
+    }
+
+    .sb-section__title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: 8px 0 12px;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 0.66rem;
+        font-weight: 900;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+    .sb-section__title::before,
+    .sb-section__title::after {
+        content: "";
+        width: 24px;
+        height: 2px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.82);
+    }
+
+    .sb-nav {
+        display: grid;
+        gap: 8px;
+    }
+
+    .sb-item,
+    .sb-item:link,
+    .sb-item:visited,
+    a.sb-item,
+    a.sb-item:link,
+    a.sb-item:visited {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 58px;
+        padding: 0.76rem 0.8rem;
+        border-radius: 20px;
+        color: #1e293b !important;
+        text-decoration: none !important;
+        background: var(--sb-menu-bg);
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        box-shadow:
+            0 10px 20px rgba(124, 45, 18, 0.16),
+            inset 0 1px 0 rgba(255, 255, 255, 0.92);
+        transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease, background 0.24s ease, color 0.24s ease;
+        overflow: visible;
+    }
+
+    .sb-item::before {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.34);
+        pointer-events: none;
+    }
+
+    .sb-item:hover::before,
+    .sb-item:focus-visible::before {
+        transform: none;
+    }
+
+    .sb-item:hover,
+    .sb-item:focus-visible,
+    a.sb-item:hover,
+    a.sb-item:focus-visible {
+        transform: translateX(4px);
+        border-color: #fff;
+        background: #ffffff !important;
+        box-shadow: 0 16px 30px rgba(124, 45, 18, 0.2);
+        color: var(--sb-primary, #FF6600) !important;
+    }
+
+    .sb-item:hover .sb-item__label,
+    .sb-item:focus-visible .sb-item__label,
+    a.sb-item:hover .sb-item__label,
+    a.sb-item:focus-visible .sb-item__label {
+        color: var(--sb-primary, #FF6600) !important;
+    }
+
+    .sb-item:hover .sb-item__arrow,
+    .sb-item:focus-visible .sb-item__arrow,
+    a.sb-item:hover .sb-item__arrow,
+    a.sb-item:focus-visible .sb-item__arrow {
+        opacity: 1;
+        transform: translateX(3px);
+        color: var(--sb-primary, #FF6600) !important;
+    }
+
+    .sb-item:active {
+        transform: translateX(2px) scale(0.985);
+    }
+
+    .sb-item.is-active,
+    a.sb-item.is-active {
+        background: var(--sb-menu-active, #ffffff) !important;
+        border-color: #fff;
+        box-shadow: 0 18px 34px rgba(124, 45, 18, 0.24);
+        color: var(--sb-primary, #FF6600) !important;
+    }
+
+    .sb-item.is-active .sb-item__label {
+        color: var(--sb-primary, #FF6600) !important;
+        font-weight: 900;
+    }
+
+    .sb-item.is-active .sb-item__arrow {
+        color: var(--sb-primary, #FF6600) !important;
+        opacity: 1;
+    }
+
+    .sb-item__left {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .sb-item__icon {
+        width: 38px;
+        height: 38px;
+        box-sizing: border-box;
+        border-radius: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        flex: 0 0 auto;
+        background: var(--sb-primary);
+        border: 2px solid rgba(255, 255, 255, 0.95);
+        box-shadow:
+            0 9px 18px rgba(194, 65, 12, 0.28),
+            inset 0 1px 0 rgba(255, 255, 255, 0.32);
+        transition: transform 0.26s ease, filter 0.26s ease;
+    }
+
+    .sb-item:hover .sb-item__icon,
+    .sb-item:focus-visible .sb-item__icon {
+        transform: translateY(-2px) rotate(-6deg) scale(1.04);
+        filter: saturate(1.08);
+    }
+
+    .sb-item__label {
+        color: #1e293b !important;
+        font-size: 0.84rem;
+        font-weight: 800;
+        line-height: 1.35;
+        word-break: break-word;
+        transition: color 0.2s ease;
+    }
+
+    .sb-item__arrow {
+        position: relative;
+        z-index: 1;
+        font-size: 0.78rem;
+        opacity: 0.74;
+        color: #94a3b8 !important;
+        transition: transform 0.22s ease, opacity 0.22s ease, color 0.22s ease;
+        flex: 0 0 auto;
+    }
+
+    .sb-item--toggle {
+        width: 100%;
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        cursor: pointer;
+        text-align: left;
+    }
+
+    .sb-item--toggle.is-open .sb-item__arrow {
+        opacity: 1;
+        transform: rotate(180deg);
+    }
+
+    .sb-submenu {
+        display: grid;
+        gap: 8px;
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        padding: 0 4px;
+        transition: max-height 0.32s ease, opacity 0.24s ease, padding-top 0.24s ease;
+    }
+
+    .sb-submenu.is-open {
+        max-height: 180px;
+        opacity: 1;
+        padding-top: 8px;
+    }
+
+    .sb-submenu__link,
+    .sb-submenu__link:link,
+    .sb-submenu__link:visited {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 0.72rem 0.82rem;
+        border-radius: 16px;
+        color: #1e293b !important;
+        text-decoration: none !important;
+        background: rgba(255, 247, 237, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.48);
+        transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, color 0.22s ease;
+    }
+
+    .sb-submenu__link:hover,
+    .sb-submenu__link:focus-visible,
+    .sb-submenu__link.is-active {
+        transform: translateX(4px);
+        border-color: #fff;
+        background: #fff !important;
+        color: var(--sb-primary, #FF6600) !important;
+    }
+
+    .sb-footer {
+        margin-top: 18px;
+    }
+
+    .sb-item--danger .sb-item__icon,
+    .sb-item--admin .sb-item__icon {
+        background: var(--sb-primary);
+        box-shadow: 0 12px 22px rgba(194, 65, 12, 0.24);
+    }
+
+    .sb-toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(92px + env(safe-area-inset-bottom));
+        z-index: 14050;
+        min-width: 180px;
+        max-width: calc(100vw - 28px);
+        padding: 0.78rem 1rem;
+        border-radius: 16px;
+        background: rgba(15, 23, 42, 0.94);
+        color: #fff;
+        font-size: 0.78rem;
+        font-weight: 800;
+        line-height: 1.5;
+        text-align: center;
+        box-shadow: 0 18px 34px rgba(15, 23, 42, 0.24);
+        transform: translateX(-50%) translateY(12px);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+    }
+
+    .sb-toast.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 640px) {
+        .sb-shell {
+            width: min(90vw, 320px);
+        }
+
+        .sb-top {
+            padding: 14px 12px 10px;
+        }
+
+        .sb-profile {
+            margin: 0 12px 12px;
+            padding: 12px;
+            border-radius: 22px;
+        }
+
+        .sb-profile__head {
+            gap: 9px;
+        }
+
+        .sb-avatar {
+            width: 62px;
+            height: 62px;
+            border-radius: 999px;
+        }
+
+        .sb-avatar img {
+            border-radius: 999px;
+        }
+
+        .sb-avatar__fallback {
+            border-radius: 999px;
+            font-size: 1rem;
+        }
+
+        .sb-profile__name {
+            font-size: 16px;
+        }
+
+        .sb-copy {
+            gap: 6px;
+            padding: 0.62rem;
+            border-radius: 16px;
+        }
+
+        .sb-copy__label {
+            font-size: 0.7rem;
+        }
+
+        .sb-copy__value {
+            font-size: 0.86rem;
+        }
+
+        .sb-copy__icon {
+            width: 30px;
+            height: 30px;
+        }
+
+        .sb-scroll {
+            padding: 0 12px 102px;
+        }
+
+        .sb-item {
+            min-height: 54px;
+            padding: 0.72rem 0.74rem;
+            border-radius: 18px;
+        }
+
+        .sb-item__icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 13px;
+        }
+
+        .sb-item__label {
+            font-size: 0.8rem;
+        }
+    }
+</style>
+
+<div id="sidebar-backdrop" class="sb-backdrop" onclick="closeSidebar()"></div>
+
+<aside id="sidebar" class="sb-shell" aria-hidden="true">
+    <div class="sb-top">
+        <div>
+            <span class="sb-top__eyebrow">ইউজার প্যানেল</span>
+            <span class="sb-top__title">সাইডবার মেনু</span>
+        </div>
+
+        <button onclick="closeSidebar()" aria-label="Close" class="sb-close sb-reset" type="button">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <section class="sb-profile-box">
+        <div class="side-img-wrap">
+                            <div class="side-avatar-fallback">Me</div>
+                    </div>
+
+        <div class="side-user-name">
+            My earning zone
+                            <i class="fa-solid fa-circle-check" style="color: #007bff; font-size: 15px; margin-left: 4px;" role="img" aria-label="Verified" title="Verified"></i>
+                    </div>
+
+        
+        <div class="side-account-badge is-super"><span>SUPER ACCESS</span></div>
+
+        <div class="side-affiliate" onclick="copyReferralCode()" title="ক্লিক করে কপি করুন">
+            <span>এফিলিয়েট আইডিঃ <strong id="referralCode">191494</strong></span>
+            <i class="fa-regular fa-copy" style="color: var(--sb-primary, #FB8C00); font-size: 16px; cursor: pointer;"></i>
+        </div>
+
+        <div class="progress-line-divider"></div>
+    </section>
+
+    <div class="sb-scroll">
+        <section class="sb-section">
+            <div class="sb-section__title">মেইন মেনু</div>
+
+            <nav class="sb-nav">
+                                    <a href="https://quickzonebd.com/dashboard"
+                                              class="sb-item sb-reset ">
+                        <span class="sb-item__left">
+                            <span class="sb-item__icon">
+                                <i class="fa-solid fa-house"></i>
+                            </span>
+                            <span class="sb-item__label">হোম</span>
+                        </span>
+                        <i class="fa-solid fa-arrow-right sb-item__arrow"></i>
+                    </a>
+                                    <a href="https://quickzonebd.com/subscription"
+                                              class="sb-item sb-reset ">
+                        <span class="sb-item__left">
+                            <span class="sb-item__icon">
+                                <i class="fa-solid fa-crown"></i>
+                            </span>
+                            <span class="sb-item__label">Subscription Manage</span>
+                        </span>
+                        <i class="fa-solid fa-arrow-right sb-item__arrow"></i>
+                    </a>
+                                    <a href="https://quickzonebd.com/profile"
+                                              class="sb-item sb-reset ">
+                        <span class="sb-item__left">
+                            <span class="sb-item__icon">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+                            <span class="sb-item__label">প্রোফাইল</span>
+                        </span>
+                        <i class="fa-solid fa-arrow-right sb-item__arrow"></i>
+                    </a>
+                                    <a href="https://quickzonebd.com/voucher"
+                                              class="sb-item sb-reset ">
+                        <span class="sb-item__left">
+                            <span class="sb-item__icon">
+                                <i class="fa-solid fa-wallet"></i>
+                            </span>
+                            <span class="sb-item__label">ভাউচার ব্যালেন্স</span>
+                        </span>
+                        <i class="fa-solid fa-arrow-right sb-item__arrow"></i>
+                    </a>
+                                    <a href="https://quickzonebd.com/withdraw"
+                                              class="sb-item sb-reset ">
+                        <span class="sb-item__left">
+                            <span class="sb-item__icon">
+                                <i class="fa-solid fa-hand-holding-dollar"></i>
+                            </span>
+                            <span class="sb-item__label">উত্তোলন করুন</span>
+                        </span>
+                        <i class="fa-solid fa-arrow-right sb-item__arrow"></i>
+                    </a>
+                                    <a href="https://quickzonebd.com/income-history"
+                                              class="sb-item sb-reset ">
+                        <span class="sb-item__left">
+                            <span class="sb-item__icon">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </span>
+                            <span class="sb-item__label">ইনকাম হিস্ট্রি</span>
+                        </span>
+                        <i class="fa-solid fa-arrow-right sb-item__arrow"></i>
+                    </a>
+                                    <a href="https://quickzonebd.com/balance-adjustment-history"
+                                              class="sb-item sb-reset ">
+                        <span class="sb-item__left">
+                            <span class="sb-item__icon">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                            </span>
+                            <span class="sb-item__label">ব্যালেন্স হিস্ট্রি</span>
+                        </span>
+                        <i class="fa-solid fa-arrow-right sb-item__arrow"></i>
+                    </a>
+                                    <a href="https://quickzonebd.com/my-payments"
+                                              class="sb-item sb-reset ">
+                        <span class="sb-item__left">
+                            <span class="sb-item__icon">
+                                <i class="fa-solid fa-credit-card"></i>
+                            </span>
+                            <span class="sb-item__label">পেমেন্ট হিস্ট্রি</span>
+                        </span>
+                        <i class="fa-solid fa-arrow-right sb-item__arrow"></i>
+                    </a>
+                                    <a href="https://quickzonebd.com/reviews"
+                                              class="sb-item sb-reset ">
+                        <span class="sb-item__left">
+                            <span class="sb-item__icon">
+                                <i class="fa-solid fa-star"></i>
+                            </span>
+                            <span class="sb-item__label">রেটিং রিভিউ</span>
+                        </span>
+                        <i class="fa-solid fa-arrow-right sb-item__arrow"></i>
+                    </a>
+                                    <a href="https://quickzonebd.com/helpline"
+                                              class="sb-item sb-reset ">
+                        <span class="sb-item__left">
+                            <span class="sb-item__icon">
+                                <i class="fa-solid fa-headset"></i>
+                            </span>
+                            <span class="sb-item__label">সাপোর্ট সেন্টার</span>
+                        </span>
+                        <i class="fa-solid fa-arrow-right sb-item__arrow"></i>
+                    </a>
+                            </nav>
+        </section>
+
+       
+
+        <section class="sb-section">
+            <div class="sb-section__title">অ্যাকাউন্ট</div>
+
+            <nav class="sb-nav">
+                
+                <button type="button"
+                        id="settings-trigger"
+                        onclick="toggleSettings()"
+                        class="sb-item sb-item--toggle sb-reset "
+                        aria-expanded="false">
+                    <span class="sb-item__left">
+                        <span class="sb-item__icon">
+                            <i class="fa-solid fa-gear"></i>
+                        </span>
+                        <span class="sb-item__label">সেটিংস</span>
+                    </span>
+                    <i class="fa-solid fa-chevron-down sb-item__arrow"></i>
+                </button>
+
+                <div id="settings-sub" class="sb-submenu ">
+                                            <a href="https://quickzonebd.com/profile" class="sb-submenu__link sb-reset ">
+                            <i class="fa-solid fa-circle-dot" style="font-size:10px;"></i>
+                            <span>প্রোফাইল সেটিংস</span>
+                        </a>
+                                            <a href="https://quickzonebd.com/user/change-password" class="sb-submenu__link sb-reset ">
+                            <i class="fa-solid fa-circle-dot" style="font-size:10px;"></i>
+                            <span>পাসওয়ার্ড সেটিংস</span>
+                        </a>
+                                    </div>
+            </nav>
+        </section>
+
+        <div class="sb-footer">
+            <a href="javascript:void(0);"
+               class="sb-item sb-item--danger sb-reset"
+               onclick="event.preventDefault();document.getElementById('logout-form').submit();">
+                <span class="sb-item__left">
+                    <span class="sb-item__icon">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </span>
+                    <span class="sb-item__label">লগ আউট</span>
+                </span>
+                <i class="fa-solid fa-arrow-right sb-item__arrow"></i>
+            </a>
+        </div>
+
+        <form id="logout-form" action="https://quickzonebd.com/logout" method="POST" style="display:none;"><input type="hidden" name="_token" value="zpC0fZwgVwvz7WNAgUrouXbfHQWZS07nrpr80CiD" autocomplete="off"></form>
+    </div>
+</aside>
+
+<div id="sidebar-toast" class="sb-toast" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+    function toggleSettings() {
+        const submenu = document.getElementById('settings-sub');
+        const trigger = document.getElementById('settings-trigger');
+
+        if (!submenu || !trigger) {
+            return;
+        }
+
+        const isOpen = submenu.classList.toggle('is-open');
+        trigger.classList.toggle('is-open', isOpen);
+        trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function showSidebarToast(message) {
+        const toast = document.getElementById('sidebar-toast');
+
+        if (!toast) {
+            return;
+        }
+
+        toast.textContent = message;
+        toast.classList.add('is-visible');
+
+        window.clearTimeout(window.__sidebarToastTimer);
+        window.__sidebarToastTimer = window.setTimeout(function () {
+            toast.classList.remove('is-visible');
+        }, 1800);
+    }
+
+    function copyReferralCode() {
+        const element = document.getElementById('referralCode');
+        const container = document.querySelector('.side-affiliate');
+        const text = element ? element.textContent.trim() : '';
+
+        if (!text) {
+            return;
+        }
+
+        const onSuccess = function () {
+            if (container) {
+                if (!container.dataset.originalHtml) {
+                    container.dataset.originalHtml = container.innerHTML;
+                }
+                container.innerHTML = '<span style="color:#059669; font-weight:800; display:inline-flex; align-items:center; gap:6px;"><i class="fa-solid fa-circle-check" style="font-size:16px;"></i> কপি সফল হয়েছে!</span>';
+                window.clearTimeout(window.__sideAffiliateTimer);
+                window.__sideAffiliateTimer = window.setTimeout(function () {
+                    container.innerHTML = container.dataset.originalHtml;
+                }, 1800);
+            }
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(onSuccess).catch(function () {
+                fallbackCopyReferralCode(text, onSuccess);
+            });
+            return;
+        }
+
+        fallbackCopyReferralCode(text, onSuccess);
+    }
+
+    function fallbackCopyReferralCode(text, callback) {
+        const input = document.createElement('input');
+        input.value = text;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+
+        if (typeof callback === 'function') {
+            callback();
+        }
+    }
+
+    function handleSidebarAvatarError(image) {
+        const avatar = image.closest('.sb-avatar');
+
+        if (avatar) {
+            avatar.classList.add('is-fallback');
+        }
+
+        image.removeAttribute('src');
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('#sidebar a[href], #sidebar .sb-submenu__link').forEach(function (link) {
+            link.addEventListener('click', function () {
+                if (typeof closeSidebar === 'function') {
+                    closeSidebar();
+                }
+            });
+        });
+    });
+</script>
+<main id="main-content" class="main-shell px-2">
+<style>
+  :root{
+    --fbm-bg: #ffffff;
+    --fbm-ink: #000000;
+    --fbm-brand: #FF6600;
+    --fbm-brand-2: #FF6600;
+    --fbm-brand-rgb: 255, 102, 0;
+    --fbm-brand-dark: #c75000;
+    --fbm-brand-soft: #fff2e8;
+    --fbm-alert: #E4002B;
+    --fbm-deep: #24170f;
+    --fbm-paper: #fff8f2;
+    --fbm-sand: #ffe8d6;
+    --fbm-line: rgba(var(--fbm-brand-rgb), .16);
+    --fbm-shadow: 0 22px 60px rgba(var(--fbm-brand-rgb), .14);
+  }
+
+  .fbm-shell{
+    position:relative;
+    overflow:hidden;
+    padding:18px 12px 28px;
+    color:var(--fbm-ink);
+    background:
+      radial-gradient(circle at top left, rgba(var(--fbm-brand-rgb), .14), transparent 34%),
+      radial-gradient(circle at bottom right, rgba(var(--fbm-brand-rgb), .10), transparent 30%),
+      linear-gradient(180deg, #fff7f0 0%, var(--fbm-bg) 52%, #fff3ea 100%);
+    font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;
+  }
+
+  .fbm-shell::before,
+  .fbm-shell::after{
+    content:"";
+    position:absolute;
+    pointer-events:none;
+    border-radius:999px;
+    filter:blur(10px);
+    opacity:.32;
+  }
+
+  .fbm-shell::before{
+    width:220px;
+    height:220px;
+    top:-80px;
+    right:-90px;
+    background:linear-gradient(135deg, var(--fbm-brand), transparent 72%);
+  }
+
+  .fbm-shell::after{
+    width:210px;
+    height:210px;
+    bottom:-100px;
+    left:-80px;
+    background:linear-gradient(135deg, var(--fbm-brand), transparent 70%);
+  }
+
+  .fbm-page{
+    position:relative;
+    z-index:1;
+    width:min(980px, 100%);
+    margin:0 auto;
+  }
+
+  .fbm-history{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:16px 18px;
+    margin-bottom:16px;
+    border:1px solid var(--fbm-line);
+    border-radius:28px;
+    background:rgba(255,255,255,.88);
+    box-shadow:0 16px 36px rgba(var(--fbm-brand-rgb), .10);
+    text-decoration:none !important;
+    backdrop-filter:blur(14px);
+  }
+
+  .fbm-history__lead{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    min-width:0;
+  }
+
+  .fbm-history__icon{
+    width:52px;
+    height:52px;
+    border-radius:18px;
+    display:grid;
+    place-items:center;
+    flex:0 0 auto;
+    color:#fff;
+    background:linear-gradient(135deg, var(--fbm-brand), var(--fbm-brand-dark));
+    box-shadow:0 14px 28px rgba(var(--fbm-brand-rgb), .22);
+  }
+
+  .fbm-history__title{
+    margin:0;
+    font-size:16px;
+    font-weight:800;
+    color:var(--fbm-deep);
+  }
+
+  .fbm-history__text{
+    margin:2px 0 0;
+    font-size:12px;
+    color:rgba(36, 23, 15, .64);
+  }
+
+  .fbm-history__arrow{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    color:var(--fbm-deep);
+    border:1px solid rgba(var(--fbm-brand-rgb), .18);
+    transition:transform .2s ease, background-color .2s ease;
+    flex:0 0 auto;
+  }
+
+  .fbm-history:hover .fbm-history__arrow{
+    transform:translateX(4px);
+    background:#fff;
+  }
+
+  .fbm-banner{
+    margin-bottom:14px;
+    padding:14px 16px;
+    border-radius:24px;
+    border:1px solid transparent;
+    box-shadow:0 12px 28px rgba(var(--fbm-brand-rgb), .10);
+    font-size:14px;
+    line-height:1.7;
+  }
+
+  .fbm-banner__row{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    font-weight:700;
+  }
+
+  .fbm-banner--error{
+    color:#991b1b;
+    background:linear-gradient(135deg, rgba(254, 242, 242, .96), rgba(255, 255, 255, .94));
+    border-color:rgba(239, 68, 68, .2);
+  }
+
+  .fbm-banner--success{
+    color:var(--fbm-brand-dark);
+    background:linear-gradient(135deg, rgba(var(--fbm-brand-rgb), .10), rgba(255, 255, 255, .94));
+    border-color:rgba(var(--fbm-brand-rgb), .22);
+  }
+
+  .fbm-banner--info{
+    color:#1e293b;
+    background:linear-gradient(135deg, rgba(248, 250, 252, .96), rgba(255, 255, 255, .94));
+    border-color:rgba(var(--fbm-brand-rgb), .14);
+  }
+
+  .fbm-stage{
+    display:grid;
+    grid-template-columns:minmax(0, 1.1fr) minmax(0, .9fr);
+    gap:18px;
+    align-items:start;
+  }
+
+  .fbm-hero{
+    position:relative;
+    overflow:hidden;
+    padding:24px;
+    border-radius:34px;
+    text-align:center;
+    color:#f8fafc;
+    background:
+      linear-gradient(145deg, rgba(255,255,255,.16), transparent 42%),
+      linear-gradient(140deg, #ff8a2a 0%, var(--fbm-brand) 50%, var(--fbm-brand-dark) 100%);
+    box-shadow:var(--fbm-shadow);
+  }
+
+  .fbm-hero::before{
+    content:"";
+    position:absolute;
+    inset:14px;
+    border-radius:24px;
+    border:1px solid rgba(255,255,255,.14);
+    pointer-events:none;
+  }
+
+  .fbm-kicker{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:7px 12px;
+    border-radius:999px;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:rgba(255,255,255,.88);
+    background:rgba(255,255,255,.08);
+  }
+
+  .fbm-title{
+    margin:18px 0 10px;
+    font-size:clamp(2rem, 4vw, 3rem);
+    line-height:1.04;
+    font-weight:900;
+    letter-spacing:-.04em;
+    font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;
+  }
+
+  .fbm-lead{
+    margin:0;
+    max-width:520px;
+    margin-left:auto;
+    margin-right:auto;
+    font-size:15px;
+    line-height:1.85;
+    color:rgba(248,250,252,.90);
+  }
+
+  .fbm-timing{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-top:18px;
+    padding:10px 14px;
+    border-radius:18px;
+    font-size:13px;
+    font-weight:800;
+    color:#fff7ed;
+    background:linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.08));
+    border:1px solid rgba(255,255,255,.22);
+    box-shadow:0 16px 28px rgba(var(--fbm-brand-rgb), .22);
+  }
+
+  .fbm-stats{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:0;
+    margin-top:20px;
+    padding:16px;
+    border-radius:24px;
+    background:linear-gradient(135deg, rgba(255,255,255,.96), rgba(255,242,232,.92));
+    border:1px solid rgba(255,255,255,.54);
+    box-shadow:0 16px 32px rgba(var(--fbm-brand-rgb), .22), inset 0 1px 0 rgba(255,255,255,.65);
+  }
+
+  .fbm-stat{
+    min-width:0;
+    padding:2px 16px;
+  }
+
+  .fbm-stat + .fbm-stat{
+    text-align:right;
+    border-left:1px solid rgba(var(--fbm-brand-rgb), .18);
+  }
+
+  .fbm-stat__label{
+    margin:0;
+    font-size:12px;
+    font-weight:800;
+    color:rgba(36, 23, 15, .68);
+  }
+
+  .fbm-stat__value{
+    margin-top:8px;
+    font-size:clamp(1.45rem, 3vw, 2rem);
+    font-weight:900;
+    letter-spacing:-.03em;
+    color:var(--fbm-brand-dark);
+    text-shadow:0 1px 0 rgba(255,255,255,.7);
+  }
+
+  .fbm-secret{
+    margin-top:14px;
+    padding:12px;
+    border-radius:22px;
+    color:var(--fbm-deep);
+    background:linear-gradient(135deg, rgba(255,242,232,.98), rgba(255,255,255,.96));
+    border:1px solid rgba(var(--fbm-brand-rgb), .14);
+  }
+
+  .fbm-secret__head{
+    font-size:16px;
+    font-weight:800;
+    line-height:1.2;
+    color:#000;
+  }
+
+  .fbm-secret__panel{
+    display: flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:8px;
+    padding:10px 12px;
+    border-radius:16px;
+    background:linear-gradient(135deg, rgba(var(--fbm-brand-rgb),.08), rgba(var(--fbm-brand-rgb),.03));
+    border:1px dashed rgba(var(--fbm-brand-rgb), .24);
+  }
+
+
+  .fbm-secret__value{
+    flex:1 1 auto;
+    min-width:0;
+    font-size:16px;
+    font-weight:900;
+    line-height:1.3;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+
+  .fbm-copy{
+    width:32px;
+    height:32px;
+    border:none;
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    flex:0 0 auto;
+    cursor:pointer;
+    color:#fff;
+    background:linear-gradient(135deg, var(--fbm-brand), var(--fbm-brand-dark));
+    box-shadow:0 10px 20px rgba(var(--fbm-brand-rgb), .2);
+  }
+
+  .fbm-form{
+    padding:24px;
+    border-radius:34px;
+    border:1px solid var(--fbm-line);
+    background:linear-gradient(180deg, rgba(255,255,255,.98), rgba(var(--fbm-brand-rgb),.05));
+    box-shadow:var(--fbm-shadow);
+  }
+
+  .fbm-form__title{
+    margin:0;
+    font-size:28px;
+    line-height:1.1;
+    font-weight:900;
+    color:var(--fbm-deep);
+    letter-spacing:-.03em;
+  }
+
+  .fbm-form__text{
+    margin:10px 0 0;
+    font-size:13px;
+    line-height:1.75;
+    color:rgba(36, 23, 15, .66);
+  }
+
+  .fbm-form__body{
+    margin-top:22px;
+  }
+
+  .fbm-field{
+    margin-bottom:14px;
+  }
+
+  .fbm-label{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:8px;
+    font-size:13px;
+    font-weight:800;
+    color:var(--fbm-deep);
+  }
+
+  .fbm-label i{
+    width:18px;
+    text-align:center;
+    color:var(--fbm-brand);
+  }
+
+  .fbm-input{
+    width:100%;
+    min-height:54px;
+    padding:0 16px;
+    border:1px solid rgba(var(--fbm-brand-rgb), .22);
+    border-radius:18px;
+    outline:none;
+    color:var(--fbm-deep);
+    background:#fff;
+    font-size:14px;
+    transition:border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+  }
+
+  .fbm-input::placeholder{
+    color:rgba(36, 23, 15, .38);
+  }
+
+  .fbm-input:focus{
+    border-color:var(--fbm-brand);
+    box-shadow:0 0 0 4px rgba(var(--fbm-brand-rgb), .14);
+    transform:translateY(-1px);
+  }
+
+  textarea.fbm-input{
+    height:54px;
+    min-height:54px;
+    max-height:54px;
+    padding:15px 16px;
+    resize:none;
+    overflow:auto;
+    line-height:1.35;
+  }
+
+  .fbm-submit{
+    width:100%;
+    min-height:56px;
+    margin-top:8px;
+    border:none;
+    border-radius:18px;
+    font-size:15px;
+    font-weight:900;
+    letter-spacing:.01em;
+    color:#fff;
+    background:linear-gradient(135deg, var(--fbm-brand), var(--fbm-brand-dark));
+    box-shadow:0 18px 34px rgba(var(--fbm-brand-rgb), .22);
+    transition:transform .2s ease, filter .2s ease;
+  }
+
+  .fbm-submit:hover{
+    transform:translateY(-1px);
+    filter:brightness(1.04);
+  }
+
+  .fbm-submit:disabled{
+    cursor:not-allowed;
+    color:#475569;
+    background:linear-gradient(135deg, #dbe1e8, #cbd5e1);
+    box-shadow:none;
+    transform:none;
+  }
+
+  .fbm-off{
+    display:grid;
+    gap:18px;
+  }
+
+  .fbm-off__hero{
+    position:relative;
+    overflow:hidden;
+    padding:28px 24px;
+    border-radius:34px;
+    text-align:center;
+    color:#fff;
+    background:
+      radial-gradient(circle at top, rgba(255,255,255,.16), transparent 38%),
+      linear-gradient(135deg, var(--fbm-brand-dark) 0%, var(--fbm-brand) 58%, #ff8a2a 100%);
+    box-shadow:var(--fbm-shadow);
+  }
+
+  .fbm-off__mark{
+    width:82px;
+    height:82px;
+    margin:0 auto 16px;
+    border-radius:26px;
+    display:grid;
+    place-items:center;
+    font-size:34px;
+    background:rgba(255,255,255,.12);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
+  }
+
+  .fbm-off__title{
+    margin:0;
+    font-size:clamp(1.8rem, 4vw, 2.4rem);
+    line-height:1.1;
+    font-weight:900;
+    letter-spacing:-.03em;
+  }
+
+  .fbm-off__text{
+    margin:12px auto 0;
+    max-width:520px;
+    font-size:14px;
+    line-height:1.85;
+    color:rgba(255,255,255,.88);
+  }
+
+  .fbm-off__notice{
+    padding:22px;
+    border-radius:30px;
+    border:1px solid var(--fbm-line);
+    background:linear-gradient(180deg, rgba(255,255,255,.98), rgba(var(--fbm-brand-rgb),.06));
+    box-shadow:0 20px 44px rgba(var(--fbm-brand-rgb), .10);
+  }
+
+  .fbm-off__noticeTitle{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 0 10px;
+    font-size:16px;
+    font-weight:900;
+    color:var(--fbm-deep);
+  }
+
+  .fbm-off__noticeTitle i{
+    color:var(--fbm-alert);
+  }
+
+  .fbm-off__noticeText{
+    margin:0;
+    font-size:14px;
+    line-height:1.85;
+    white-space:pre-line;
+    color:rgba(36, 23, 15, .74);
+  }
+
+  .fbm-off__dummy{
+    padding:22px;
+    border-radius:30px;
+    border:1px dashed rgba(var(--fbm-brand-rgb), .22);
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.9), rgba(255,255,255,.72)),
+      repeating-linear-gradient(-45deg, rgba(var(--fbm-brand-rgb),.04) 0, rgba(var(--fbm-brand-rgb),.04) 10px, transparent 10px, transparent 20px);
+  }
+
+  .fbm-off__stack{
+    display:grid;
+    gap:12px;
+  }
+
+  .fbm-off__disabled{
+    min-height:52px;
+    padding:0 16px;
+    border:none;
+    border-radius:18px;
+    color:#64748b;
+    background:#e8edf2;
+    font-size:14px;
+  }
+
+  @media (max-width: 820px){
+    .fbm-stage{
+      grid-template-columns:1fr;
+    }
+  }
+
+  @media (max-width: 640px){
+    .fbm-shell{
+      padding-left:8px;
+      padding-right:8px;
+    }
+
+    .fbm-history,
+    .fbm-hero,
+    .fbm-form,
+    .fbm-off__hero,
+    .fbm-off__notice,
+    .fbm-off__dummy{
+      border-radius:26px;
+    }
+
+    .fbm-history{
+      padding:14px;
+    }
+
+    .fbm-hero,
+    .fbm-form,
+    .fbm-off__hero,
+    .fbm-off__notice,
+    .fbm-off__dummy{
+      padding:18px;
+    }
+
+    .fbm-stats{
+      padding:14px 10px;
+    }
+
+    .fbm-stat{
+      padding:0 10px;
+    }
+
+    .fbm-stat__value{
+      font-size:1.35rem;
+    }
+
+    .fbm-title{
+      font-size:2rem;
+    }
+
+    .fbm-form__title{
+      font-size:24px;
+    }
+  }
+</style>
+
+<div class="fbm-shell">
+  <div class="fbm-page">
+    <a href="https://quickzonebd.com/fb/marketing/history" class="fbm-history">
+      <div class="fbm-history__lead">
+        <div class="fbm-history__icon">
+          <i class="fas fa-clock-rotate-left"></i>
+        </div>
+        <div>
+          <h2 class="fbm-history__title">ফেসবুক সেল হিস্ট্রি</h2>
+          <p class="fbm-history__text">পূর্বের সব সাবমিশন দেখুন</p>
+        </div>
+      </div>
+      <span class="fbm-history__arrow">
+        <i class="fas fa-arrow-right"></i>
+      </span>
+    </a>
+
+    
+          
+      <div class="fbm-stage">
+        <section class="fbm-hero">
+
+          <h1 class="fbm-title">ফেসবুক মার্কেটিং</h1>
+          <p class="fbm-lead">সঠিক নিয়মে কাজ করুন; ভুল তথ্য সাবমিট করলে আপনার অ্যাকাউন্ট সাসপেন্ড হতে পারে।</p>
+
+          <div class="fbm-timing">
+            <i class="fas fa-hourglass-half"></i>
+            <span>রিপোর্ট টাইম: ২–৩ দিন</span>
+          </div>
+
+          <div class="fbm-stats">
+            <article class="fbm-stat">
+              <p class="fbm-stat__label">আপনার লিমিট</p>
+              <div class="fbm-stat__value">200</div>
+            </article>
+
+            <article class="fbm-stat">
+              <p class="fbm-stat__label">প্রতি ID এমাউন্ট</p>
+              <div class="fbm-stat__value">৳ 3.00</div>
+            </article>
+          </div>
+
+                    <div class="fbm-secret">
+            <div class="fbm-secret__head">আজকের পাসওয়ার্ড</div>
+            <div class="fbm-secret__panel">
+
+              <div id="todayPassword" class="fbm-secret__value">@quickzone015</div>
+                              <button type="button" onclick="copyText('todayPassword')" class="fbm-copy" title="কপি করুন">
+                  <i class="fas fa-copy"></i>
+                </button>
+                          </div>
+          </div>
+                  </section>
+
+        <section class="fbm-form">
+          <h2 class="fbm-form__title">ফেসবুক সাবমিট ফর্ম</h2>
+          <p class="fbm-form__text">
+            নিচের ফর্মটি সঠিক তথ্য দিয়ে ফিলাপ করে সাবমিট করুন
+          </p>
+
+          <form method="POST" action="/fb/marketing" class="fbm-form__body">
+            <input type="hidden" name="_token" value="zpC0fZwgVwvz7WNAgUrouXbfHQWZS07nrpr80CiD" autocomplete="off">
+                        <div class="fbm-field">
+              <label class="fbm-label">
+                <i class="fas fa-id-card"></i>
+                <span>FB UID</span>
+              </label>
+              <input type="text"
+                     name="fb_uid"
+                     value=""
+                     required
+                     pattern="\d+"
+                     placeholder="শুধু সংখ্যায় দিন"
+                     class="fbm-input">
+            </div>
+            
+            
+                        <div class="fbm-field">
+              <label class="fbm-label">
+                <i class="fas fa-key"></i>
+                <span>আজকের পাসওয়ার্ড</span>
+              </label>
+              <input type="text"
+                     name="fb_password"
+                     value=""
+                     required
+                     placeholder="আজকের পাসওয়ার্ড লিখুন"
+                     class="fbm-input">
+            </div>
+            
+                        <div class="fbm-field">
+              <label class="fbm-label">
+                <i class="fas fa-cookie-bite"></i>
+                <span>FB Cookies</span>
+              </label>
+              <textarea
+                     name="fb_2fa"
+                     id="fb_2fa"
+                     required
+                     minlength="16"
+                     inputmode="text"
+                     autocomplete="off"
+                     placeholder="Cookies দিন"
+                     class="fbm-input"
+                     rows="1"></textarea>
+              <p class="mt-1 text-xs text-slate-500">যেভাবে লিখবেন, space সহ সেভাবেই submit হবে।</p>
+            </div>
+            
+            <button type="submit"
+                    class="fbm-submit"
+                    >
+              <i class="fas fa-paper-plane"></i>
+              <span>সাবমিট করুন</span>
+            </button>
+          </form>
+        </section>
+      </div>
+      </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<script>
+function copyText(id){
+  const el = document.getElementById(id);
+  const text = (el?.innerText || '').trim();
+  if(!text) return;
+  navigator.clipboard.writeText(text).then(()=>alert('কপি হয়েছে!'));
+}
+
+</script>
+</main>
+<style>
+    .db-bottom-nav{
+        --footer-main:#FF6600;
+        --footer-hover:#FF6600;
+    }
+
+    .db-bottom-nav{
+        position:fixed;
+        left:50%;
+        transform:translateX(-50%);
+        width:min(calc(100% - 22px), 640px);
+        bottom:10px;
+        z-index:11040;
+        display:grid;
+        grid-template-columns:repeat(4, minmax(0, 1fr));
+        gap:8px;
+        align-items:center;
+        justify-items:center;
+        min-height:70px;
+        padding:8px 12px calc(10px + env(safe-area-inset-bottom));
+        background:var(--footer-main);
+        box-shadow:0 18px 34px rgba(255, 102, 0, .28);
+        border:1px solid rgba(255,255,255,.2);
+        border-radius:28px;
+        backdrop-filter:blur(18px);
+        overflow:hidden;
+    }
+    .db-bottom-nav::before{
+        content:"";
+        position:absolute;
+        inset:0;
+        pointer-events:none;
+        background:transparent;
+    }
+    .db-bottom-nav__link{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        gap:4px;
+        width:100%;
+        max-width:118px;
+        min-height:54px;
+        padding:6px 4px;
+        color:rgba(255,255,255,.94);
+        border-radius:20px;
+        transition:transform .22s ease, background .22s ease, color .22s ease, box-shadow .22s ease;
+        -webkit-tap-highlight-color:transparent;
+        position:relative;
+        z-index:1;
+        background:transparent;
+        box-shadow:none;
+        text-decoration:none !important;
+    }
+    .db-bottom-nav__link:not(.is-active){
+        color:#fff;
+    }
+    .db-bottom-nav__bubble{
+        width:32px;
+        height:32px;
+        border-radius:12px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        color:#fff;
+        background:rgba(255,255,255,.18);
+        border:1.5px solid rgba(255,255,255,.74);
+        box-shadow:0 6px 14px rgba(120, 44, 0, .18);
+        transition:inherit;
+        font-size:13px;
+    }
+    .db-bottom-nav__label{
+        font-size:11px;
+        font-weight:800;
+        letter-spacing:.02em;
+        line-height:1.1;
+        white-space:nowrap;
+        color:#fff;
+        text-shadow:0 1px 8px rgba(7, 16, 38, .2);
+    }
+    .db-bottom-nav__link:hover{
+        color:#fff;
+        background:rgba(255,255,255,.08);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+    }
+    .db-bottom-nav__link:hover .db-bottom-nav__bubble{
+        background:rgba(255,255,255,.26);
+        border-color:#fff;
+    }
+    .db-bottom-nav__link.is-active{
+        color:#fff;
+        background:rgba(255,255,255,.16);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 10px 20px rgba(14, 33, 82, .1);
+    }
+    .db-bottom-nav__link.is-active .db-bottom-nav__bubble{
+        background:#fff;
+        border-color:#7c2d12;
+        color:var(--footer-hover);
+        transform:translateY(-1px);
+        box-shadow:0 9px 18px rgba(124, 45, 18, .28);
+    }
+    .db-bottom-nav__link:active{
+        transform:translateY(1px);
+    }
+    @media (max-width: 640px){
+        .db-bottom-nav{
+            gap:6px;
+            width:calc(100% - 14px);
+            bottom:7px;
+            min-height:64px;
+            padding:7px 8px calc(10px + env(safe-area-inset-bottom));
+        }
+        .db-bottom-nav__link{
+            max-width:none;
+            min-height:48px;
+            border-radius:16px;
+            gap:3px;
+        }
+        .db-bottom-nav__bubble{
+            width:30px;
+            height:30px;
+            font-size:13px;
+        }
+        .db-bottom-nav__label{
+            font-size:10px;
+        }
+    }
+</style>
+
+<footer class="db-bottom-nav">
+            <a href="https://quickzonebd.com/dashboard" class="db-bottom-nav__link ">
+            <span class="db-bottom-nav__bubble">
+                <i class="fa-solid fa-house"></i>
+            </span>
+            <span class="db-bottom-nav__label">হোম</span>
+        </a>
+            <a href="https://quickzonebd.com/wallet" class="db-bottom-nav__link ">
+            <span class="db-bottom-nav__bubble">
+                <i class="fa-solid fa-wallet"></i>
+            </span>
+            <span class="db-bottom-nav__label">ওয়ালেট</span>
+        </a>
+            <a href="https://quickzonebd.com/withdraw" class="db-bottom-nav__link ">
+            <span class="db-bottom-nav__bubble">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+            </span>
+            <span class="db-bottom-nav__label">উইথড্র</span>
+        </a>
+            <a href="https://quickzonebd.com/my-team" class="db-bottom-nav__link ">
+            <span class="db-bottom-nav__bubble">
+                <i class="fa-solid fa-users"></i>
+            </span>
+            <span class="db-bottom-nav__label">নেটওয়ার্ক</span>
+        </a>
+    </footer>
+<script>
+function toggleSidebar(){const s=document.getElementById("sidebar"),b=document.getElementById("sidebar-backdrop");if(s){s.classList.add("is-open");s.setAttribute("aria-hidden","false")}if(b)b.classList.add("is-visible");document.body.style.overflow='hidden'}
+function closeSidebar(){const s=document.getElementById("sidebar"),b=document.getElementById("sidebar-backdrop");if(s){s.classList.remove("is-open");s.setAttribute("aria-hidden","true")}if(b)b.classList.remove("is-visible");document.body.style.overflow=''}
+window.addEventListener('keydown',e=>{if(e.key==='Escape')closeSidebar()});
+(function(){const fh=document.getElementById('fixed-header'),main=document.getElementById('main-content');if(!fh||!main)return;const setPad=()=>{const h=fh.getBoundingClientRect().height||65;main.style.paddingTop=(h+10)+'px'};setPad();window.addEventListener('resize',setPad)})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<style>
+    /* Modern Glassmorphism Push Consent Modal */
+    #pushConsentOverlay {
+        position: fixed;
+        inset: 0;
+        z-index: 999999;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background: rgba(15, 23, 42, 0.65);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        opacity: 0;
+        transition: opacity 0.25s ease-out;
+    }
+
+    #pushConsentOverlay.is-visible {
+        display: flex;
+        opacity: 1;
+    }
+
+    .push-consent-card {
+        position: relative;
+        width: 100%;
+        max-width: 400px;
+        background: #ffffff;
+        border-radius: 24px;
+        padding: 24px 20px;
+        text-align: center;
+        box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.4);
+        transform: scale(0.92) translateY(12px);
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        font-family: 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+    }
+
+    #pushConsentOverlay.is-visible .push-consent-card {
+        transform: scale(1) translateY(0);
+    }
+
+    .push-icon-glow {
+        position: relative;
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 16px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #FF6600 0%, #FF8533 100%);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        box-shadow: 0 12px 24px -6px rgba(255, 102, 0, 0.45);
+        animation: pushPulse 2.4s infinite ease-in-out;
+    }
+
+    @keyframes pushPulse {
+        0%, 100% { transform: scale(1); box-shadow: 0 12px 24px -6px rgba(255, 102, 0, 0.45); }
+        50% { transform: scale(1.05); box-shadow: 0 16px 30px -4px rgba(255, 102, 0, 0.6); }
+    }
+
+    .push-consent-title {
+        font-size: 19px;
+        font-weight: 800;
+        color: #0F172A;
+        line-height: 1.35;
+        margin-bottom: 8px;
+    }
+
+    .push-consent-subtext {
+        font-size: 14px;
+        font-weight: 600;
+        color: #64748B;
+        line-height: 1.5;
+        margin-bottom: 22px;
+    }
+
+    .push-consent-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn-push-primary {
+        width: 100%;
+        padding: 13px 18px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #FF6600 0%, #E65C00 100%);
+        color: #ffffff !important;
+        font-size: 15px;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 10px 20px -5px rgba(255, 102, 0, 0.4);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-push-primary:hover, .btn-push-primary:focus {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 24px -4px rgba(255, 102, 0, 0.5);
+        color: #ffffff !important;
+    }
+
+    .btn-push-primary:active {
+        transform: translateY(0);
+    }
+
+    .btn-push-secondary {
+        width: 100%;
+        padding: 11px 16px;
+        border-radius: 14px;
+        background: #F1F5F9;
+        color: #475569 !important;
+        font-size: 14px;
+        font-weight: 600;
+        border: 1px solid #E2E8F0;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-push-secondary:hover {
+        background: #E2E8F0;
+        color: #1E293B !important;
+    }
+
+    @media (max-width: 480px) {
+        .push-consent-card {
+            border-radius: 22px;
+            padding: 22px 18px;
+        }
+        .push-consent-title {
+            font-size: 18px;
+        }
+    }
+</style>
+
+
+<div id="pushConsentOverlay" aria-modal="true" role="dialog" aria-labelledby="pushConsentHeading">
+    <div class="push-consent-card">
+        
+        <div class="push-icon-glow">
+            <i class="fa-solid fa-bell"></i>
+        </div>
+
+        
+        <h3 class="push-consent-title" id="pushConsentHeading">
+            গুরুত্বপূর্ণ ঘোষণা সবার আগে পেতে চান?
+        </h3>
+
+        <p class="push-consent-subtext">
+            পুশ নোটিশ চালু করুন।
+        </p>
+
+        
+        <div class="push-consent-actions">
+            <button type="button" class="btn-push-primary" id="btnPushAllow">
+                <i class="fa-solid fa-bell"></i>
+                <span id="btnAllowText">হ্যাঁ, পুশ নোটিশ চালু করুন</span>
+            </button>
+            <button type="button" class="btn-push-secondary" id="btnPushDecline">
+                না, এখন নয়
+            </button>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+
+<script>
+(function() {
+    const oneSignalAppId = "e8f7ec0a-1a83-4833-bd4e-cd55773596b2";
+    const retryHours = 24;
+    const overlay = document.getElementById('pushConsentOverlay');
+    const btnAllow = document.getElementById('btnPushAllow');
+    const btnAllowText = document.getElementById('btnAllowText');
+    const btnDecline = document.getElementById('btnPushDecline');
+
+    if (!overlay || !btnAllow || !btnDecline) return;
+
+    // Check if browser supports notifications
+    if (!('Notification' in window)) {
+        return;
+    }
+
+    // Initialize OneSignal if App ID present
+    if (oneSignalAppId) {
+        window.OneSignalDeferred = window.OneSignalDeferred || [];
+        OneSignalDeferred.push(async function(OneSignal) {
+            await OneSignal.init({
+                appId: oneSignalAppId,
+                notifyButton: { enable: false }, // Rule #3: NO header or floating notification bell!
+                allowLocalhostAsSecureOrigin: true,
+            });
+
+            // Listen for subscription changes and sync immediately
+            OneSignal.User.PushSubscription.addEventListener('change', async function(event) {
+                if (event.current && event.current.id) {
+                    saveSubscriptionOnServer(event.current.id);
+                }
+            });
+
+            // If already subscribed via OneSignal, sync player ID quietly & never show popup
+            const isSubscribed = await OneSignal.User.PushSubscription.optedIn;
+            const subId = OneSignal.User.PushSubscription.id;
+            if (isSubscribed && subId) {
+                saveSubscriptionOnServer(subId);
+                localStorage.setItem('push_subscribed', 'true');
+                return;
+            } else if (Notification.permission === 'granted') {
+                try {
+                    await OneSignal.User.PushSubscription.optIn();
+                    const newSubId = OneSignal.User.PushSubscription.id;
+                    if (newSubId) {
+                        saveSubscriptionOnServer(newSubId);
+                        localStorage.setItem('push_subscribed', 'true');
+                    }
+                } catch(e) {}
+            }
+        });
+    }
+
+    // Helper: Close Modal
+    function closeModal() {
+        overlay.classList.remove('is-visible');
+        setTimeout(() => {
+            overlay.style.display = 'none';
+        }, 250);
+    }
+
+    // Helper: Send Subscription to Server
+    async function saveSubscriptionOnServer(playerId) {
+        if (!playerId) return;
+        try {
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+            await fetch('/api/push/subscribe', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken || ''
+                },
+                body: JSON.stringify({ player_id: playerId })
+            });
+        } catch (e) {
+            console.warn('Push subscription sync error:', e);
+        }
+    }
+
+    // Helper: Notify Decline on Server
+    async function saveDeclineOnServer() {
+        try {
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+            await fetch('/api/push/decline', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken || ''
+                }
+            });
+        } catch (e) {}
+    }
+
+    // Check whether to show the consent popup
+    function checkAndShowPopup() {
+        
+        // 1. If already subscribed or browser granted, never show
+        if (Notification.permission === 'granted' || localStorage.getItem('push_subscribed') === 'true') {
+            return;
+        }
+
+        // 2. If user previously denied in browser settings, do not annoy with popup
+        if (Notification.permission === 'denied') {
+            return;
+        }
+
+        // 3. If user clicked "না, এখন নয়" within retry cooldown, do not show
+        const declinedAt = localStorage.getItem('push_declined_at');
+        if (declinedAt) {
+            const timePassedMs = Date.now() - parseInt(declinedAt, 10);
+            const cooldownMs = retryHours * 60 * 60 * 1000;
+            if (timePassedMs < cooldownMs) {
+                return;
+            }
+        }
+
+        // Show popup after smooth 2-second delay
+        setTimeout(() => {
+            overlay.style.display = 'flex';
+            requestAnimationFrame(() => {
+                overlay.classList.add('is-visible');
+            });
+        }, 1800);
+    }
+
+    // User clicks: "হ্যাঁ, পুশ নোটিশ চালু করুন"
+    // Requirement: In this SINGLE click, trigger browser permission & subscribe immediately!
+    btnAllow.addEventListener('click', async function() {
+        btnAllow.disabled = true;
+        btnAllowText.textContent = 'অনুমোদন হচ্ছে...';
+
+        try {
+            // If OneSignal is active, use OneSignal opt-in
+            if (window.OneSignalDeferred && oneSignalAppId) {
+                window.OneSignalDeferred.push(async function(OneSignal) {
+                    try {
+                        await OneSignal.Notifications.requestPermission();
+                        await OneSignal.User.PushSubscription.optIn();
+                        const subId = OneSignal.User.PushSubscription.id;
+                        if (subId) {
+                            await saveSubscriptionOnServer(subId);
+                        }
+                    } catch (err) {
+                        console.warn('OneSignal opt-in error:', err);
+                    }
+                });
+            }
+
+            // Also trigger standard browser permission directly in user gesture
+            const permission = await Notification.requestPermission();
+
+            if (permission === 'granted') {
+                localStorage.setItem('push_subscribed', 'true');
+                localStorage.removeItem('push_declined_at');
+
+                // Generate fallback subscription identifier if OneSignal hasn't returned yet
+                const fallbackId = 'web_push_' + Math.random().toString(36).substring(2, 15) + '_' + Date.now();
+                await saveSubscriptionOnServer(fallbackId);
+
+                // Close popup immediately & permanently
+                closeModal();
+            } else {
+                // Denied or dismissed
+                localStorage.setItem('push_declined_at', Date.now().toString());
+                closeModal();
+            }
+        } catch (e) {
+            console.error('Permission request error:', e);
+            closeModal();
+        }
+    });
+
+    // User clicks: "না, এখন নয়"
+    btnDecline.addEventListener('click', function() {
+        localStorage.setItem('push_declined_at', Date.now().toString());
+        saveDeclineOnServer();
+        closeModal();
+    });
+
+    // Run check when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', checkAndShowPopup);
+    } else {
+        checkAndShowPopup();
+    }
+})();
+</script>
+
+<style>
+  /* Custom Rounded Dropdown System (Sleek, Modern, Neo-Card) */
+  .custom-select-wrapper {
+    position: relative;
+    width: 100%;
+  }
+  .custom-select-trigger {
+    width: 100%;
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    background: #f8fafc;
+    color: #1e293b;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    user-select: none;
+    min-height: 44px;
+    text-align: left;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  }
+  .custom-select-trigger:hover:not(:disabled) {
+    background: #ffffff;
+    border-color: #cbd5e1;
+  }
+  .custom-select-trigger:focus,
+  .custom-select-wrapper.is-open .custom-select-trigger {
+    background: #ffffff;
+    outline: none;
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+  }
+  .custom-select-trigger:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    background: #f1f5f9;
+    color: #94a3b8;
+    border-color: #e2e8f0;
+  }
+  .custom-select-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 1050;
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 16px 36px -4px rgba(15, 23, 42, 0.16), 0 8px 16px -4px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1), transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.18s;
+  }
+  .custom-select-wrapper.is-open .custom-select-menu {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+    visibility: visible;
+  }
+  .custom-select-wrapper.drop-up .custom-select-menu {
+    top: auto;
+    bottom: calc(100% + 6px);
+    transform: translateY(-6px) scale(0.98);
+  }
+  .custom-select-wrapper.drop-up.is-open .custom-select-menu {
+    transform: translateY(0) scale(1);
+  }
+  .custom-select-list {
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 6px;
+    scroll-behavior: smooth;
+  }
+  .custom-select-list::-webkit-scrollbar {
+    width: 5px;
+  }
+  .custom-select-list::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-select-list::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+  }
+  .custom-select-list::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+  .custom-select-item {
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #334155;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+  .custom-select-item:hover {
+    background: #f0fdf4;
+    color: #065f46;
+  }
+  .custom-select-item.is-selected {
+    background: #ecfdf5;
+    color: #047857;
+    font-weight: 700;
+  }
+  .custom-select-search {
+    padding: 8px 10px;
+    border-bottom: 1px solid #f1f5f9;
+    background: #f8fafc;
+  }
+  .custom-select-search input {
+    width: 100%;
+    padding: 6px 10px 6px 30px;
+    font-size: 12px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #0f172a;
+    transition: border-color 0.15s;
+  }
+  .custom-select-search input:focus {
+    outline: none;
+    border-color: #10b981;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.15);
+  }
+  .custom-select-empty {
+    padding: 14px 10px;
+    font-size: 12px;
+    color: #94a3b8;
+    text-align: center;
+    display: none;
+  }
+  /* Visually hide native select without display:none to preserve browser form handling */
+  .custom-select-native-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+</style>
+
+<script>
+(function() {
+  window.initCustomSelect = function(selectEl) {
+    if (!selectEl) return;
+    if (selectEl.dataset.customized === 'true') {
+      selectEl._refreshCustomSelect?.();
+      return;
+    }
+    selectEl.dataset.customized = 'true';
+
+    // Apply visually hidden class to select
+    selectEl.classList.add('custom-select-native-hidden');
+    selectEl.tabIndex = -1;
+
+    // Create wrapper
+    const wrapper = document.createElement('div');
+    wrapper.className = 'custom-select-wrapper';
+
+    // Create trigger
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'custom-select-trigger';
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
+
+    const labelSpan = document.createElement('span');
+    labelSpan.className = 'truncate pr-2';
+    
+    const iconSpan = document.createElement('span');
+    iconSpan.className = 'shrink-0 text-slate-400 text-xs transition-transform duration-200';
+    iconSpan.innerHTML = '<i class="fa-solid fa-chevron-down"></i>';
+
+    trigger.appendChild(labelSpan);
+    trigger.appendChild(iconSpan);
+
+    // Create menu
+    const menu = document.createElement('div');
+    menu.className = 'custom-select-menu';
+    menu.setAttribute('role', 'listbox');
+
+    // Search box
+    const searchBox = document.createElement('div');
+    searchBox.className = 'custom-select-search';
+    searchBox.innerHTML = `
+      <div class="relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+        <input type="text" placeholder="খুঁজুন..." class="w-full pl-7 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-emerald-500 font-normal text-slate-700" />
+      </div>
+    `;
+    const searchInput = searchBox.querySelector('input');
+    menu.appendChild(searchBox);
+
+    // List container
+    const listContainer = document.createElement('div');
+    listContainer.className = 'custom-select-list';
+    menu.appendChild(listContainer);
+
+    // Empty state
+    const emptyNotice = document.createElement('div');
+    emptyNotice.className = 'custom-select-empty';
+    emptyNotice.textContent = 'কোনো ফলাফল পাওয়া যায়নি';
+    menu.appendChild(emptyNotice);
+
+    wrapper.appendChild(trigger);
+    wrapper.appendChild(menu);
+
+    // Insert wrapper right after selectEl
+    selectEl.parentNode.insertBefore(wrapper, selectEl.nextSibling);
+
+    function updateOptions() {
+      listContainer.innerHTML = '';
+      if (searchInput) searchInput.value = '';
+      emptyNotice.style.display = 'none';
+
+      const options = Array.from(selectEl.options);
+      const validOptions = options.filter(opt => opt.value !== '' && !opt.disabled);
+
+      // Search box only shown if more than 6 valid options
+      if (validOptions.length > 6) {
+        searchBox.style.display = 'block';
+      } else {
+        searchBox.style.display = 'none';
+      }
+
+      // Disabled state
+      if (selectEl.disabled) {
+        trigger.disabled = true;
+      } else {
+        trigger.disabled = false;
+      }
+
+      // Selected label
+      const selectedIdx = selectEl.selectedIndex;
+      const selectedOpt = (selectedIdx >= 0) ? selectEl.options[selectedIdx] : null;
+      if (selectedOpt && selectedOpt.value !== '') {
+        labelSpan.textContent = selectedOpt.textContent.trim();
+        labelSpan.classList.remove('text-slate-400');
+        labelSpan.classList.add('text-slate-800', 'font-semibold');
+      } else {
+        labelSpan.textContent = (selectedOpt ? selectedOpt.textContent.trim() : '') || 'নির্বাচন করুন';
+        labelSpan.classList.add('text-slate-400');
+        labelSpan.classList.remove('text-slate-800', 'font-semibold');
+      }
+
+      // If no valid options available
+      if (validOptions.length === 0) {
+        emptyNotice.textContent = selectEl.disabled ? 'আগে জেলা নির্বাচন করুন' : 'কোনো অপশন পাওয়া যায়নি';
+        emptyNotice.style.display = 'block';
+        return;
+      }
+
+      // If field explicitly allows clearing and has a selection
+      if (selectEl.dataset.allowClear === 'true' && selectedOpt && selectedOpt.value !== '') {
+        const resetItem = document.createElement('div');
+        resetItem.className = 'custom-select-item text-slate-400 hover:text-rose-600 hover:bg-rose-50 text-xs border-b border-slate-100 mb-1';
+        resetItem.setAttribute('role', 'option');
+        resetItem.dataset.value = '';
+        resetItem.dataset.search = 'কোনোটি নয় রিসেট মুছুন none';
+        resetItem.innerHTML = `
+          <span class="flex items-center gap-1.5"><i class="fa-solid fa-rotate-left text-[10px]"></i> কোনোটি নয় (রিসেট)</span>
+        `;
+        resetItem.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectEl.value = '';
+          selectEl.selectedIndex = 0;
+          closeDropdown();
+          updateOptions();
+          selectEl.dispatchEvent(new Event('change', { bubbles: true }));
+          selectEl.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+        listContainer.appendChild(resetItem);
+      }
+
+      // Populate list items (excluding placeholder options with empty value)
+      options.forEach((opt, idx) => {
+        if (opt.value === '' || opt.disabled) {
+          return;
+        }
+
+        const item = document.createElement('div');
+        item.className = 'custom-select-item';
+        item.setAttribute('role', 'option');
+        item.dataset.value = opt.value;
+        item.dataset.search = (opt.textContent || '').toLowerCase().trim();
+
+        const isSel = (idx === selectedIdx);
+        if (isSel) {
+          item.classList.add('is-selected');
+        }
+
+        const tSpan = document.createElement('span');
+        tSpan.textContent = opt.textContent;
+        tSpan.className = 'truncate pr-2';
+        item.appendChild(tSpan);
+
+        if (isSel) {
+          const chk = document.createElement('i');
+          chk.className = 'fa-solid fa-check text-emerald-600 text-xs shrink-0';
+          item.appendChild(chk);
+        }
+
+        item.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectEl.value = opt.value;
+          selectEl.selectedIndex = idx;
+          closeDropdown();
+          updateOptions();
+          // Dispatch events
+          selectEl.dispatchEvent(new Event('change', { bubbles: true }));
+          selectEl.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+
+        listContainer.appendChild(item);
+      });
+    }
+
+    function openDropdown() {
+      if (trigger.disabled) return;
+      // Close all other dropdowns
+      document.querySelectorAll('.custom-select-wrapper.is-open').forEach(w => {
+        if (w !== wrapper) {
+          w.classList.remove('is-open');
+          w.querySelector('.custom-select-trigger')?.setAttribute('aria-expanded', 'false');
+          const chevron = w.querySelector('.fa-chevron-down');
+          if (chevron) chevron.style.transform = 'rotate(0deg)';
+        }
+      });
+
+      // Check boundary: drop up if not enough space below
+      const rect = wrapper.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - rect.bottom;
+      if (spaceBelow < 250 && rect.top > 250) {
+        wrapper.classList.add('drop-up');
+      } else {
+        wrapper.classList.remove('drop-up');
+      }
+
+      wrapper.classList.add('is-open');
+      trigger.setAttribute('aria-expanded', 'true');
+      iconSpan.querySelector('i').style.transform = 'rotate(180deg)';
+
+      // Auto scroll to selected item if available
+      const selectedItem = listContainer.querySelector('.custom-select-item.is-selected');
+      if (selectedItem) {
+        selectedItem.scrollIntoView({ block: 'nearest' });
+      }
+
+      if (searchBox.style.display !== 'none' && searchInput) {
+        setTimeout(() => searchInput.focus(), 60);
+      }
+    }
+
+    function closeDropdown() {
+      wrapper.classList.remove('is-open');
+      trigger.setAttribute('aria-expanded', 'false');
+      iconSpan.querySelector('i').style.transform = 'rotate(0deg)';
+    }
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (wrapper.classList.contains('is-open')) {
+        closeDropdown();
+      } else {
+        openDropdown();
+      }
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        const q = e.target.value.toLowerCase().trim();
+        const items = listContainer.querySelectorAll('.custom-select-item');
+        let visibleCount = 0;
+        items.forEach(it => {
+          const txt = it.dataset.search || '';
+          if (!q || txt.includes(q)) {
+            it.style.display = 'flex';
+            visibleCount++;
+          } else {
+            it.style.display = 'none';
+          }
+        });
+        emptyNotice.style.display = (visibleCount === 0) ? 'block' : 'none';
+      });
+      searchInput.addEventListener('click', (e) => e.stopPropagation());
+    }
+
+    // Attach programmatic refresh function on selectEl
+    selectEl._refreshCustomSelect = updateOptions;
+
+    // MutationObserver to watch select options or disabled attribute changes
+    const observer = new MutationObserver(() => {
+      updateOptions();
+    });
+    observer.observe(selectEl, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled'] });
+
+    // Initial populate
+    updateOptions();
+  };
+
+  // Global click outside listener
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.custom-select-wrapper')) {
+      document.querySelectorAll('.custom-select-wrapper.is-open').forEach(w => {
+        w.classList.remove('is-open');
+        w.querySelector('.custom-select-trigger')?.setAttribute('aria-expanded', 'false');
+        const chevron = w.querySelector('.fa-chevron-down');
+        if (chevron) chevron.style.transform = 'rotate(0deg)';
+      });
+    }
+  });
+
+  // Global Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.custom-select-wrapper.is-open').forEach(w => {
+        w.classList.remove('is-open');
+        w.querySelector('.custom-select-trigger')?.setAttribute('aria-expanded', 'false');
+        const chevron = w.querySelector('.fa-chevron-down');
+        if (chevron) chevron.style.transform = 'rotate(0deg)';
+      });
+    }
+  });
+
+  // Auto-init for custom selects
+  function initAll() {
+    document.querySelectorAll('select.custom-dropdown, select.field-modern, #cartDistrictSelect, #cartUpazilaSelect').forEach(sel => {
+      window.initCustomSelect(sel);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else {
+    initAll();
+  }
+
+  // MutationObserver for any dynamically inserted custom-dropdown selects
+  if (typeof MutationObserver !== 'undefined' && document.body) {
+    const domObserver = new MutationObserver((mutations) => {
+      mutations.forEach(m => {
+        m.addedNodes.forEach(node => {
+          if (node.nodeType === 1) {
+            if (node.matches && (node.matches('select.custom-dropdown, select.field-modern'))) {
+              window.initCustomSelect(node);
+            }
+            node.querySelectorAll?.('select.custom-dropdown, select.field-modern').forEach(s => window.initCustomSelect(s));
+          }
+        });
+      });
+    });
+    domObserver.observe(document.body, { childList: true, subtree: true });
+  }
+})();
+</script>
+
+
+<div id="cartToastContainer" class="fixed bottom-24 right-4 sm:bottom-6 sm:right-6 z-[9999] flex flex-col gap-2.5 pointer-events-none max-w-[340px] w-[calc(100%-32px)] sm:w-[320px]"></div>
+<style>
+@keyframes slideInRight { from { transform: translateX(110%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes fadeOutRight { from { transform: translateX(0); opacity: 1; } to { transform: translateX(110%); opacity: 0; } }
+.toast-slide-in { animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.toast-slide-out { animation: fadeOutRight 0.25s ease-in forwards; }
+</style>
+<script>
+window.addToCart = function(id, title, img, price, resellerPrice) {
+  let rPrice = resellerPrice || price;
+  try {
+    let cart = JSON.parse(localStorage.getItem('user_cart') || '[]');
+    let item = cart.find(x => x.id === id);
+    if (item) {
+      item.qty = (item.qty || 1) + 1;
+    } else {
+      cart.push({
+        id: id,
+        title: title,
+        img: img,
+        admin_price: Number(price) || 0,
+        reseller_price: Number(rPrice) || 0,
+        sale_price: Number(rPrice) || Number(price) || 0,
+        qty: 1
+      });
+    }
+    localStorage.setItem('user_cart', JSON.stringify(cart));
+  } catch(e) {}
+
+  const container = document.getElementById('cartToastContainer');
+  if (!container) return;
+
+  // Render toast as a native link <a> so clicking anywhere reliably opens the Cart page
+  const toast = document.createElement('a');
+  toast.href = "https://quickzonebd.com/cart";
+  toast.className = 'toast-slide-in pointer-events-auto block bg-white rounded-2xl p-3 sm:p-3.5 shadow-2xl border border-emerald-100 ring-1 ring-black/5 hover:scale-[1.02] hover:shadow-emerald-200/50 transition-all text-inherit';
+  toast.style.textDecoration = 'none';
+
+  const photo = img || 'https://dummyimage.com/100x100/e2e8f0/64748b&text=Item';
+
+  toast.innerHTML = `
+    <div class="flex items-center gap-3">
+      <div class="relative h-12 w-12 shrink-0 rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
+        <img src="${photo}" alt="${title}" class="h-full w-full object-cover" onerror="this.src='https://dummyimage.com/100x100/e2e8f0/64748b&text=Item'">
+        <div class="absolute bottom-0 right-0 h-4 w-4 bg-emerald-500 rounded-tl-lg flex items-center justify-center text-white text-[9px]">
+          <i class="fa-solid fa-check"></i>
+        </div>
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="text-[11px] font-bold text-emerald-700 flex items-center gap-1">
+          <i class="fa-solid fa-circle-check text-[10px]"></i> কার্টে যোগ করা হয়েছে!
+        </div>
+        <div class="text-xs font-extrabold text-slate-800 truncate mt-0.5">${title}</div>
+        <div class="text-xs font-black text-slate-900 mt-0.5">BDT ${Math.round(price).toLocaleString()}</div>
+      </div>
+      <button type="button" onclick="event.preventDefault(); event.stopPropagation(); this.closest('.toast-slide-in').remove();" class="h-6 w-6 shrink-0 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition" title="বন্ধ করুন">
+        <i class="fa-solid fa-xmark text-xs"></i>
+      </button>
+    </div>
+    <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+      <span class="text-[11px] font-extrabold text-emerald-700 flex items-center gap-1">
+        <i class="fa-solid fa-cart-shopping text-[10px]"></i> কার্ট দেখুন ও অর্ডার করুন
+      </span>
+      <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[10px] shadow-xs flex items-center gap-1">
+        ক্লিক করুন ➔
+      </span>
+    </div>
+  `;
+
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    if (toast.parentElement) {
+      toast.classList.remove('toast-slide-in');
+      toast.classList.add('toast-slide-out');
+      setTimeout(() => toast.remove(), 260);
+    }
+  }, 4500);
+};
+
+window.toggleFavorite = function(productId, btn) {
+      const icon = btn.querySelector('i');
+    if (!icon) return;
+    const isFav = icon.classList.contains('fa-solid');
+
+    // Optimistic UI update instantly (0 page reload)
+    if (isFav) {
+      icon.classList.remove('fa-solid', 'text-rose-500');
+      icon.classList.add('fa-regular', 'text-slate-400');
+    } else {
+      icon.classList.remove('fa-regular', 'text-slate-400');
+      icon.classList.add('fa-solid', 'text-rose-500');
+      btn.classList.add('scale-125');
+      setTimeout(() => btn.classList.remove('scale-125'), 180);
+    }
+
+    fetch('https://quickzonebd.com/favorites/toggle/' + productId, {
+      method: 'POST',
+      headers: {
+        'X-CSRF-TOKEN': 'zpC0fZwgVwvz7WNAgUrouXbfHQWZS07nrpr80CiD',
+        'Accept': 'application/json',
+        'Content-Type': 'application/json'
+      }
+    })
+    .then(r => r.json())
+    .then(data => {
+      if (data && data.is_favorited !== undefined) {
+        if (data.is_favorited) {
+          icon.classList.remove('fa-regular', 'text-slate-400');
+          icon.classList.add('fa-solid', 'text-rose-500');
+        } else {
+          icon.classList.remove('fa-solid', 'text-rose-500');
+          icon.classList.add('fa-regular', 'text-slate-400');
+        }
+      }
+    })
+    .catch(() => {
+      if (isFav) {
+        icon.classList.remove('fa-regular', 'text-slate-400');
+        icon.classList.add('fa-solid', 'text-rose-500');
+      } else {
+        icon.classList.remove('fa-solid', 'text-rose-500');
+        icon.classList.add('fa-regular', 'text-slate-400');
+      }
+    });
+  };
+</script>
+</body></html>

@@ -33,9 +33,9 @@ export const Header: React.FC<HeaderProps> = ({
 
           <div className="flex items-center gap-2 cursor-pointer select-none">
             <img
-              src="/assets/aistudio/Easy_Earning_BD_Growth_Emblem_331a2dc7.png"
-              alt="Easy Earning BD Logo"
-              className="w-10 h-10 object-contain drop-shadow-md rounded-xl hover:scale-105 transition-transform"
+              src="/assets/aistudio/WhatsApp_Image_2026-12-24_at_5.35.08_PM_65520de9.jpeg"
+              alt="Logo"
+              className="w-10 h-10 object-cover rounded-full ring-2 ring-white/40 drop-shadow-md hover:scale-105 transition-transform"
             />
             <div>
               <h1 className="text-base sm:text-lg font-extrabold tracking-wide text-white leading-tight flex items-center gap-1.5">

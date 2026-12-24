@@ -68,6 +68,7 @@ export const ProjectsPage: React.FC = () => {
             if (p.modal_id === 'digital_services') targetUrl = '/digital-services.html';
             if (p.modal_id === 'courses') targetUrl = '/courses.html';
             if (p.modal_id === 'gmail_marketing' || p.id === 'p20') targetUrl = '/gmail-marketing.html';
+            if (p.modal_id === 'fb_marketing' || p.id === 'p21') targetUrl = '/fb-marketing.html';
 
             return (
               <div

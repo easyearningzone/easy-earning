@@ -14,7 +14,8 @@ import {
   SiteSettings,
   AuditLog,
   PaymentMethod,
-  GmailSubmission
+  GmailSubmission,
+  FbSubmission
 } from '../types/database';
 import {
   INITIAL_SETTINGS,
@@ -44,6 +45,7 @@ const KEY_BONUSES = STORAGE_PREFIX + 'bonuses';
 const KEY_GIFT_CODES = STORAGE_PREFIX + 'gift_codes';
 const KEY_AUDIT_LOGS = STORAGE_PREFIX + 'audit_logs';
 const KEY_GMAIL_SUBMISSIONS = STORAGE_PREFIX + 'gmail_submissions';
+const KEY_FB_SUBMISSIONS = STORAGE_PREFIX + 'fb_submissions';
 
 export const ADMIN_EMAILS = ['songworld061@gmail.com', 'admin@easyearningbd.com'];
 
@@ -1020,6 +1022,56 @@ export class AppStore {
     return true;
   }
 
+  public async setUserVerificationStatus(
+    adminId: string,
+    userId: string,
+    status: 'verified' | 'unverified' | 'rejected',
+    notes?: string
+  ): Promise<boolean> {
+    const users = this.getAllUsers();
+    const user = users.find((u) => u.id === userId);
+    if (!user) return false;
+
+    const finalNotes =
+      notes !== undefined
+        ? notes
+        : status === 'verified'
+          ? 'এডমিন প্যানেল থেকে সরাসরি ভেরিফাই করা হয়েছে।'
+          : status === 'unverified'
+            ? 'এডমিন প্যানেল থেকে আনভেরিফাই করা হয়েছে।'
+            : 'এডমিন কর্তৃক বাতিল করা হয়েছে।';
+
+    user.is_verified = status;
+    user.verification_notes = finalNotes;
+
+    // UPDATE SUPABASE DATABASE
+    try {
+      if (supabase) {
+        await supabase.from('profiles').update({
+          is_verified: status,
+          verification_notes: finalNotes
+        }).eq('id', userId);
+      }
+    } catch (err) {
+      console.warn('Supabase verification status toggle error:', err);
+    }
+
+    localStorage.setItem(KEY_USERS, JSON.stringify(users));
+    if (this.getCurrentUser()?.id === userId) {
+      this.setCurrentUser(user);
+    }
+
+    const action =
+      status === 'verified'
+        ? 'USER_VERIFIED'
+        : status === 'unverified'
+          ? 'USER_UNVERIFIED'
+          : 'KYC_REJECTED';
+    this.logAudit(adminId, action, 'profile', userId, finalNotes);
+    this.notify();
+    return true;
+  }
+
   // --- BONUSES & REWARDS ---
   public getBonusClaims(userId: string): BonusClaim[] {
     const raw = localStorage.getItem(KEY_BONUSES);
@@ -1194,6 +1246,11 @@ export class AppStore {
       return {
         ...INITIAL_SETTINGS,
         ...parsed,
+        verification_payment_url: parsed.verification_payment_url || INITIAL_SETTINGS.verification_payment_url,
+        fb_sell_price: parsed.fb_sell_price ?? INITIAL_SETTINGS.fb_sell_price,
+        fb_daily_limit: parsed.fb_daily_limit ?? INITIAL_SETTINGS.fb_daily_limit,
+        fb_today_password: parsed.fb_today_password || INITIAL_SETTINGS.fb_today_password,
+        fb_report_time: parsed.fb_report_time || INITIAL_SETTINGS.fb_report_time,
         payment_numbers: {
           ...INITIAL_SETTINGS.payment_numbers,
           ...(parsed.payment_numbers || {})
@@ -1330,6 +1387,131 @@ export class AppStore {
     localStorage.setItem(KEY_GMAIL_SUBMISSIONS, JSON.stringify(all));
 
     this.logAudit(adminId, 'GMAIL_REJECTED', 'gmail_submission', submissionId, sub.rejection_reason);
+    this.notify();
+    return true;
+  }
+
+  // --- FACEBOOK MARKETING & SELL ---
+  public getFbSubmissions(userId?: string): FbSubmission[] {
+    const raw = localStorage.getItem(KEY_FB_SUBMISSIONS);
+    const all: FbSubmission[] = raw ? JSON.parse(raw) : [];
+    if (userId) {
+      return all
+        .filter((s) => s.user_id === userId)
+        .sort((a, b) => new Date(b.submitted_at).getTime() - new Date(a.submitted_at).getTime());
+    }
+    return all.sort((a, b) => new Date(b.submitted_at).getTime() - new Date(a.submitted_at).getTime());
+  }
+
+  public submitFb(
+    userId: string,
+    fbUid: string,
+    password: string,
+    cookies: string
+  ): { success: boolean; message: string } {
+    const cleanUid = fbUid.trim();
+    if (!/^\d+$/.test(cleanUid)) {
+      return { success: false, message: 'FB UID শুধুমাত্র সংখ্যায় লিখুন।' };
+    }
+
+    if (cookies.length < 16) {
+      return { success: false, message: 'FB Cookies কমপক্ষে ১৬ অক্ষরের হতে হবে।' };
+    }
+
+    const all = this.getFbSubmissions();
+    const existing = all.some((s) => s.fb_uid === cleanUid && s.status !== 'rejected');
+    if (existing) {
+      return { success: false, message: 'এই FB UID ইতিমধ্যে জমা দেওয়া হয়েছে বা প্রক্রিয়াধীন আছে।' };
+    }
+
+    const user = this.getAllUsers().find((u) => u.id === userId);
+    if (!user) return { success: false, message: 'ব্যবহারকারী পাওয়া যায়নি।' };
+    if (user.is_verified !== 'verified') {
+      return {
+        success: false,
+        message: 'একাউন্ট ভেরিফিকেশন প্রয়োজন! ফেসবুক সেল করতে প্রথমে ১০০ টাকা ফি দিয়ে একাউন্ট ভেরিফাই করুন।'
+      };
+    }
+
+    const settings = this.getSettings();
+    const requiredPassword = (settings.fb_today_password || '@easybd2026').trim();
+    if (password.trim() !== requiredPassword) {
+      return {
+        success: false,
+        message: 'ভুল পাসওয়ার্ড! উপরে দেখানো আজকের password ছাড়া submit হবে না।'
+      };
+    }
+
+    const dailyLimit = settings.fb_daily_limit || 200;
+    const todayStr = new Date().toISOString().split('T')[0];
+    const submittedToday = all.filter(
+      (s) => s.user_id === userId && s.submitted_at.startsWith(todayStr)
+    ).length;
+    if (submittedToday >= dailyLimit) {
+      return {
+        success: false,
+        message: `আজকের লিমিট (${dailyLimit}টি) শেষ হয়েছে। আগামীকাল আবার চেষ্টা করুন।`
+      };
+    }
+
+    const priceRate = settings.fb_sell_price ?? 3.00;
+
+    const newSubmission: FbSubmission = {
+      id: 'fb-' + Date.now(),
+      user_id: userId,
+      user_name: user.full_name,
+      user_email: user.email,
+      fb_uid: cleanUid,
+      fb_password: password.trim(),
+      // Preserve spaces inside cookies exactly as submitted
+      fb_cookies: cookies,
+      price_rate: priceRate,
+      status: 'pending',
+      submitted_at: new Date().toISOString()
+    };
+
+    all.unshift(newSubmission);
+    localStorage.setItem(KEY_FB_SUBMISSIONS, JSON.stringify(all));
+    this.notify();
+    return {
+      success: true,
+      message: `ফেসবুক আইডি সফলভাবে জমা হয়েছে! এডমিন যাচাই করে আপনার ওয়ালেটে ৳${priceRate.toFixed(2)} যোগ করে দেবে।`
+    };
+  }
+
+  public approveFbSubmission(adminId: string, submissionId: string): boolean {
+    const all = this.getFbSubmissions();
+    const sub = all.find((s) => s.id === submissionId && s.status === 'pending');
+    if (!sub) return false;
+
+    sub.status = 'approved';
+    sub.reviewed_at = new Date().toISOString();
+    localStorage.setItem(KEY_FB_SUBMISSIONS, JSON.stringify(all));
+
+    this.creditBalance(
+      sub.user_id,
+      sub.price_rate,
+      'task_reward',
+      `ফেসবুক সেল পেমেন্ট অনুমোদন (UID: ${sub.fb_uid})`,
+      sub.id
+    );
+
+    this.logAudit(adminId, 'FB_APPROVED', 'fb_submission', submissionId, `Approved ৳${sub.price_rate} for UID ${sub.fb_uid}`);
+    this.notify();
+    return true;
+  }
+
+  public rejectFbSubmission(adminId: string, submissionId: string, reason?: string): boolean {
+    const all = this.getFbSubmissions();
+    const sub = all.find((s) => s.id === submissionId && s.status === 'pending');
+    if (!sub) return false;
+
+    sub.status = 'rejected';
+    sub.rejection_reason = reason || 'ভুল UID, পাসওয়ার্ড বা অকার্যকর Cookies এর কারণে বাতিল।';
+    sub.reviewed_at = new Date().toISOString();
+    localStorage.setItem(KEY_FB_SUBMISSIONS, JSON.stringify(all));
+
+    this.logAudit(adminId, 'FB_REJECTED', 'fb_submission', submissionId, sub.rejection_reason);
     this.notify();
     return true;
   }

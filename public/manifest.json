@@ -8,14 +8,14 @@
   "theme_color": "#1e3a8a",
   "icons": [
     {
-      "src": "/assets/aistudio/Easy_Earning_BD_Growth_Emblem_331a2dc7.png",
+      "src": "/assets/aistudio/WhatsApp_Image_2026-12-24_at_5.35.08_PM_65520de9.jpeg",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/jpeg"
     },
     {
-      "src": "/assets/aistudio/Easy_Earning_BD_Growth_Emblem_331a2dc7.png",
+      "src": "/assets/aistudio/WhatsApp_Image_2026-12-24_at_5.35.08_PM_65520de9.jpeg",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/jpeg"
     }
   ]
 }

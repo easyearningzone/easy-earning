@@ -26,7 +26,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   currentUser,
 }) => {
   const [activeTab, setActiveTab] = useState<
-    'overview' | 'users' | 'verification' | 'tasks' | 'submissions' | 'gmail' | 'withdrawals' | 'transactions' | 'banners' | 'settings' | 'sql'
+    'overview' | 'users' | 'verification' | 'tasks' | 'submissions' | 'gmail' | 'fb' | 'withdrawals' | 'transactions' | 'banners' | 'settings' | 'sql'
   >('overview');
 
   // Trigger re-render on store update
@@ -39,6 +39,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const tasks = store.getTasks();
   const submissions = store.getSubmissions();
   const gmailSubmissions = store.getGmailSubmissions();
+  const fbSubmissions = store.getFbSubmissions();
   const withdrawals = store.getWithdrawals();
   const transactions = store.getTransactions();
   const banners = store.getBanners();
@@ -53,6 +54,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const pendingVerifications = users.filter((u) => u.is_verified === 'pending').length;
   const pendingSubmissions = submissions.filter((s) => s.status === 'pending').length;
   const pendingGmails = gmailSubmissions.filter((g) => g.status === 'pending').length;
+  const pendingFbs = fbSubmissions.filter((f) => f.status === 'pending').length;
   const pendingWithdrawals = withdrawals.filter((w) => w.status === 'pending').length;
   const totalPayouts = withdrawals
     .filter((w) => w.status === 'approved')
@@ -64,6 +66,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [rejectReason, setRejectReason] = useState<{ [id: string]: string }>({});
   const [feedbackMsg, setFeedbackMsg] = useState<{ [id: string]: string }>({});
   const [gmailRejectReason, setGmailRejectReason] = useState<{ [id: string]: string }>({});
+  const [fbRejectReason, setFbRejectReason] = useState<{ [id: string]: string }>({});
+  const [copiedField, setCopiedField] = useState<string | null>(null);
+  const [verifyFilter, setVerifyFilter] = useState<'all' | 'verified' | 'unverified' | 'pending' | 'rejected'>('all');
+  const [verifySearch, setVerifySearch] = useState('');
+  const [verifyBusyId, setVerifyBusyId] = useState<string | null>(null);
 
   // New task form state
   const [newTaskTitle, setNewTaskTitle] = useState('');
@@ -96,6 +103,20 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     if (!currentUser) return;
     const reason = rejectReason[userId] || 'অস্পষ্ট ছবি বা অসত্য তথ্যের কারণে বাতিল।';
     await store.processVerification(currentUser.id, userId, false, reason);
+  };
+
+  const handleToggleVerifyUser = async (userId: string, makeVerified: boolean) => {
+    if (!currentUser) return;
+    setVerifyBusyId(userId);
+    try {
+      await store.setUserVerificationStatus(
+        currentUser.id,
+        userId,
+        makeVerified ? 'verified' : 'unverified'
+      );
+    } finally {
+      setVerifyBusyId(null);
+    }
   };
 
   // Withdrawal processing
@@ -133,6 +154,25 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     if (!currentUser) return;
     const reason = gmailRejectReason[gmId] || 'ভুল পাসওয়ার্ড বা ২-স্টেপ ভেরিফিকেশন চালু থাকায় বাতিল।';
     store.rejectGmailSubmission(currentUser.id, gmId, reason);
+  };
+
+  // Facebook Marketing processing
+  const handleApproveFb = (fbId: string) => {
+    if (!currentUser) return;
+    store.approveFbSubmission(currentUser.id, fbId);
+  };
+
+  const handleRejectFb = (fbId: string) => {
+    if (!currentUser) return;
+    const reason = fbRejectReason[fbId] || 'ভুল UID, পাসওয়ার্ড বা অকার্যকর Cookies এর কারণে বাতিল।';
+    store.rejectFbSubmission(currentUser.id, fbId, reason);
+  };
+
+  const copyAdminText = (text: string, key: string) => {
+    navigator.clipboard.writeText(text).then(() => {
+      setCopiedField(key);
+      setTimeout(() => setCopiedField(null), 1800);
+    });
   };
 
   // Create Task
@@ -206,9 +246,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </button>
             <div className="flex items-center gap-2">
               <img
-                src="/assets/aistudio/Easy_Earning_BD_Growth_Emblem_331a2dc7.png"
-                alt="Easy Earning BD Logo"
-                className="w-9 h-9 object-contain rounded-lg drop-shadow"
+                src="/assets/aistudio/WhatsApp_Image_2026-12-24_at_5.35.08_PM_65520de9.jpeg"
+                alt="Logo"
+                className="w-9 h-9 object-cover rounded-full ring-2 ring-amber-400/60 drop-shadow"
               />
               <div>
                 <h1 className="text-sm sm:text-base font-extrabold tracking-wide text-white">
@@ -238,6 +278,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             { id: 'withdrawals', label: `উইথড্র রিকোয়েস্ট (${pendingWithdrawals})`, icon: 'fa-solid fa-money-bill-transfer', badge: pendingWithdrawals > 0 ? pendingWithdrawals : undefined },
             { id: 'submissions', label: `টাস্ক সাবমিশন (${pendingSubmissions})`, icon: 'fa-solid fa-list-check', badge: pendingSubmissions > 0 ? pendingSubmissions : undefined },
             { id: 'gmail', label: `জিমেইল সেল (${pendingGmails})`, icon: 'fa-solid fa-envelope', badge: pendingGmails > 0 ? pendingGmails : undefined },
+            { id: 'fb', label: `ফেসবুক সেল (${pendingFbs})`, icon: 'fa-brands fa-facebook', badge: pendingFbs > 0 ? pendingFbs : undefined },
             { id: 'verification', label: `ইউজার ভেরিফিকেশন (${pendingVerifications})`, icon: 'fa-solid fa-id-card', badge: pendingVerifications > 0 ? pendingVerifications : undefined },
             { id: 'users', label: 'ইউজার ম্যানেজমেন্ট', icon: 'fa-solid fa-users' },
             { id: 'tasks', label: 'টাস্ক তৈরি ও পরিচালনা', icon: 'fa-solid fa-briefcase' },
@@ -672,6 +713,160 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </div>
           )}
 
+          {/* FACEBOOK MARKETING / SELL SUBMISSIONS */}
+          {activeTab === 'fb' && (
+            <div className="space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-base font-bold text-slate-900">
+                    ফেসবুক মার্কেটিং ও সেলস সাবমিশন ({fbSubmissions.length})
+                  </h2>
+                  <p className="text-xs text-slate-500">
+                    ইউজারদের জমা দেওয়া FB UID, পাসওয়ার্ড ও Cookies যাচাই করে অনুমোদন বা বাতিল করুন
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
+                    পেন্ডিং: {pendingFbs}টি
+                  </span>
+                  <span className="px-2.5 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-bold">
+                    রেট: ৳{(siteForm.fb_sell_price ?? 3).toFixed(2)}
+                  </span>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                {fbSubmissions.length === 0 ? (
+                  <div className="text-center py-10 text-slate-400 text-xs bg-slate-50 rounded-2xl border border-slate-200">
+                    এখনো কোনো ইউজার ফেসবুক আইডি জমা দেয়নি।
+                  </div>
+                ) : (
+                  fbSubmissions.map((fb) => (
+                    <div
+                      key={fb.id}
+                      className="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-3"
+                    >
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <i className="fa-brands fa-facebook text-blue-700"></i>
+                            <span className="text-sm font-bold font-mono text-slate-900">UID: {fb.fb_uid}</span>
+                          </div>
+                          <span className="text-[11px] text-slate-500 block mt-0.5">
+                            জমা দিয়েছেন: {fb.user_name || 'ইউজার'} ({fb.user_email || 'N/A'}) &bull;{' '}
+                            {new Date(fb.submitted_at).toLocaleString('bn-BD')}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <span className="text-sm font-extrabold text-blue-900">
+                            ৳{fb.price_rate.toFixed(2)}
+                          </span>
+                          <span
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                              fb.status === 'approved'
+                                ? 'bg-emerald-100 text-emerald-800'
+                                : fb.status === 'rejected'
+                                ? 'bg-rose-100 text-rose-800'
+                                : 'bg-amber-100 text-amber-800'
+                            }`}
+                          >
+                            {fb.status === 'approved'
+                              ? 'অনুমোদিত'
+                              : fb.status === 'rejected'
+                              ? 'বাতিল'
+                              : 'পেন্ডিং'}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* FB Credentials Box */}
+                      <div className="p-3 bg-white rounded-xl border border-slate-200 text-xs space-y-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="font-mono text-slate-800 flex items-center gap-2">
+                            <span>পাসওয়ার্ড: <strong>{fb.fb_password}</strong></span>
+                            <button
+                              type="button"
+                              onClick={() => copyAdminText(fb.fb_password, `${fb.id}-pw`)}
+                              className="text-blue-700 hover:text-blue-900 text-xs"
+                              title="পাসওয়ার্ড কপি করুন"
+                            >
+                              <i className={`fa-solid ${copiedField === `${fb.id}-pw` ? 'fa-check text-emerald-600' : 'fa-copy'}`}></i>
+                            </button>
+                          </div>
+
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => copyAdminText(fb.fb_uid, `${fb.id}-uid`)}
+                              className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold"
+                            >
+                              {copiedField === `${fb.id}-uid` ? 'কপি হয়েছে ✓' : 'UID কপি'}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => copyAdminText(fb.fb_cookies, `${fb.id}-ck`)}
+                              className="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-800 rounded-lg text-xs font-semibold"
+                            >
+                              {copiedField === `${fb.id}-ck` ? 'কপি হয়েছে ✓' : 'Cookies কপি'}
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="pt-1.5 border-t border-slate-100">
+                          <span className="text-[10px] font-bold text-slate-400 uppercase block mb-1">
+                            FB Cookies (Space সহ):
+                          </span>
+                          <pre className="p-2 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-mono text-slate-800 whitespace-pre-wrap break-all max-h-24 overflow-y-auto">
+                            {fb.fb_cookies}
+                          </pre>
+                        </div>
+                      </div>
+
+                      {fb.status === 'pending' ? (
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 border-t border-slate-200/60">
+                          <input
+                            type="text"
+                            placeholder="বাতিলের কারণ (যদি বাতিল করতে চান)..."
+                            value={fbRejectReason[fb.id] || ''}
+                            onChange={(e) =>
+                              setFbRejectReason({
+                                ...fbRejectReason,
+                                [fb.id]: e.target.value,
+                              })
+                            }
+                            className="px-3 py-1.5 text-xs rounded-xl border border-slate-300 bg-white flex-1"
+                          />
+                          <div className="flex gap-2">
+                            <button
+                              type="button"
+                              onClick={() => handleApproveFb(fb.id)}
+                              className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs shadow-xs"
+                            >
+                              অনুমোদন করুন (৳{fb.price_rate.toFixed(2)} যোগ হবে)
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleRejectFb(fb.id)}
+                              className="px-3.5 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-lg text-xs shadow-xs"
+                            >
+                              বাতিল
+                            </button>
+                          </div>
+                        </div>
+                      ) : fb.rejection_reason ? (
+                        <div className="p-2 bg-rose-50 text-rose-700 rounded-lg text-[11px] border border-rose-200">
+                          <strong>বাতিলের কারণ: </strong>
+                          {fb.rejection_reason}
+                        </div>
+                      ) : null}
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          )}
+
           {/* 4. USER VERIFICATION (100 TK ACTIVATION) */}
           {activeTab === 'verification' && (
             <div className="space-y-4">
@@ -792,6 +987,126 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     ))
                 )}
               </div>
+
+              {/* All Users Direct Verify / Unverify Control */}
+              <div className="pt-4 border-t border-slate-200 space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-sm font-bold text-slate-900">সকল ইউজার ভেরিফাই / আনভেরিফাই</h3>
+                    <p className="text-xs text-slate-500">যে কোনো ইউজারকে সরাসরি ভেরিফাইড বা আনভেরিফাইড করুন</p>
+                  </div>
+                  <input
+                    type="text"
+                    placeholder="নাম, ইমেইল বা মোবাইল..."
+                    value={verifySearch}
+                    onChange={(e) => setVerifySearch(e.target.value)}
+                    className="px-3 py-1.5 text-xs rounded-xl border border-slate-300 outline-none max-w-xs"
+                  />
+                </div>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {([
+                    { id: 'all', label: `সব (${users.length})` },
+                    { id: 'verified', label: `ভেরিফাইড (${users.filter((u) => u.is_verified === 'verified').length})` },
+                    { id: 'unverified', label: `আনভেরিফাইড (${users.filter((u) => !u.is_verified || u.is_verified === 'unverified').length})` },
+                    { id: 'pending', label: `পেন্ডিং (${users.filter((u) => u.is_verified === 'pending').length})` },
+                    { id: 'rejected', label: `বাতিল (${users.filter((u) => u.is_verified === 'rejected').length})` },
+                  ] as const).map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setVerifyFilter(f.id)}
+                      className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all ${
+                        verifyFilter === f.id
+                          ? 'bg-blue-900 text-white shadow-xs'
+                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="overflow-x-auto bg-white rounded-2xl border border-slate-200">
+                  <table className="w-full text-left text-xs border-collapse">
+                    <thead>
+                      <tr className="border-b border-slate-200 text-slate-500 bg-slate-50">
+                        <th className="py-2.5 px-3">ইউজার</th>
+                        <th className="py-2.5 px-3">মোবাইল</th>
+                        <th className="py-2.5 px-3">স্ট্যাটাস</th>
+                        <th className="py-2.5 px-3 text-right">একশন</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {users
+                        .filter((u) => {
+                          const status = u.is_verified || 'unverified';
+                          if (verifyFilter !== 'all' && status !== verifyFilter) return false;
+                          const q = verifySearch.trim().toLowerCase();
+                          if (!q) return true;
+                          return (
+                            u.full_name.toLowerCase().includes(q) ||
+                            u.email.toLowerCase().includes(q) ||
+                            u.mobile.includes(q)
+                          );
+                        })
+                        .map((u) => {
+                          const isVerified = u.is_verified === 'verified';
+                          const isSelf = currentUser?.id === u.id;
+                          return (
+                            <tr key={u.id} className="hover:bg-slate-50">
+                              <td className="py-2.5 px-3">
+                                <div className="font-bold text-slate-800">{u.full_name}</div>
+                                <div className="text-[11px] text-slate-400">{u.email}</div>
+                              </td>
+                              <td className="py-2.5 px-3 font-mono">{u.mobile}</td>
+                              <td className="py-2.5 px-3">
+                                <span
+                                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                    u.is_verified === 'verified'
+                                      ? 'bg-emerald-100 text-emerald-700'
+                                      : u.is_verified === 'pending'
+                                        ? 'bg-amber-100 text-amber-800'
+                                        : u.is_verified === 'rejected'
+                                          ? 'bg-rose-100 text-rose-700'
+                                          : 'bg-slate-100 text-slate-600'
+                                  }`}
+                                >
+                                  {u.is_verified === 'verified'
+                                    ? 'ভেরিফাইড'
+                                    : u.is_verified === 'pending'
+                                      ? 'পেন্ডিং'
+                                      : u.is_verified === 'rejected'
+                                        ? 'বাতিল'
+                                        : 'আনভেরিফাইড'}
+                                </span>
+                              </td>
+                              <td className="py-2.5 px-3 text-right">
+                                {isSelf ? (
+                                  <span className="text-[10px] font-bold text-slate-400">নিজের একাউন্ট</span>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    disabled={verifyBusyId === u.id}
+                                    onClick={() => handleToggleVerifyUser(u.id, !isVerified)}
+                                    className={`px-3 py-1 rounded-lg text-[10px] font-bold transition-all disabled:opacity-50 inline-flex items-center gap-1 ${
+                                      isVerified
+                                        ? 'bg-amber-100 text-amber-800 hover:bg-amber-200'
+                                        : 'bg-emerald-600 text-white hover:bg-emerald-700'
+                                    }`}
+                                  >
+                                    <i className={`fa-solid ${isVerified ? 'fa-user-xmark' : 'fa-user-check'}`}></i>
+                                    <span>{isVerified ? 'আনভেরিফাই করুন' : 'ভেরিফাই করুন'}</span>
+                                  </button>
+                                )}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </div>
           )}
 
@@ -841,27 +1156,54 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           <td className="py-2.5 px-3 font-bold text-blue-700">{u.referral_code}</td>
                           <td className="py-2.5 px-3">
                             <span
-                              className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                              className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                                 u.is_verified === 'verified'
-                                  ? 'bg-green-100 text-green-700'
-                                  : 'bg-slate-100 text-slate-600'
+                                  ? 'bg-emerald-100 text-emerald-700'
+                                  : u.is_verified === 'pending'
+                                    ? 'bg-amber-100 text-amber-800'
+                                    : u.is_verified === 'rejected'
+                                      ? 'bg-rose-100 text-rose-700'
+                                      : 'bg-slate-100 text-slate-600'
                               }`}
                             >
-                              {u.is_verified}
+                              {u.is_verified === 'verified'
+                                ? 'ভেরিফাইড'
+                                : u.is_verified === 'pending'
+                                  ? 'পেন্ডিং'
+                                  : u.is_verified === 'rejected'
+                                    ? 'বাতিল'
+                                    : 'আনভেরিফাইড'}
                             </span>
                           </td>
                           <td className="py-2.5 px-3">
                             {currentUser && (
-                              <button
-                                onClick={() => store.toggleUserSuspension(currentUser.id, u.id)}
-                                className={`px-2.5 py-1 rounded-lg text-[10px] font-bold ${
-                                  u.is_suspended
-                                    ? 'bg-green-100 text-green-800 hover:bg-green-200'
-                                    : 'bg-red-100 text-red-800 hover:bg-red-200'
-                                }`}
-                              >
-                                {u.is_suspended ? 'আন-সাসপেন্ড' : 'সাসপেন্ড করুন'}
-                              </button>
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                {currentUser.id !== u.id && (
+                                  <button
+                                    type="button"
+                                    disabled={verifyBusyId === u.id}
+                                    onClick={() => handleToggleVerifyUser(u.id, u.is_verified !== 'verified')}
+                                    className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all disabled:opacity-50 ${
+                                      u.is_verified === 'verified'
+                                        ? 'bg-amber-100 text-amber-800 hover:bg-amber-200'
+                                        : 'bg-emerald-600 text-white hover:bg-emerald-700'
+                                    }`}
+                                  >
+                                    {u.is_verified === 'verified' ? 'আনভেরিফাই' : 'ভেরিফাই'}
+                                  </button>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => store.toggleUserSuspension(currentUser.id, u.id)}
+                                  className={`px-2.5 py-1 rounded-lg text-[10px] font-bold ${
+                                    u.is_suspended
+                                      ? 'bg-green-100 text-green-800 hover:bg-green-200'
+                                      : 'bg-red-100 text-red-800 hover:bg-red-200'
+                                  }`}
+                                >
+                                  {u.is_suspended ? 'আন-সাসপেন্ড' : 'সাসপেন্ড করুন'}
+                                </button>
+                              </div>
                             )}
                           </td>
                         </tr>
@@ -1166,6 +1508,24 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   </div>
                 </div>
 
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    ভেরিফিকেশন পেমেন্ট গেটওয়ে লিংক (Paymently)
+                  </label>
+                  <input
+                    type="url"
+                    value={siteForm.verification_payment_url || ''}
+                    onChange={(e) =>
+                      setSiteForm({
+                        ...siteForm,
+                        verification_payment_url: e.target.value,
+                      })
+                    }
+                    placeholder="https://easyearningbd.paymently.io/paymentlink/pay/..."
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono"
+                  />
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">বিকাশ পেমেন্ট নাম্বার</label>
@@ -1294,6 +1654,73 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           })
                         }
                         placeholder="যেমন: ২-৩ দিন"
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* FACEBOOK MARKETING CONFIGURATION */}
+                <div className="pt-3 border-t border-slate-200">
+                  <h3 className="text-xs font-bold text-slate-800 mb-2 flex items-center gap-1.5">
+                    <i className="fa-brands fa-facebook text-blue-700"></i>
+                    <span>ফেসবুক সেল ও মার্কেটিং কনফিগারেশন:</span>
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">প্রতি ID রেট (টাকা)</label>
+                      <input
+                        type="number"
+                        step="0.5"
+                        value={siteForm.fb_sell_price ?? 3}
+                        onChange={(e) =>
+                          setSiteForm({
+                            ...siteForm,
+                            fb_sell_price: parseFloat(e.target.value) || 0,
+                          })
+                        }
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">আপনার লিমিট (টি)</label>
+                      <input
+                        type="number"
+                        value={siteForm.fb_daily_limit ?? 200}
+                        onChange={(e) =>
+                          setSiteForm({
+                            ...siteForm,
+                            fb_daily_limit: parseInt(e.target.value) || 200,
+                          })
+                        }
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">আজকের পাসওয়ার্ড</label>
+                      <input
+                        type="text"
+                        value={siteForm.fb_today_password || '@easybd2026'}
+                        onChange={(e) =>
+                          setSiteForm({
+                            ...siteForm,
+                            fb_today_password: e.target.value,
+                          })
+                        }
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">রিপোর্ট টাইম</label>
+                      <input
+                        type="text"
+                        value={siteForm.fb_report_time || '২–৩ দিন'}
+                        onChange={(e) =>
+                          setSiteForm({
+                            ...siteForm,
+                            fb_report_time: e.target.value,
+                          })
+                        }
                         className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
                       />
                     </div>

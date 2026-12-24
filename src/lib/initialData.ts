@@ -24,7 +24,12 @@ export const INITIAL_SETTINGS: SiteSettings = {
   gmail_today_password: '@easybd2026',
   gmail_tutorial_url: 'https://youtu.be/SVnx1ErWc0s?si=_TNFeyqdNl_J_TQV',
   gmail_report_time: '২-৩ দিন',
+  fb_sell_price: 3.00,
+  fb_daily_limit: 200,
+  fb_today_password: '@easybd2026',
+  fb_report_time: '২–৩ দিন',
   verification_fee: 100,
+  verification_payment_url: 'https://easyearningbd.paymently.io/paymentlink/pay/M8YBE4GqOlug6TCNHtTe36BmN67kqosBkC3KoLPE',
   payment_numbers: {
     bkash: '01712345678 (Personal)',
     nagad: '01812345678 (Personal)',
@@ -456,9 +461,9 @@ export const INITIAL_PROJECTS: ProjectItem[] = [
     status: 'active',
     requires_verification: false,
     action_type: 'modal',
-    modal_id: 'tasks',
-    badge: 'ফেসবুক',
-    description: 'বিজনেস পেজে লাইক, শেয়ার ও অথেন্টিক রিভিউ প্রদান করে আয়।'
+    modal_id: 'fb_marketing',
+    badge: '৳ ৩.০০',
+    description: 'সঠিক নিয়মে ফেসবুক আইডি সাবমিট করে প্রতি আইডিতে ৩ টাকা আয় করুন।'
   },
   {
     id: 'p22',

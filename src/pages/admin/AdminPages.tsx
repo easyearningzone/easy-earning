@@ -23,9 +23,9 @@ export const AdminLoginPage: React.FC = () => {
       <div className="bg-slate-900 rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-800 space-y-4">
         <div className="text-center space-y-1">
           <img
-            src="/assets/aistudio/Easy_Earning_BD_Growth_Emblem_331a2dc7.png"
-            alt="Easy Earning BD Logo"
-            className="w-16 h-16 object-contain mx-auto drop-shadow-md rounded-2xl"
+            src="/assets/aistudio/WhatsApp_Image_2026-12-24_at_5.35.08_PM_65520de9.jpeg"
+            alt="Logo"
+            className="w-20 h-20 object-cover mx-auto drop-shadow-md rounded-full ring-2 ring-amber-400/50"
           />
           <h1 className="text-lg font-bold text-white">এডমিন লগইন পোর্টাল</h1>
           <p className="text-xs text-slate-400">EASY EARNING BD &bull; সংরক্ষিত এলাকা</p>
@@ -90,6 +90,7 @@ export const AdminLayout: React.FC<{ children: React.ReactNode; currentTab: stri
     { href: '/admin/withdrawals.html', id: 'withdrawals', label: `উইথড্র রিকোয়েস্ট (${withdrawals.length})`, icon: 'fa-solid fa-money-bill-transfer', badge: withdrawals.length },
     { href: '/admin/submissions.html', id: 'submissions', label: `টাস্ক সাবমিশন (${submissions.length})`, icon: 'fa-solid fa-list-check', badge: submissions.length },
     { href: '/admin/dashboard.html', id: 'gmail', label: `জিমেইল সেল (${store.getGmailSubmissions().filter(g => g.status === 'pending').length})`, icon: 'fa-solid fa-envelope', badge: store.getGmailSubmissions().filter(g => g.status === 'pending').length },
+    { href: '/admin/dashboard.html', id: 'fb', label: `ফেসবুক সেল (${store.getFbSubmissions().filter(f => f.status === 'pending').length})`, icon: 'fa-brands fa-facebook', badge: store.getFbSubmissions().filter(f => f.status === 'pending').length },
     { href: '/admin/verifications.html', id: 'verifications', label: `ইউজার ভেরিফিকেশন (${verifications.length})`, icon: 'fa-solid fa-id-card', badge: verifications.length },
     { href: '/admin/users.html', id: 'users', label: 'ইউজার ম্যানেজমেন্ট', icon: 'fa-solid fa-users' },
     { href: '/admin/jobs.html', id: 'jobs', label: 'টাস্ক ও জবস ম্যানেজার', icon: 'fa-solid fa-briefcase' },

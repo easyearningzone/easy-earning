@@ -11,9 +11,9 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
       <div className="max-w-4xl mx-auto space-y-4 text-center">
         <div className="flex flex-col items-center justify-center">
           <img
-            src="/assets/aistudio/Easy_Earning_BD_Growth_Emblem_331a2dc7.png"
-            alt="Easy Earning BD Logo"
-            className="w-14 h-14 object-contain drop-shadow-sm rounded-xl mb-1 hover:scale-105 transition-transform"
+            src="/assets/aistudio/WhatsApp_Image_2026-12-24_at_5.35.08_PM_65520de9.jpeg"
+            alt="Logo"
+            className="w-14 h-14 object-cover rounded-full ring-2 ring-slate-200 drop-shadow-sm mb-1 hover:scale-105 transition-transform"
           />
         </div>
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-semibold text-slate-700">

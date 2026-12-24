@@ -195,6 +195,21 @@ export interface GmailSubmission {
   reviewed_at?: string;
 }
 
+export interface FbSubmission {
+  id: string;
+  user_id: string;
+  user_name?: string;
+  user_email?: string;
+  fb_uid: string;
+  fb_password: string;
+  fb_cookies: string;
+  price_rate: number;
+  status: 'pending' | 'approved' | 'rejected';
+  rejection_reason?: string;
+  submitted_at: string;
+  reviewed_at?: string;
+}
+
 export interface SiteSettings {
   site_name: string;
   tagline: string;
@@ -219,7 +234,12 @@ export interface SiteSettings {
   gmail_today_password: string;
   gmail_tutorial_url: string;
   gmail_report_time: string;
+  fb_sell_price?: number;
+  fb_daily_limit?: number;
+  fb_today_password?: string;
+  fb_report_time?: string;
   verification_fee: number;
+  verification_payment_url?: string;
   payment_numbers: {
     bkash: string;
     nagad: string;

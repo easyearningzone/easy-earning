@@ -47,6 +47,7 @@ import {
   TermsPage
 } from './pages/UserAccountPages';
 import { GmailMarketingPage, GmailHistoryPage } from './pages/GmailMarketingPage';
+import { FbMarketingPage, FbHistoryPage } from './pages/FbMarketingPage';
 
 // Admin Multi-Page Views
 import { AdminDashboard } from './components/admin/AdminDashboard';
@@ -90,6 +91,8 @@ export default function App() {
     if (pathname.includes('quiz')) return 'quiz';
     if (pathname.includes('gmail-marketing') || pathname.includes('gmail-sell')) return 'gmail-marketing';
     if (pathname.includes('gmail-history')) return 'gmail-history';
+    if (pathname.includes('fb-marketing') || pathname.includes('fb-sell')) return 'fb-marketing';
+    if (pathname.includes('fb-history')) return 'fb-history';
     if (pathname.includes('projects')) return 'projects';
     if (pathname.includes('bonus')) return 'bonus';
     if (pathname.includes('leaderboard')) return 'leaderboard';
@@ -219,6 +222,10 @@ export default function App() {
         return <GmailMarketingPage />;
       case 'gmail-history':
         return <GmailHistoryPage />;
+      case 'fb-marketing':
+        return <FbMarketingPage />;
+      case 'fb-history':
+        return <FbHistoryPage />;
       case 'dashboard':
       default:
         // Main Dashboard / Landing Page
@@ -277,6 +284,7 @@ export default function App() {
                 if (project.modal_id === 'referral') target = '/referral.html';
                 if (project.modal_id === 'leaderboard') target = '/leaderboard.html';
                 if (project.modal_id === 'gmail_marketing' || project.id === 'p20') target = '/gmail-marketing.html';
+                if (project.modal_id === 'fb_marketing' || project.id === 'p21') target = '/fb-marketing.html';
                 window.location.href = target;
               }}
               onRequireVerification={() => {

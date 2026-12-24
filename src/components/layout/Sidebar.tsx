@@ -168,9 +168,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
           ) : (
             <div className="py-2 text-center">
               <img
-                src="/assets/aistudio/Easy_Earning_BD_Growth_Emblem_331a2dc7.png"
-                alt="Easy Earning BD Logo"
-                className="w-16 h-16 object-contain drop-shadow-md rounded-2xl mx-auto mb-2"
+                src="/assets/aistudio/WhatsApp_Image_2026-12-24_at_5.35.08_PM_65520de9.jpeg"
+                alt="Logo"
+                className="w-16 h-16 object-cover rounded-full ring-2 ring-white/50 drop-shadow-md mx-auto mb-2"
               />
               <h3 className="font-bold text-sm">স্বাগতম অতিথি!</h3>
               <p className="text-xs text-blue-200 mb-2">আয় শুরু করতে একাউন্টে লগইন করুন</p>

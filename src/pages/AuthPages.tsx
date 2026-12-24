@@ -58,9 +58,9 @@ export const RegisterPage: React.FC = () => {
         <div className="text-center space-y-1">
           <a href="/login.html" className="inline-block">
             <img
-              src="/assets/aistudio/Easy_Earning_BD_Growth_Emblem_331a2dc7.png"
-              alt="Easy Earning BD Logo"
-              className="w-20 h-20 object-contain mx-auto drop-shadow-lg rounded-2xl hover:scale-105 transition-transform"
+              src="/assets/aistudio/WhatsApp_Image_2026-12-24_at_5.35.08_PM_65520de9.jpeg"
+              alt="Logo"
+              className="w-24 h-24 object-cover mx-auto drop-shadow-lg rounded-full ring-2 ring-blue-100 hover:scale-105 transition-transform"
             />
           </a>
           <h1 className="text-lg font-bold text-slate-900">নতুন একাউন্ট রেজিস্টার করুন</h1>
@@ -204,9 +204,9 @@ export const LoginPage: React.FC = () => {
         <div className="text-center space-y-1">
           <a href="/login.html" className="inline-block">
             <img
-              src="/assets/aistudio/Easy_Earning_BD_Growth_Emblem_331a2dc7.png"
-              alt="Easy Earning BD Logo"
-              className="w-20 h-20 object-contain mx-auto drop-shadow-lg rounded-2xl hover:scale-105 transition-transform"
+              src="/assets/aistudio/WhatsApp_Image_2026-12-24_at_5.35.08_PM_65520de9.jpeg"
+              alt="Logo"
+              className="w-24 h-24 object-cover mx-auto drop-shadow-lg rounded-full ring-2 ring-blue-100 hover:scale-105 transition-transform"
             />
           </a>
           <h1 className="text-lg font-bold text-slate-900">একাউন্টে লগইন করুন</h1>
