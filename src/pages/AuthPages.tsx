@@ -59,12 +59,12 @@ export const RegisterPage: React.FC = () => {
           <a href="/login.html" className="inline-block">
             <img
               src="/assets/aistudio/WhatsApp_Image_2026-12-24_at_5.35.08_PM_65520de9.jpeg"
-              alt="Logo"
+              alt="Mahim Earning Logo"
               className="w-24 h-24 object-cover mx-auto drop-shadow-lg rounded-full ring-2 ring-blue-100 hover:scale-105 transition-transform"
             />
           </a>
-          <h1 className="text-lg font-bold text-slate-900">নতুন একাউন্ট রেজিস্টার করুন</h1>
-          <p className="text-xs text-slate-500">EASY EARNING BD-তে যোগ দিয়ে আজই আয় শুরু করুন</p>
+          <h1 className="text-lg font-bold text-slate-900">Mahim Earning – নতুন একাউন্ট খুলুন</h1>
+          <p className="text-xs text-slate-500">Mahim Earning-এ যোগ দিয়ে হালাল উপায়ে আজই আয় শুরু করুন</p>
         </div>
 
         {errorMsg && (
@@ -205,12 +205,12 @@ export const LoginPage: React.FC = () => {
           <a href="/login.html" className="inline-block">
             <img
               src="/assets/aistudio/WhatsApp_Image_2026-12-24_at_5.35.08_PM_65520de9.jpeg"
-              alt="Logo"
+              alt="Mahim Earning Logo"
               className="w-24 h-24 object-cover mx-auto drop-shadow-lg rounded-full ring-2 ring-blue-100 hover:scale-105 transition-transform"
             />
           </a>
-          <h1 className="text-lg font-bold text-slate-900">একাউন্টে লগইন করুন</h1>
-          <p className="text-xs text-slate-500">EASY EARNING BD</p>
+          <h1 className="text-lg font-bold text-slate-900">Mahim Earning</h1>
+          <p className="text-xs text-slate-500">হালাল উপায়ে ইনকাম করুন &bull; একাউন্টে লগইন করুন</p>
         </div>
 
         {errorMsg && (

@@ -1,7 +1,7 @@
 {
-  "name": "EASY EARNING BD",
-  "short_name": "EasyEarningBD",
-  "description": "EASY EARNING BD - Online Earning Platform",
+  "name": "Mahim Earning",
+  "short_name": "MahimEarning",
+  "description": "Mahim Earning - বাংলাদেশের বিশ্বস্ত হালাল অনলাইন ইনকাম প্ল্যাটফর্ম",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#1e3a8a",

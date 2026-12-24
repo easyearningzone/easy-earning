@@ -1246,6 +1246,7 @@ export class AppStore {
       return {
         ...INITIAL_SETTINGS,
         ...parsed,
+        site_name: parsed.site_name === 'EASY EARNING BD' ? INITIAL_SETTINGS.site_name : (parsed.site_name || INITIAL_SETTINGS.site_name),
         verification_payment_url: parsed.verification_payment_url || INITIAL_SETTINGS.verification_payment_url,
         fb_sell_price: parsed.fb_sell_price ?? INITIAL_SETTINGS.fb_sell_price,
         fb_daily_limit: parsed.fb_daily_limit ?? INITIAL_SETTINGS.fb_daily_limit,

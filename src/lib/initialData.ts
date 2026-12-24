@@ -1,8 +1,8 @@
 import { ProjectItem, Task, Banner, Notice, SocialLink, SiteSettings } from '../types/database';
 
 export const INITIAL_SETTINGS: SiteSettings = {
-  site_name: 'EASY EARNING BD',
-  tagline: 'বাংলাদেশের ১ নম্বর বিশ্বস্ত অনলাইন ইনকাম প্ল্যাটফর্ম',
+  site_name: 'Mahim Earning',
+  tagline: 'হালাল উপায়ে ইনকাম করুন • বাংলাদেশের বিশ্বস্ত অনলাইন ইনকাম প্ল্যাটফর্ম',
   developer_credit: 'DEVELOPER AHAD',
   currency_symbol: '৳',
   min_withdrawal: 50,
@@ -16,7 +16,7 @@ export const INITIAL_SETTINGS: SiteSettings = {
   support_telegram: 'https://t.me/easyearningbd',
   support_email: 'support@easyearningbd.com',
   support_phone: '+8801812345678',
-  notice_headline: '🎉 শুভ স্বাগতম EASY EARNING BD তে! সঠিক নিয়মে কাজ করে প্রতিদিন আয় করুন।',
+  notice_headline: '🎉 শুভ স্বাগতম Mahim Earning-এ! সঠিক নিয়মে হালাল উপায়ে কাজ করে প্রতিদিন আয় করুন।',
   notice_enabled: true,
   is_maintenance: false,
   gmail_sell_price: 14.00,
@@ -67,7 +67,7 @@ export const INITIAL_BANNERS: Banner[] = [
 export const INITIAL_NOTICE: Notice = {
   id: 'n1',
   title: 'গুরুত্বপূর্ণ নোটিশ ও নির্দেশনা 📢',
-  message: 'EASY EARNING BD-তে আপনাকে স্বাগতম। কাজের প্রুফ জমা দেওয়ার সময় সঠিক নিয়ম মেনে কাজ করুন। কোনো ফেক স্ক্রিনশট বা মিথ্যা তথ্য দিলে একাউন্ট চিরতরে সাসপেন্ড করা হবে। সর্বনিম্ন ৫০ টাকা হলেই বিকাশ, নগদ বা রকেটে উইথড্র করতে পারবেন। যেকোনো সমস্যায় আমাদের অফিশিয়াল টেলিগ্রাম বা হোয়াটসঅ্যাপ হেল্পলাইনে যোগাযোগ করুন।',
+  message: 'Mahim Earning-এ আপনাকে স্বাগতম। কাজের প্রুফ জমা দেওয়ার সময় সঠিক নিয়ম মেনে কাজ করুন। কোনো ফেক স্ক্রিনশট বা মিথ্যা তথ্য দিলে একাউন্ট চিরতরে সাসপেন্ড করা হবে। সর্বনিম্ন ৫০ টাকা হলেই বিকাশ, নগদ বা রকেটে উইথড্র করতে পারবেন। যেকোনো সমস্যায় আমাদের অফিশিয়াল টেলিগ্রাম বা হোয়াটসঅ্যাপ হেল্পলাইনে যোগাযোগ করুন।',
   telegram_url: 'https://t.me/easyearningbd',
   whatsapp_url: 'https://wa.me/8801712345678',
   tutorial_url: 'https://youtube.com',
