@@ -312,25 +312,17 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
 
           {/* 4. Typing Jobs */}
           {project.modal_id === 'typing_jobs' && (
-            <form onSubmit={handleTypingSubmit} className="space-y-3">
-              <div className="p-3 bg-blue-50 rounded-xl border border-blue-200 text-xs text-blue-950 font-bold select-none text-center">
-                "{sampleTypingText}"
-              </div>
-              <textarea
-                rows={2}
-                value={typingInput}
-                onChange={(e) => setTypingInput(e.target.value)}
-                placeholder="উপরের টেক্সটটি হুবহু এখানে লিখুন..."
-                className="w-full p-2.5 rounded-xl border border-slate-300 text-xs outline-none focus:border-blue-600"
-                required
-              />
-              <button
-                type="submit"
-                className="w-full py-2.5 bg-emerald-600 text-white font-bold text-xs rounded-xl shadow-xs"
-              >
-                টাইপিং জমা দিন (৳৩)
-              </button>
-            </form>
+            <div className="p-4 bg-orange-50/80 rounded-2xl border border-orange-200 text-center space-y-2">
+              <span className="inline-block px-3 py-1 rounded-full text-[10px] font-extrabold bg-orange-500 text-white uppercase tracking-wider">
+                কামিং সুন (Coming Soon)
+              </span>
+              <p className="text-xs font-bold text-slate-800">
+                টাইপিং জবস খুব শীঘ্রই চালু হচ্ছে!
+              </p>
+              <p className="text-[11px] text-slate-600 leading-relaxed">
+                বাংলা ও ইংরেজি টেক্সট টাইপিং এবং ক্যাপচা পূরণের কাজ শীঘ্রই সকল মেম্বারদের জন্য উন্মুক্ত করা হবে।
+              </p>
+            </div>
           )}
 
           {/* 5. Leaderboard */}

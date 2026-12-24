@@ -313,101 +313,51 @@ export const DriveOffersPage: React.FC = () => {
 };
 
 export const TypingJobsPage: React.FC = () => {
-  const user = store.getCurrentUser();
-  const [input, setInput] = useState('');
-  const [feedback, setFeedback] = useState<string | null>(null);
-  const targetText = 'EASY EARNING BD বাংলাদেশের একটি সেরা অনলাইন ইনকাম প্ল্যাটফর্ম।';
+  return (
+    <div className="space-y-4 max-w-lg mx-auto">
+      <Breadcrumb items={[{ label: 'সকল প্রজেক্ট', href: '/projects.html' }, { label: 'টাইপিং জবস' }]} />
 
-  if (user?.is_verified !== 'verified') {
-    return (
-      <div className="space-y-4 max-w-lg mx-auto">
-        <Breadcrumb items={[{ label: 'সকল প্রজেক্ট', href: '/projects.html' }, { label: 'টাইপিং জবস' }]} />
-        <div className="bg-white rounded-3xl p-6 border border-rose-200 shadow-sm text-center space-y-4">
-          <div className="w-14 h-14 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center text-2xl mx-auto shadow-inner">
-            <i className="fa-solid fa-lock"></i>
+      <div className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm text-center">
+        <div className="bg-gradient-to-br from-amber-500 via-orange-500 to-rose-600 p-6 text-white">
+          <div className="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center text-3xl shadow-lg mb-3 bg-indigo-500 text-white">
+            <i className="fa-solid fa-keyboard"></i>
           </div>
-          <div>
-            <span className="text-[10px] font-extrabold bg-rose-100 text-rose-800 px-2.5 py-0.5 rounded-full uppercase">
-              টাস্ক লকড
+          <span className="inline-block px-3 py-1 rounded-full text-[10px] font-extrabold bg-white text-orange-600 uppercase tracking-wider shadow-xs mb-1.5">
+            কামিং সুন (Coming Soon)
+          </span>
+          <h2 className="text-lg font-bold text-white leading-snug">টাইপিং জবস</h2>
+          <p className="text-xs text-orange-100">Typing Jobs</p>
+        </div>
+
+        <div className="p-5 space-y-4 text-xs text-slate-600">
+          <div className="bg-orange-50/80 rounded-2xl p-4 border border-orange-200 space-y-1.5">
+            <span className="font-bold text-slate-800 text-xs block">
+              দ্রুত এই ফিচারটি চালু হচ্ছে!
             </span>
-            <h2 className="text-base font-black text-slate-900 mt-2">
-              টাইপিং জবস আনলক করতে একাউন্ট ভেরিফাই করুন
-            </h2>
-            <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-              নতুন একাউন্ট খোলার পর ১০০ টাকা ফি দিয়ে একাউন্ট ভেরিফাই ও অ্যাক্টিভ করতে হবে। ভেরিফিকেশন ছাড়া কোনো প্রকার টাস্ক ওপেন হবে না।
+            <p className="text-[11px] text-slate-600 leading-relaxed">
+              বাংলা ও ইংরেজি টেক্সট টাইপিং এবং ক্যাপচা পূরণের কাজ খুব শীঘ্রই সকল মেম্বারদের জন্য উন্মুক্ত করা হবে।
             </p>
           </div>
-          <div className="p-3 bg-amber-50 rounded-2xl border border-amber-200 text-xs text-amber-900">
-            ফি: ৳১০০ (বিকাশ, নগদ বা রকেটে পেমেন্ট করে TrxID দিয়ে ভেরিফাই করুন)
-          </div>
-          <div className="pt-2">
+
+          <div className="space-y-2">
             <a
-              href="/verification.html"
-              className="w-full py-3 bg-gradient-to-r from-blue-900 via-indigo-900 to-blue-950 text-white font-black text-xs rounded-xl shadow-md flex items-center justify-center gap-2"
+              href="https://t.me/easyearningbd"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-2.5 bg-[#229ED9] hover:bg-[#1f8fc4] text-white font-bold text-xs rounded-xl shadow-xs flex items-center justify-center gap-2 transition-all active:scale-95"
             >
-              <i className="fa-solid fa-unlock"></i>
-              <span>১০০ টাকা দিয়ে একাউন্ট ভেরিফাই করুন 👉</span>
+              <i className="fa-brands fa-telegram text-sm"></i>
+              <span>টেলিগ্রামে অগ্রিম নোটিশ দেখুন</span>
+            </a>
+
+            <a
+              href="/projects.html"
+              className="block w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-all"
+            >
+              সকল প্রজেক্টে ফিরে যান
             </a>
           </div>
         </div>
-      </div>
-    );
-  }
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!user) {
-      window.location.href = '/login.html';
-      return;
-    }
-    if (input.trim() === targetText) {
-      store.creditBalance(user.id, 3.0, 'task_reward', 'টাইপিং টাস্ক সম্পন্ন');
-      setFeedback('🎉 চমৎকার! নির্ভুল টাইপিংয়ের জন্য ৳৩ ওয়ালেটে যোগ হয়েছে।');
-      setInput('');
-      confetti({ particleCount: 70, spread: 70, origin: { y: 0.6 } });
-    } else {
-      setFeedback('টেক্সট হুবহু মেলেনি। সঠিক বানান ও যতিচিহ্ন লক্ষ্য করুন।');
-    }
-  };
-
-  return (
-    <div className="space-y-4">
-      <Breadcrumb items={[{ label: 'সকল প্রজেক্ট', href: '/projects.html' }, { label: 'টাইপিং জবস' }]} />
-
-      <div className="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-4">
-        <div>
-          <h2 className="text-base font-bold text-slate-900">বাংলা ও ইংরেজি টাইপিং জবস</h2>
-          <p className="text-xs text-slate-500">প্রদত্ত টেক্সট নির্ভুলভাবে টাইপ করে প্রতি টাস্কে টাকা আয় করুন</p>
-        </div>
-
-        <div className="p-4 bg-blue-50 rounded-2xl border border-blue-200 text-center select-none">
-          <span className="text-[11px] text-slate-500 font-semibold block mb-1">নিচের বাক্যটি হুবহু লিখুন:</span>
-          <p className="text-sm font-bold text-blue-950 font-serif">"{targetText}"</p>
-        </div>
-
-        <form onSubmit={handleSubmit} className="space-y-3">
-          <textarea
-            rows={3}
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="এখানে টাইপ করুন..."
-            className="w-full p-3 rounded-xl border border-slate-300 text-xs outline-none focus:border-blue-900"
-            required
-          />
-
-          {feedback && (
-            <div className="p-3 bg-slate-100 rounded-xl text-xs font-semibold text-center text-slate-800">
-              {feedback}
-            </div>
-          )}
-
-          <button
-            type="submit"
-            className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md transition-all active:scale-95"
-          >
-            টাইপিং জমা দিন (৳৩ রিওয়ার্ড)
-          </button>
-        </form>
       </div>
     </div>
   );

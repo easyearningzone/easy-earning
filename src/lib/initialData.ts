@@ -251,8 +251,9 @@ export const INITIAL_PROJECTS: ProjectItem[] = [
     requires_verification: false,
     action_type: 'modal',
     modal_id: 'typing_jobs',
-    badge: 'সহজ কাজ',
-    description: 'বাংলা ও ইংরেজি টেক্সট টাইপিং এবং ক্যাপচা পূরণ করে উপার্জন করুন।'
+    badge: 'কামিং সুন',
+    is_coming_soon: true,
+    description: 'বাংলা ও ইংরেজি টেক্সট টাইপিং এবং ক্যাপচা পূরণের কাজ খুব শীঘ্রই চালু হবে।'
   },
   {
     id: 'p8',

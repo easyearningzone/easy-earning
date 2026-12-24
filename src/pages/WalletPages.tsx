@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Breadcrumb } from '../components/layout/Breadcrumb';
 import { AuthGuard } from '../components/layout/AuthGuard';
 import { store } from '../lib/store';
@@ -8,98 +8,245 @@ export const WalletPage: React.FC = () => {
   const user = store.getCurrentUser();
   const wallet = user ? store.getWallet(user.id) : null;
   const transactions = user ? store.getTransactions(user.id) : [];
+  const withdrawals = user ? store.getWithdrawals(user.id) : [];
+
+  const [now, setNow] = useState(new Date());
+  const [activePanel, setActivePanel] = useState<'none' | 'voucher' | 'withdraw_history' | 'statement'>('none');
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const formattedDate = now.toLocaleString('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: true,
+  });
+
+  const voucherTotal = transactions
+    .filter((t) => ['gift_code', 'welcome_bonus', 'daily_bonus', 'spin_win'].includes(t.type) && t.amount > 0)
+    .reduce((sum, t) => sum + t.amount, 0);
 
   return (
     <AuthGuard>
-      <div className="space-y-4">
-        <Breadcrumb items={[{ label: 'ওয়ালেট ওভারভিউ' }]} />
+      <div className="max-w-[460px] mx-auto space-y-4 pb-4">
+        {/* Main Wallet Card (Consistent Site Blue Theme) */}
+        <div className="rounded-[28px] bg-gradient-to-br from-[#1e3a8a] via-[#1d4ed8] to-[#1e40af] p-5 sm:p-6 text-white shadow-[0_14px_32px_rgba(30,58,138,0.28)] space-y-4 relative overflow-hidden">
+          {/* Subtle decorative highlight */}
+          <div className="pointer-events-none absolute -top-16 -right-16 w-44 h-44 rounded-full bg-white/10 blur-2xl"></div>
 
-        {/* Main Available Card */}
-        <div className="rainbow-card p-6 border border-slate-200 shadow-sm text-center">
-          <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
-            বর্তমান এভেইলেবল ব্যালেন্স
-          </span>
-          <div className="text-4xl font-extrabold text-blue-900 my-2">
-            ৳{(wallet?.available_balance || 0).toFixed(2)}
-          </div>
-          <p className="text-xs text-slate-500 mb-4">যেকোনো সময় সরাসরি বিকাশ, নগদ বা রকেটে উত্তোলন করুন</p>
-          <div className="flex justify-center gap-3">
-            <a
-              href="/withdraw.html"
-              className="px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-700 text-white font-bold text-xs rounded-xl shadow-md transition-all active:scale-95 flex items-center gap-1.5"
-            >
-              <i className="fa-solid fa-money-bill-transfer"></i>
-              <span>টাকা উত্তোলন (Withdraw)</span>
-            </a>
-            <a
-              href="/add-money.html"
-              className="px-4 py-2.5 bg-blue-100 hover:bg-blue-200 text-blue-900 font-bold text-xs rounded-xl transition-all flex items-center gap-1.5"
-            >
-              <i className="fa-solid fa-plus-circle"></i>
-              <span>ব্যালেন্স রিচার্জ (Add Money)</span>
-            </a>
-          </div>
-        </div>
-
-        {/* 4 Balances Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
-            <span className="text-xs text-slate-500 block">মোট ব্যালেন্স</span>
-            <span className="text-lg font-bold text-slate-900 block mt-1">
-              ৳{(wallet?.total_balance || 0).toFixed(2)}
-            </span>
-          </div>
-          <div className="bg-amber-50/60 p-4 rounded-2xl border border-amber-200 shadow-2xs">
-            <span className="text-xs text-amber-700 block">পেন্ডিং উইথড্রয়াল</span>
-            <span className="text-lg font-bold text-amber-900 block mt-1">
-              ৳{(wallet?.pending_balance || 0).toFixed(2)}
-            </span>
-          </div>
-          <div className="bg-emerald-50/60 p-4 rounded-2xl border border-emerald-200 shadow-2xs">
-            <span className="text-xs text-emerald-700 block">সর্বমোট আয়</span>
-            <span className="text-lg font-bold text-emerald-900 block mt-1">
-              ৳{(wallet?.total_earnings || 0).toFixed(2)}
-            </span>
-          </div>
-          <div className="bg-blue-50/60 p-4 rounded-2xl border border-blue-200 shadow-2xs">
-            <span className="text-xs text-blue-700 block">মোট সফল পেআউট</span>
-            <span className="text-lg font-bold text-blue-900 block mt-1">
-              ৳{(wallet?.total_withdrawals || 0).toFixed(2)}
-            </span>
-          </div>
-        </div>
-
-        {/* Recent Transactions List */}
-        <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-2xs space-y-3">
-          <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-slate-800">সাম্প্রতিক লেনদেন</h3>
-            <a href="/transactions.html" className="text-xs font-semibold text-blue-600 hover:underline">
-              সম্পূর্ণ ইতিহাস দেখুন &rarr;
-            </a>
+          {/* Top Row: Chip & Dots */}
+          <div className="flex items-center justify-between relative">
+            <div className="w-12 h-9 rounded-xl bg-white/95 shadow-sm"></div>
+            <i className="fa-solid fa-ellipsis text-white/80 text-xl"></i>
           </div>
 
-          <div className="divide-y divide-slate-100">
-            {transactions.slice(0, 5).map((tx) => (
-              <div key={tx.id} className="py-2.5 flex items-center justify-between">
-                <div>
-                  <span className="text-xs font-bold text-slate-800 block">{tx.description}</span>
-                  <span className="text-[10px] text-slate-400">
-                    {new Date(tx.created_at).toLocaleString('bn-BD')}
-                  </span>
-                </div>
-                <div className="text-right">
-                  <span
-                    className={`text-xs font-extrabold ${
-                      tx.amount > 0 ? 'text-green-600' : 'text-rose-600'
-                    }`}
-                  >
-                    {tx.amount > 0 ? `+৳${tx.amount.toFixed(2)}` : `-৳${Math.abs(tx.amount).toFixed(2)}`}
-                  </span>
-                  <span className="block text-[10px] text-slate-400 uppercase">{tx.status}</span>
-                </div>
+          {/* Wallet Label & Balance */}
+          <div className="space-y-2 relative">
+            <div className="flex items-center gap-2 text-[11px] font-bold tracking-widest text-blue-100 uppercase">
+              <i className="fa-solid fa-wallet text-xs"></i>
+              <span>Wallet Card</span>
+            </div>
+            <h2 className="text-[17px] font-extrabold text-white leading-none">
+              বর্তমান ব্যালেন্স
+            </h2>
+
+            {/* Recessed Balance Box */}
+            <div className="mt-2 rounded-2xl bg-slate-950/25 border border-white/20 px-5 py-4 backdrop-blur-xs shadow-inner">
+              <div className="text-[30px] sm:text-[32px] font-extrabold text-white tracking-tight leading-none">
+                ৳ {(wallet?.available_balance || 0).toFixed(2)}
               </div>
-            ))}
+            </div>
           </div>
+
+          {/* Bottom Row: Live Date & Card Icon */}
+          <div className="flex items-center justify-between pt-1 relative">
+            <span className="text-[11px] sm:text-xs font-semibold text-blue-100">
+              Date: {formattedDate}
+            </span>
+            <i className="fa-regular fa-credit-card text-2xl text-white/90"></i>
+          </div>
+        </div>
+
+        {/* 5 Action Rows matching reference layout */}
+        <div className="space-y-3">
+          {/* 1. Income History */}
+          <a
+            href="/transactions.html"
+            className="flex items-center gap-4 p-3.5 rounded-[22px] bg-white border border-slate-200/90 shadow-2xs hover:border-blue-300 hover:shadow-sm transition-all active:scale-[0.99]"
+          >
+            <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-xl shrink-0 shadow-sm shadow-emerald-600/20">
+              <i className="fa-solid fa-clock"></i>
+            </div>
+            <span className="flex-1 text-[16px] font-extrabold text-slate-900">
+              ইনকাম হিস্ট্রি
+            </span>
+            <i className="fa-solid fa-chevron-right text-slate-400 text-sm pr-1"></i>
+          </a>
+
+          {/* 2. Voucher Balance */}
+          <button
+            type="button"
+            onClick={() => setActivePanel(activePanel === 'voucher' ? 'none' : 'voucher')}
+            className="w-full flex items-center gap-4 p-3.5 rounded-[22px] bg-white border border-slate-200/90 shadow-2xs hover:border-blue-300 hover:shadow-sm transition-all active:scale-[0.99] text-left"
+          >
+            <div className="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-xl shrink-0 shadow-sm shadow-blue-600/20">
+              <i className="fa-solid fa-gift"></i>
+            </div>
+            <span className="flex-1 text-[16px] font-extrabold text-slate-900">
+              ভাউচার ব্যালেন্স
+            </span>
+            <i
+              className={`fa-solid ${
+                activePanel === 'voucher' ? 'fa-chevron-down text-[#1e3a8a]' : 'fa-chevron-right text-slate-400'
+              } text-sm pr-1`}
+            ></i>
+          </button>
+
+          {activePanel === 'voucher' && (
+            <div className="bg-blue-50/70 rounded-2xl p-4 border border-blue-200 flex items-center justify-between gap-3">
+              <div>
+                <span className="text-[11px] font-bold text-slate-500 block">মোট বোনাস ও ভাউচার আয়</span>
+                <strong className="text-xl font-extrabold text-[#1e3a8a]">
+                  ৳ {voucherTotal.toFixed(2)}
+                </strong>
+              </div>
+              <a
+                href="/bonus.html"
+                className="px-4 py-2 rounded-xl bg-[#1e3a8a] text-white text-xs font-bold shadow-xs active:scale-95 transition-transform"
+              >
+                বোনাস নিন
+              </a>
+            </div>
+          )}
+
+          {/* 3. Withdraw Now */}
+          <a
+            href="/withdraw.html"
+            className="flex items-center gap-4 p-3.5 rounded-[22px] bg-white border border-slate-200/90 shadow-2xs hover:border-blue-300 hover:shadow-sm transition-all active:scale-[0.99]"
+          >
+            <div className="w-12 h-12 rounded-2xl bg-rose-500 text-white flex items-center justify-center text-xl shrink-0 shadow-sm shadow-rose-500/20">
+              <i className="fa-solid fa-money-bill-transfer"></i>
+            </div>
+            <span className="flex-1 text-[16px] font-extrabold text-slate-900">
+              উইথড্র করুন
+            </span>
+            <i className="fa-solid fa-chevron-right text-slate-400 text-sm pr-1"></i>
+          </a>
+
+          {/* 4. Withdraw History */}
+          <button
+            type="button"
+            onClick={() => setActivePanel(activePanel === 'withdraw_history' ? 'none' : 'withdraw_history')}
+            className="w-full flex items-center gap-4 p-3.5 rounded-[22px] bg-white border border-slate-200/90 shadow-2xs hover:border-blue-300 hover:shadow-sm transition-all active:scale-[0.99] text-left"
+          >
+            <div className="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-xl shrink-0 shadow-sm shadow-indigo-600/20">
+              <i className="fa-solid fa-clock-rotate-left"></i>
+            </div>
+            <span className="flex-1 text-[16px] font-extrabold text-slate-900">
+              উইথড্র হিস্ট্রি
+            </span>
+            <i
+              className={`fa-solid ${
+                activePanel === 'withdraw_history' ? 'fa-chevron-down text-[#1e3a8a]' : 'fa-chevron-right text-slate-400'
+              } text-sm pr-1`}
+            ></i>
+          </button>
+
+          {activePanel === 'withdraw_history' && (
+            <div className="bg-white rounded-2xl p-4 border border-slate-200 space-y-2.5 shadow-2xs">
+              {withdrawals.length === 0 ? (
+                <p className="text-xs text-slate-500 text-center py-2">
+                  এখনো কোনো উইথড্র রিকোয়েস্ট করেননি।
+                </p>
+              ) : (
+                withdrawals.slice(0, 8).map((w) => (
+                  <div
+                    key={w.id}
+                    className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100 last:border-0 last:pb-0"
+                  >
+                    <div>
+                      <span className="text-xs font-extrabold text-slate-900 uppercase">
+                        {w.method} &bull; {w.account_number}
+                      </span>
+                      <span className="block text-[10px] text-slate-400">
+                        {new Date(w.created_at).toLocaleString('bn-BD')}
+                      </span>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-xs font-extrabold text-[#1e3a8a] block">
+                        ৳ {w.amount.toFixed(2)}
+                      </span>
+                      <span
+                        className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                          w.status === 'approved'
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : w.status === 'rejected'
+                            ? 'bg-rose-100 text-rose-800'
+                            : 'bg-amber-100 text-amber-800'
+                        }`}
+                      >
+                        {w.status === 'approved' ? 'সফল' : w.status === 'rejected' ? 'বাতিল' : 'পেন্ডিং'}
+                      </span>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          )}
+
+          {/* 5. Income Statement */}
+          <button
+            type="button"
+            onClick={() => setActivePanel(activePanel === 'statement' ? 'none' : 'statement')}
+            className="w-full flex items-center gap-4 p-3.5 rounded-[22px] bg-white border border-slate-200/90 shadow-2xs hover:border-blue-300 hover:shadow-sm transition-all active:scale-[0.99] text-left"
+          >
+            <div className="w-12 h-12 rounded-2xl bg-[#1e3a8a] text-white flex items-center justify-center text-xl shrink-0 shadow-sm shadow-blue-900/20">
+              <i className="fa-solid fa-chart-simple"></i>
+            </div>
+            <span className="flex-1 text-[16px] font-extrabold text-slate-900">
+              ইনকাম স্টেটমেন্ট
+            </span>
+            <i
+              className={`fa-solid ${
+                activePanel === 'statement' ? 'fa-chevron-down text-[#1e3a8a]' : 'fa-chevron-right text-slate-400'
+              } text-sm pr-1`}
+            ></i>
+          </button>
+
+          {activePanel === 'statement' && (
+            <div className="grid grid-cols-2 gap-3">
+              <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+                <span className="text-[11px] font-semibold text-slate-500 block">মোট ব্যালেন্স</span>
+                <span className="text-lg font-extrabold text-slate-900 block mt-0.5">
+                  ৳ {(wallet?.total_balance || 0).toFixed(2)}
+                </span>
+              </div>
+              <div className="bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200 shadow-2xs">
+                <span className="text-[11px] font-semibold text-emerald-700 block">সর্বমোট আয়</span>
+                <span className="text-lg font-extrabold text-emerald-900 block mt-0.5">
+                  ৳ {(wallet?.total_earnings || 0).toFixed(2)}
+                </span>
+              </div>
+              <div className="bg-amber-50/70 p-4 rounded-2xl border border-amber-200 shadow-2xs">
+                <span className="text-[11px] font-semibold text-amber-700 block">পেন্ডিং উইথড্রয়াল</span>
+                <span className="text-lg font-extrabold text-amber-900 block mt-0.5">
+                  ৳ {(wallet?.pending_balance || 0).toFixed(2)}
+                </span>
+              </div>
+              <div className="bg-blue-50/70 p-4 rounded-2xl border border-blue-200 shadow-2xs">
+                <span className="text-[11px] font-semibold text-blue-700 block">মোট সফল পেআউট</span>
+                <span className="text-lg font-extrabold text-[#1e3a8a] block mt-0.5">
+                  ৳ {(wallet?.total_withdrawals || 0).toFixed(2)}
+                </span>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </AuthGuard>

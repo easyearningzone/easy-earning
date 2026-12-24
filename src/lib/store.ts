@@ -1247,6 +1247,13 @@ export class AppStore {
       };
     }
     const settings = this.getSettings();
+    const requiredPassword = (settings.gmail_today_password || '@easybd2026').trim();
+    if (password.trim() !== requiredPassword) {
+      return {
+        success: false,
+        message: 'ভুল পাসওয়ার্ড! উপরে দেখানো আজকের password ছাড়া submit হবে না।'
+      };
+    }
     const priceRate = settings.gmail_sell_price || 14.00;
 
     const newSubmission: GmailSubmission = {

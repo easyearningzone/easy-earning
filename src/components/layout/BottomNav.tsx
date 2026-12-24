@@ -60,8 +60,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({ currentPage }) => {
                 <i className={`${tab.icon} text-base`}></i>
               </div>
               <span
-                className={`text-[11px] font-semibold tracking-tight transition-colors ${
-                  isActive ? 'text-[#1e3a8a] font-bold' : 'text-slate-500'
+                className={`text-[10px] mt-0.5 font-semibold ${
+                  isActive ? 'text-[#1e3a8a]' : 'text-slate-500'
                 }`}
               >
                 {tab.label}
