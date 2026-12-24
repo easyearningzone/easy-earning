@@ -38,6 +38,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         { href: '/micro-jobs.html', pageId: 'micro-jobs', label: 'মাইক্রো জবস (Micro Jobs)', icon: 'fa-solid fa-list-check' },
         { href: '/my-tasks.html', pageId: 'my-tasks', label: 'আমার জমা দেওয়া কাজ', icon: 'fa-solid fa-clipboard-check' },
         { href: '/bonus.html', pageId: 'bonus', label: 'বোনাস ও রিওয়ার্ড (Bonus)', icon: 'fa-solid fa-gift' },
+        { href: '/spin.html', pageId: 'spin', label: 'স্পিন & আর্ন (Spin)', icon: 'fa-solid fa-dharmachakra' },
         { href: '/leaderboard.html', pageId: 'leaderboard', label: 'লিডারবোর্ড (Leaderboard)', icon: 'fa-solid fa-trophy' },
       ],
     },

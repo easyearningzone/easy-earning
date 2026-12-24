@@ -18,120 +18,152 @@ export const MicroJobsPage: React.FC = () => {
   const isVerified = user?.is_verified === 'verified';
 
   return (
-    <div className="space-y-4">
-      <Breadcrumb items={[{ label: 'মাইক্রো জবস (Micro Jobs)' }]} />
+    <div className="space-y-4 pb-6 max-w-2xl mx-auto">
+      {/* Top Action Card: Work History (Matches reference screenshot) */}
+      <a
+        href="/my-tasks.html"
+        className="flex items-center justify-between gap-3.5 p-4 rounded-[24px] bg-white border border-slate-200/80 shadow-sm hover:border-blue-300 hover:shadow-md transition-all active:scale-[0.99]"
+      >
+        <div className="flex items-center gap-3.5 min-w-0">
+          <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#1d4ed8] flex items-center justify-center text-xl shrink-0">
+            <i className="fa-solid fa-clock-rotate-left"></i>
+          </div>
+          <div className="min-w-0">
+            <h2 className="text-[16px] font-extrabold text-slate-900 leading-snug">
+              কাজের ইতিহাস
+            </h2>
+            <p className="text-xs text-slate-500 font-medium mt-0.5 truncate">
+              আপনার জমা দেওয়া কাজগুলো দেখুন
+            </p>
+          </div>
+        </div>
+        <i className="fa-solid fa-chevron-right text-slate-400 text-sm shrink-0 pr-1"></i>
+      </a>
 
-      {/* Lock alert banner if unverified */}
+      {/* Compact Lock Banner if unverified */}
       {!isVerified && (
-        <div className="p-4 rounded-2xl bg-gradient-to-r from-rose-500 via-rose-600 to-indigo-900 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl shrink-0">
+        <div className="p-3.5 rounded-2xl bg-gradient-to-r from-[#1e3a8a] to-[#1d4ed8] text-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-base shrink-0">
               <i className="fa-solid fa-lock"></i>
             </div>
             <div>
-              <h3 className="font-bold text-sm">টাস্ক লকড: একাউন্ট ভেরিফিকেশন প্রয়োজন</h3>
-              <p className="text-xs text-rose-100">কাজ শুরু করতে মাত্র ১০০ টাকা ফি দিয়ে একাউন্ট ভেরিফাই ও অ্যাক্টিভ করুন।</p>
+              <h3 className="font-bold text-xs sm:text-sm">একাউন্ট ভেরিফিকেশন প্রয়োজন</h3>
+              <p className="text-[11px] text-blue-100">কাজ শুরু করতে ১০০ টাকা ফি দিয়ে ভেরিফাই করুন।</p>
             </div>
           </div>
           <a
             href="/verification.html"
-            className="px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs rounded-xl shadow-xs transition-transform active:scale-95 shrink-0 text-center"
+            className="px-3.5 py-2 bg-white text-[#1e3a8a] hover:bg-blue-50 font-extrabold text-xs rounded-xl shadow-xs transition-transform active:scale-95 shrink-0 text-center"
           >
-            ১০০ টাকা দিয়ে ভেরিফাই করুন 👉
+            ভেরিফাই করুন (৳১০০)
           </a>
         </div>
       )}
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 className="text-base font-bold text-slate-900">চলমান মাইক্রো জবস ({filtered.length})</h2>
-          <p className="text-xs text-slate-500">সহজ কাজ করে সরাসরি বিকাশ ও নগদে ইনকাম নিন</p>
-        </div>
-
-        {/* Category Filter */}
-        <div className="flex gap-1.5 overflow-x-auto no-scrollbar py-1">
-          {categories.map((c) => (
-            <button
-              key={c}
-              onClick={() => setSelectedCat(c)}
-              className={`px-3 py-1 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
-                selectedCat === c
-                  ? 'bg-blue-900 text-white shadow-xs'
-                  : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
-              }`}
-            >
-              {c === 'all' ? 'সবগুলো' : c}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="space-y-3">
-        {filtered.map((task) => (
-          <div
-            key={task.id}
-            className="bg-white rounded-2xl p-4 border border-slate-200 shadow-2xs hover:shadow-sm hover:border-blue-300 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative"
+      {/* Category Filter Pills */}
+      <div className="flex gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+        {categories.map((c) => (
+          <button
+            key={c}
+            type="button"
+            onClick={() => setSelectedCat(c)}
+            className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
+              selectedCat === c
+                ? 'bg-[#1d4ed8] text-white shadow-xs'
+                : 'bg-white border border-slate-200 text-slate-700 hover:bg-blue-50 hover:text-[#1d4ed8]'
+            }`}
           >
-            {!isVerified && (
-              <span className="absolute top-2 right-2 text-[9px] bg-rose-100 text-rose-700 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
-                <i className="fa-solid fa-lock text-[8px]"></i> লকড
-              </span>
-            )}
-            <div className="flex items-start gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl shrink-0">
-                <i className={task.icon || 'fa-solid fa-list-check'}></i>
-              </div>
-              <div>
-                <div className="flex items-center gap-2 mb-0.5">
-                  <span className="text-[10px] bg-blue-50 text-blue-800 font-bold px-2 py-0.5 rounded-full border border-blue-100">
-                    {task.category}
-                  </span>
-                  <span className="text-xs font-extrabold text-emerald-600">
-                    ৳{task.reward_amount.toFixed(2)}
-                  </span>
-                </div>
-                <h3 className="text-sm font-bold text-slate-900 leading-snug">
-                  {task.title}
-                </h3>
-                <p className="text-xs text-slate-500 line-clamp-1 mt-0.5">
-                  {task.description}
-                </p>
-                <div className="text-[10px] text-slate-400 mt-1 flex items-center gap-2">
-                  <span>
-                    <i className="fa-solid fa-users text-[9px] mr-1"></i>
-                    {task.current_participants}/{task.max_participants} সম্পন্ন
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 shrink-0">
-              <a
-                href={`/job-details.html?id=${task.id}`}
-                className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl transition-all"
-              >
-                বিস্তারিত
-              </a>
-              {isVerified ? (
-                <a
-                  href={`/submit-task.html?id=${task.id}`}
-                  className="px-4 py-2 bg-blue-900 hover:bg-blue-800 text-white font-bold text-xs rounded-xl shadow-xs transition-all"
-                >
-                  কাজ শুরু করুন
-                </a>
-              ) : (
-                <a
-                  href="/verification.html"
-                  className="px-3.5 py-2 bg-gradient-to-r from-rose-600 to-indigo-900 hover:opacity-90 text-white font-black text-xs rounded-xl shadow-xs transition-all flex items-center gap-1.5"
-                >
-                  <i className="fa-solid fa-lock text-[10px]"></i>
-                  <span>ভেরিফাই করুন (৳১০০)</span>
-                </a>
-              )}
-            </div>
-          </div>
+            {c === 'all' ? 'সবগুলো' : c}
+          </button>
         ))}
       </div>
+
+      {/* 2-Column Job Cards Grid */}
+      {filtered.length === 0 ? (
+        <div className="bg-white rounded-[24px] p-8 border border-slate-200 text-center space-y-2 shadow-2xs">
+          <i className="fa-solid fa-briefcase text-2xl text-slate-300"></i>
+          <p className="text-xs font-bold text-slate-500">এই ক্যাটাগরিতে বর্তমানে কোনো কাজ নেই।</p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
+          {filtered.map((task) => {
+            const remaining = Math.max(0, task.max_participants - task.current_participants);
+
+            return (
+              <div
+                key={task.id}
+                className="bg-white rounded-[20px] overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 transition-all flex flex-col"
+              >
+                {/* Thumbnail Area */}
+                <a
+                  href={`/job-details.html?id=${task.id}`}
+                  className="relative aspect-[4/3] w-full bg-slate-100 overflow-hidden block"
+                >
+                  {task.thumbnail_url ? (
+                    <img
+                      src={task.thumbnail_url}
+                      alt={task.title}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-gradient-to-br from-[#eff6ff] via-[#dbeafe] to-[#bfdbfe] flex flex-col items-center justify-center p-3 text-center">
+                      <div className="w-12 h-12 rounded-2xl bg-white shadow-sm text-[#1d4ed8] flex items-center justify-center text-2xl mb-1.5">
+                        <i className={task.icon || 'fa-solid fa-list-check'}></i>
+                      </div>
+                      <span className="text-[11px] font-extrabold text-[#1e3a8a] line-clamp-1">
+                        {task.category}
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Top-left remaining badge */}
+                  <span className="absolute top-2 left-2 bg-[#1d4ed8] text-white text-[10px] sm:text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow-md">
+                    {remaining}টি বাকি
+                  </span>
+
+                  {/* Subtle lock badge if unverified */}
+                  {!isVerified && (
+                    <span
+                      className="absolute top-2 right-2 w-6 h-6 rounded-full bg-slate-900/65 text-white flex items-center justify-center text-[10px]"
+                      title="ভেরিফিকেশন প্রয়োজন"
+                    >
+                      <i className="fa-solid fa-lock"></i>
+                    </span>
+                  )}
+                </a>
+
+                {/* Card Content */}
+                <div className="p-2.5 sm:p-3 flex flex-col flex-1 justify-between gap-2.5">
+                  <h3 className="text-[12.5px] sm:text-[13.5px] font-bold text-slate-900 leading-snug line-clamp-2 min-h-[2.4em]">
+                    {task.title}
+                  </h3>
+
+                  <div className="space-y-2.5">
+                    {/* Price & Completion Counter */}
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-[14px] sm:text-[15px] font-extrabold text-[#1d4ed8]">
+                        ৳{task.reward_amount.toFixed(2)}
+                      </span>
+                      <span className="text-[11px] font-semibold text-slate-500">
+                        {task.current_participants}/{task.max_participants}
+                      </span>
+                    </div>
+
+                    {/* Action Button */}
+                    <a
+                      href={`/job-details.html?id=${task.id}`}
+                      className="block w-full py-2.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e3a8a] text-white font-bold text-xs text-center shadow-xs transition-all active:scale-[0.98]"
+                    >
+                      কাজটি দেখুন
+                    </a>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 };

@@ -1,4 +1,14 @@
-import { ProjectItem, Task, Banner, Notice, SocialLink, SiteSettings } from '../types/database';
+import { ProjectItem, Task, Banner, Notice, SocialLink, SiteSettings, SpinPackage } from '../types/database';
+
+export const SPIN_PACKAGES: SpinPackage[] = [
+  { id: 'sp-starter', name: 'স্টার্টার প্যাক', badge: 'জনপ্রিয়', spins: 1, price: 30 },
+  { id: 'sp-silver', name: 'সিলভার প্যাক', badge: 'সেরা ডিল', spins: 2, price: 50 },
+  { id: 'sp-gold', name: 'গোল্ড প্যাক', badge: 'মেগা অফার', spins: 4, price: 100 },
+  { id: 'sp-jackpot', name: 'জ্যাক পট', badge: 'জ্যাক পট', spins: 9, price: 220 },
+  { id: 'sp-diamond', name: 'ডায়মন্ড প্যাক', badge: 'লাকি চান্স', spins: 13, price: 350 },
+  { id: 'sp-super', name: 'SUPER SPIN', badge: 'Super Spin', spins: 18, price: 450 },
+  { id: 'sp-mega', name: 'MEGA SPIN', badge: 'Mega Spin', spins: 35, price: 900 },
+];
 
 export const INITIAL_SETTINGS: SiteSettings = {
   site_name: 'Mahim Earning',
@@ -301,9 +311,9 @@ export const INITIAL_PROJECTS: ProjectItem[] = [
     requires_verification: false,
     action_type: 'modal',
     modal_id: 'spin_wheel',
-    badge: 'কামিং সুন',
-    is_coming_soon: true,
-    description: 'প্রতিদিন লাকি হুইল ঘুরিয়ে ফ্রি ক্যাশ জেতার অফারটি খুব শীঘ্রই চালু হচ্ছে।'
+    badge: '৳৫–৳৫০০',
+    is_coming_soon: false,
+    description: 'স্পিন ঘুরিয়ে ৫ টাকা থেকে ৫০০ টাকা পর্যন্ত ইনস্ট্যান্ট ক্যাশ জিতুন!'
   },
   {
     id: 'p11',

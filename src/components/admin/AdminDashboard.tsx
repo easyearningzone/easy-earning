@@ -26,7 +26,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   currentUser,
 }) => {
   const [activeTab, setActiveTab] = useState<
-    'overview' | 'users' | 'verification' | 'tasks' | 'submissions' | 'gmail' | 'fb' | 'withdrawals' | 'transactions' | 'banners' | 'settings' | 'sql'
+    'overview' | 'users' | 'verification' | 'tasks' | 'submissions' | 'gmail' | 'fb' | 'spin' | 'withdrawals' | 'transactions' | 'banners' | 'settings' | 'sql'
   >('overview');
 
   // Trigger re-render on store update
@@ -40,6 +40,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const submissions = store.getSubmissions();
   const gmailSubmissions = store.getGmailSubmissions();
   const fbSubmissions = store.getFbSubmissions();
+  const spinRequests = store.getSpinPurchaseRequests();
   const withdrawals = store.getWithdrawals();
   const transactions = store.getTransactions();
   const banners = store.getBanners();
@@ -55,6 +56,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const pendingSubmissions = submissions.filter((s) => s.status === 'pending').length;
   const pendingGmails = gmailSubmissions.filter((g) => g.status === 'pending').length;
   const pendingFbs = fbSubmissions.filter((f) => f.status === 'pending').length;
+  const pendingSpins = spinRequests.filter((r) => r.status === 'pending').length;
   const pendingWithdrawals = withdrawals.filter((w) => w.status === 'pending').length;
   const totalPayouts = withdrawals
     .filter((w) => w.status === 'approved')
@@ -79,6 +81,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [newTaskLink, setNewTaskLink] = useState('');
   const [newTaskProof, setNewTaskProof] = useState('কাজের স্ক্রিনশট ও আইডি দিন');
   const [newTaskDesc, setNewTaskDesc] = useState('');
+  const [newTaskThumb, setNewTaskThumb] = useState('');
 
   // Manual balance adjust state
   const [adjustUserId, setAdjustUserId] = useState('');
@@ -195,12 +198,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       max_participants: 500,
       current_participants: 0,
       status: 'active',
+      thumbnail_url: newTaskThumb.trim() || undefined,
       created_at: new Date().toISOString()
     };
     store.saveTasks([newTask, ...tasks]);
     setNewTaskTitle('');
     setNewTaskDesc('');
     setNewTaskLink('');
+    setNewTaskThumb('');
     alert('নতুন টাস্ক সফলভাবে পাবলিশ হয়েছে!');
   };
 
@@ -279,6 +284,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             { id: 'submissions', label: `টাস্ক সাবমিশন (${pendingSubmissions})`, icon: 'fa-solid fa-list-check', badge: pendingSubmissions > 0 ? pendingSubmissions : undefined },
             { id: 'gmail', label: `জিমেইল সেল (${pendingGmails})`, icon: 'fa-solid fa-envelope', badge: pendingGmails > 0 ? pendingGmails : undefined },
             { id: 'fb', label: `ফেসবুক সেল (${pendingFbs})`, icon: 'fa-brands fa-facebook', badge: pendingFbs > 0 ? pendingFbs : undefined },
+            { id: 'spin', label: `স্পিন রিকোয়েস্ট (${pendingSpins})`, icon: 'fa-solid fa-dharmachakra', badge: pendingSpins > 0 ? pendingSpins : undefined },
             { id: 'verification', label: `ইউজার ভেরিফিকেশন (${pendingVerifications})`, icon: 'fa-solid fa-id-card', badge: pendingVerifications > 0 ? pendingVerifications : undefined },
             { id: 'users', label: 'ইউজার ম্যানেজমেন্ট', icon: 'fa-solid fa-users' },
             { id: 'tasks', label: 'টাস্ক তৈরি ও পরিচালনা', icon: 'fa-solid fa-briefcase' },
@@ -867,6 +873,94 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </div>
           )}
 
+          {/* SPIN PACKAGE REQUESTS */}
+          {activeTab === 'spin' && (
+            <div className="space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-base font-bold text-slate-900">
+                    স্পিন প্যাকেজ রিকোয়েস্ট ({spinRequests.length})
+                  </h2>
+                  <p className="text-xs text-slate-500">
+                    ম্যানুয়াল পেমেন্ট যাচাই করে অনুমোদন করলে ইউজারের অ্যাকাউন্টে স্পিন সাথে সাথে যোগ হয়ে যাবে
+                  </p>
+                </div>
+                <span className="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
+                  পেন্ডিং: {pendingSpins}টি
+                </span>
+              </div>
+
+              <div className="space-y-3">
+                {spinRequests.length === 0 ? (
+                  <div className="text-center py-10 text-slate-400 text-xs bg-slate-50 rounded-2xl border border-slate-200">
+                    এখনো কোনো স্পিন প্যাকেজ রিকোয়েস্ট নেই।
+                  </div>
+                ) : (
+                  spinRequests.map((req) => (
+                    <div
+                      key={req.id}
+                      className="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-2.5"
+                    >
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <i className="fa-solid fa-dharmachakra text-blue-700"></i>
+                            <span className="text-sm font-bold text-slate-900">
+                              {req.package_name} ({req.spins}টি স্পিন)
+                            </span>
+                          </div>
+                          <span className="text-[11px] text-slate-500 block mt-0.5">
+                            {req.user_name || 'ইউজার'} ({req.user_email || 'N/A'}) &bull;{' '}
+                            {new Date(req.created_at).toLocaleString('bn-BD')}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-sm font-extrabold text-blue-900">৳{req.price}</span>
+                          <span
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                              req.status === 'approved'
+                                ? 'bg-emerald-100 text-emerald-800'
+                                : req.status === 'rejected'
+                                ? 'bg-rose-100 text-rose-800'
+                                : 'bg-amber-100 text-amber-800'
+                            }`}
+                          >
+                            {req.status === 'approved' ? 'অনুমোদিত' : req.status === 'rejected' ? 'বাতিল' : 'পেন্ডিং'}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="p-2.5 bg-white rounded-xl border border-slate-200 text-xs flex flex-wrap gap-x-5 gap-y-1">
+                        <span>মেথড: <strong className="uppercase">{req.payment_method}</strong></span>
+                        {req.sender_number && <span>Sender: <strong className="font-mono">{req.sender_number}</strong></span>}
+                        {req.trx_id && <span>TrxID: <strong className="font-mono text-emerald-700">{req.trx_id}</strong></span>}
+                      </div>
+
+                      {req.status === 'pending' && currentUser && (
+                        <div className="flex gap-2 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => store.approveSpinPurchaseRequest(currentUser.id, req.id)}
+                            className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs"
+                          >
+                            অনুমোদন করুন (+{req.spins} স্পিন)
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => store.rejectSpinPurchaseRequest(currentUser.id, req.id)}
+                            className="px-3.5 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-lg text-xs"
+                          >
+                            বাতিল
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          )}
+
           {/* 4. USER VERIFICATION (100 TK ACTIVATION) */}
           {activeTab === 'verification' && (
             <div className="space-y-4">
@@ -1284,6 +1378,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     onChange={(e) => setNewTaskProof(e.target.value)}
                     className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
                     required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">থাম্বনেইল ইমেজ URL (ঐচ্ছিক)</label>
+                  <input
+                    type="url"
+                    placeholder="https://.../image.jpg"
+                    value={newTaskThumb}
+                    onChange={(e) => setNewTaskThumb(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
                   />
                 </div>
 

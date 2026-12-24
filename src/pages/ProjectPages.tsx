@@ -62,7 +62,8 @@ export const ProjectsPage: React.FC = () => {
             if (p.modal_id === 'tasks') targetUrl = '/micro-jobs.html';
             if (p.modal_id === 'typing_jobs') targetUrl = '/typing-jobs.html';
             if (p.modal_id === 'quiz_jobs') targetUrl = '/quiz.html';
-            if (p.modal_id === 'daily_bonus' || p.modal_id === 'spin_wheel' || p.modal_id === 'gift_code' || p.modal_id === 'welcome_bonus') targetUrl = '/bonus.html';
+            if (p.modal_id === 'daily_bonus' || p.modal_id === 'gift_code' || p.modal_id === 'welcome_bonus') targetUrl = '/bonus.html';
+            if (p.modal_id === 'spin_wheel' || p.id === 'p10') targetUrl = '/spin.html';
             if (p.modal_id === 'referral') targetUrl = '/referral.html';
             if (p.modal_id === 'leaderboard') targetUrl = '/leaderboard.html';
             if (p.modal_id === 'digital_services') targetUrl = '/digital-services.html';

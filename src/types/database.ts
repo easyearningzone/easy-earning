@@ -93,6 +93,7 @@ export interface Task {
   deadline?: string;
   status: 'active' | 'inactive';
   icon?: string;
+  thumbnail_url?: string;
   created_at: string;
 }
 
@@ -245,6 +246,41 @@ export interface SiteSettings {
     nagad: string;
     rocket: string;
   };
+}
+
+export interface SpinPackage {
+  id: string;
+  name: string;
+  badge: string;
+  spins: number;
+  price: number;
+}
+
+export interface SpinHistoryItem {
+  id: string;
+  user_id: string;
+  user_name?: string;
+  prize_amount: number;
+  label: string;
+  created_at: string;
+}
+
+export interface SpinPurchaseRequest {
+  id: string;
+  user_id: string;
+  user_name?: string;
+  user_email?: string;
+  package_id: string;
+  package_name: string;
+  spins: number;
+  price: number;
+  payment_method: 'wallet' | 'bkash' | 'nagad' | 'rocket';
+  sender_number?: string;
+  trx_id?: string;
+  status: 'pending' | 'approved' | 'rejected';
+  rejection_reason?: string;
+  created_at: string;
+  reviewed_at?: string;
 }
 
 export interface AuditLog {

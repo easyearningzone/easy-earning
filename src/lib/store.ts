@@ -15,7 +15,9 @@ import {
   AuditLog,
   PaymentMethod,
   GmailSubmission,
-  FbSubmission
+  FbSubmission,
+  SpinHistoryItem,
+  SpinPurchaseRequest
 } from '../types/database';
 import {
   INITIAL_SETTINGS,
@@ -23,7 +25,8 @@ import {
   INITIAL_NOTICE,
   INITIAL_SOCIAL_LINKS,
   INITIAL_PROJECTS,
-  INITIAL_TASKS
+  INITIAL_TASKS,
+  SPIN_PACKAGES
 } from './initialData';
 import { supabase } from './supabaseClient';
 
@@ -46,6 +49,10 @@ const KEY_GIFT_CODES = STORAGE_PREFIX + 'gift_codes';
 const KEY_AUDIT_LOGS = STORAGE_PREFIX + 'audit_logs';
 const KEY_GMAIL_SUBMISSIONS = STORAGE_PREFIX + 'gmail_submissions';
 const KEY_FB_SUBMISSIONS = STORAGE_PREFIX + 'fb_submissions';
+const KEY_SPIN_CREDITS = STORAGE_PREFIX + 'spin_credits';
+const KEY_SPIN_HISTORY = STORAGE_PREFIX + 'spin_history';
+const KEY_SPIN_REQUESTS = STORAGE_PREFIX + 'spin_requests';
+const KEY_SPIN_PLAN_QUEUE = STORAGE_PREFIX + 'spin_plan_queue';
 
 export const ADMIN_EMAILS = ['songworld061@gmail.com', 'admin@easyearningbd.com'];
 
@@ -1513,6 +1520,310 @@ export class AppStore {
     localStorage.setItem(KEY_FB_SUBMISSIONS, JSON.stringify(all));
 
     this.logAudit(adminId, 'FB_REJECTED', 'fb_submission', submissionId, sub.rejection_reason);
+    this.notify();
+    return true;
+  }
+
+  // --- SPIN & EARN SYSTEM ---
+  private getSpinCreditsMap(): Record<string, number> {
+    const raw = localStorage.getItem(KEY_SPIN_CREDITS);
+    try {
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  public getAvailableSpins(userId: string): number {
+    const map = this.getSpinCreditsMap();
+    return Math.max(0, Number(map[userId] || 0));
+  }
+
+  private addSpins(userId: string, count: number): number {
+    const map = this.getSpinCreditsMap();
+    const next = Math.max(0, Number(map[userId] || 0) + count);
+    map[userId] = next;
+    localStorage.setItem(KEY_SPIN_CREDITS, JSON.stringify(map));
+    return next;
+  }
+
+  private getSpinPlanQueueMap(): Record<string, number[]> {
+    const raw = localStorage.getItem(KEY_SPIN_PLAN_QUEUE);
+    try {
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  private enqueueSmallPackagePrizes(userId: string, packageId: string, price: number) {
+    // Only small packages (৳30, ৳50, ৳100) give a guaranteed ৳10–৳15 profit.
+    // All combinations use exact prizes present on the 12-segment wheel.
+    const smallPackagePlans: Record<string, number[][]> = {
+      'sp-starter': [[40]], // ৳30 -> ৳40 (+৳10 profit)
+      'sp-silver': [
+        [40, 20], // ৳50 -> ৳60 (+৳10 profit)
+        [30, 30], // ৳50 -> ৳60 (+৳10 profit)
+        [55, 5],  // ৳50 -> ৳60 (+৳10 profit)
+        [55, 10], // ৳50 -> ৳65 (+৳15 profit)
+      ],
+      'sp-gold': [
+        [40, 30, 20, 20], // ৳100 -> ৳110 (+৳10 profit)
+        [40, 40, 30, 5],  // ৳100 -> ৳115 (+৳15 profit)
+        [55, 30, 20, 10], // ৳100 -> ৳115 (+৳15 profit)
+        [55, 30, 20, 5],  // ৳100 -> ৳110 (+৳10 profit)
+        [75, 20, 10, 5],  // ৳100 -> ৳110 (+৳10 profit)
+        [75, 20, 20, 0],  // ৳100 -> ৳115 (+৳15 profit)
+      ],
+    };
+
+    if (price > 100 || !smallPackagePlans[packageId]) return;
+
+    const options = smallPackagePlans[packageId];
+    const picked = [...options[Math.floor(Math.random() * options.length)]];
+    // Shuffle order so spins feel natural
+    for (let i = picked.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [picked[i], picked[j]] = [picked[j], picked[i]];
+    }
+
+    const map = this.getSpinPlanQueueMap();
+    map[userId] = [...(map[userId] || []), ...picked];
+    localStorage.setItem(KEY_SPIN_PLAN_QUEUE, JSON.stringify(map));
+  }
+
+  private dequeuePlannedPrize(userId: string): number | null {
+    const map = this.getSpinPlanQueueMap();
+    const queue = map[userId];
+    if (!queue || queue.length === 0) return null;
+    const nextPrize = queue.shift()!;
+    map[userId] = queue;
+    localStorage.setItem(KEY_SPIN_PLAN_QUEUE, JSON.stringify(map));
+    return nextPrize;
+  }
+
+  public getSpinHistory(userId?: string): SpinHistoryItem[] {
+    const raw = localStorage.getItem(KEY_SPIN_HISTORY);
+    const all: SpinHistoryItem[] = raw ? JSON.parse(raw) : [];
+    const list = userId ? all.filter((h) => h.user_id === userId) : all;
+    return list.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+  }
+
+  public getSpinPurchaseRequests(userId?: string): SpinPurchaseRequest[] {
+    const raw = localStorage.getItem(KEY_SPIN_REQUESTS);
+    const all: SpinPurchaseRequest[] = raw ? JSON.parse(raw) : [];
+    const list = userId ? all.filter((r) => r.user_id === userId) : all;
+    return list.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+  }
+
+  public performPaidSpin(userId: string): {
+    success: boolean;
+    segmentIndex?: number;
+    prize?: number;
+    message: string;
+  } {
+    const available = this.getAvailableSpins(userId);
+    if (available <= 0) {
+      return { success: false, message: 'আপনার কোনো স্পিন বাকি নেই!' };
+    }
+
+    // Matches the 12-segment wheel order in SpinPage.tsx (heavily favors low payouts: avg ~৳4/spin)
+    const segments = [
+      { prize: 5, weight: 42 },
+      { prize: 10, weight: 13 },
+      { prize: 40, weight: 0 },
+      { prize: 100, weight: 0 },
+      { prize: 300, weight: 0 },
+      { prize: 0, weight: 42 },
+      { prize: 400, weight: 0 },
+      { prize: 30, weight: 0.5 },
+      { prize: 75, weight: 0 },
+      { prize: 20, weight: 2.5 },
+      { prize: 500, weight: 0 },
+      { prize: 55, weight: 0 },
+    ];
+
+    const plannedPrize = this.dequeuePlannedPrize(userId);
+    let pickedIndex = -1;
+    if (plannedPrize !== null) {
+      pickedIndex = segments.findIndex((s) => s.prize === plannedPrize);
+    }
+
+    if (pickedIndex === -1) {
+      const totalWeight = segments.reduce((sum, s) => sum + s.weight, 0);
+      let rand = Math.random() * totalWeight;
+      pickedIndex = 0;
+      for (let i = 0; i < segments.length; i++) {
+        rand -= segments[i].weight;
+        if (rand <= 0) {
+          pickedIndex = i;
+          break;
+        }
+      }
+    }
+
+    const prize = segments[pickedIndex].prize;
+    this.addSpins(userId, -1);
+
+    const user = this.getAllUsers().find((u) => u.id === userId);
+    const history = this.getSpinHistory();
+    history.unshift({
+      id: 'sph-' + Date.now(),
+      user_id: userId,
+      user_name: user?.full_name,
+      prize_amount: prize,
+      label: prize > 0 ? `${prize} টাকা জিতেছেন` : '০ টাকা (আবার চেষ্টা করুন)',
+      created_at: new Date().toISOString(),
+    });
+    localStorage.setItem(KEY_SPIN_HISTORY, JSON.stringify(history.slice(0, 300)));
+
+    if (prize > 0) {
+      this.creditBalance(
+        userId,
+        prize,
+        'spin_win',
+        `Spin & Earn রিওয়ার্ড: ৳${prize.toFixed(2)}`,
+        'sph-' + Date.now()
+      );
+    }
+
+    this.notify();
+    return {
+      success: true,
+      segmentIndex: pickedIndex,
+      prize,
+      message: prize > 0 ? `অভিনন্দন! আপনি ৳${prize} জিতেছেন!` : 'এইবার ৳০ এসেছে। পরের স্পিনে আবার চেষ্টা করুন!',
+    };
+  }
+
+  public buySpinPackageFromWallet(
+    userId: string,
+    packageId: string
+  ): { success: boolean; message: string } {
+    const pkg = SPIN_PACKAGES.find((p) => p.id === packageId);
+    if (!pkg) return { success: false, message: 'প্যাকেজ পাওয়া যায়নি।' };
+
+    const wallet = this.getWallet(userId);
+    if (wallet.available_balance < pkg.price) {
+      return {
+        success: false,
+        message: `আপনার ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই। প্রয়োজন ৳${pkg.price}, আছে ৳${wallet.available_balance.toFixed(2)}।`
+      };
+    }
+
+    const wallets = this.getWalletsMap();
+    wallet.available_balance = parseFloat((wallet.available_balance - pkg.price).toFixed(2));
+    wallet.total_balance = parseFloat((wallet.total_balance - pkg.price).toFixed(2));
+    wallet.updated_at = new Date().toISOString();
+    wallets[userId] = wallet;
+    localStorage.setItem(KEY_WALLETS, JSON.stringify(wallets));
+
+    this.addTransaction({
+      user_id: userId,
+      amount: -pkg.price,
+      type: 'admin_adjustment',
+      description: `স্পিন প্যাকেজ ক্রয়: ${pkg.name} (${pkg.spins}টি স্পিন)`,
+      status: 'completed',
+    });
+
+    this.addSpins(userId, pkg.spins);
+    this.enqueueSmallPackagePrizes(userId, pkg.id, pkg.price);
+    const user = this.getAllUsers().find((u) => u.id === userId);
+    const reqs = this.getSpinPurchaseRequests();
+    reqs.unshift({
+      id: 'spreq-' + Date.now(),
+      user_id: userId,
+      user_name: user?.full_name,
+      user_email: user?.email,
+      package_id: pkg.id,
+      package_name: pkg.name,
+      spins: pkg.spins,
+      price: pkg.price,
+      payment_method: 'wallet',
+      status: 'approved',
+      created_at: new Date().toISOString(),
+      reviewed_at: new Date().toISOString(),
+    });
+    localStorage.setItem(KEY_SPIN_REQUESTS, JSON.stringify(reqs));
+
+    this.notify();
+    return {
+      success: true,
+      message: `অভিনন্দন! ${pkg.name} কেনা সফল হয়েছে। আপনার অ্যাকাউন্টে ${pkg.spins}টি স্পিন যোগ হয়েছে।`,
+    };
+  }
+
+  public submitSpinPurchaseRequest(
+    userId: string,
+    packageId: string,
+    method: 'bkash' | 'nagad' | 'rocket',
+    senderNumber: string,
+    trxId: string
+  ): { success: boolean; message: string } {
+    const pkg = SPIN_PACKAGES.find((p) => p.id === packageId);
+    if (!pkg) return { success: false, message: 'প্যাকেজ পাওয়া যায়নি।' };
+    if (!senderNumber.trim() || !trxId.trim()) {
+      return { success: false, message: 'প্রেরক নাম্বার ও TrxID পূরণ করুন।' };
+    }
+
+    const user = this.getAllUsers().find((u) => u.id === userId);
+    const reqs = this.getSpinPurchaseRequests();
+    reqs.unshift({
+      id: 'spreq-' + Date.now(),
+      user_id: userId,
+      user_name: user?.full_name,
+      user_email: user?.email,
+      package_id: pkg.id,
+      package_name: pkg.name,
+      spins: pkg.spins,
+      price: pkg.price,
+      payment_method: method,
+      sender_number: senderNumber.trim(),
+      trx_id: trxId.trim().toUpperCase(),
+      status: 'pending',
+      created_at: new Date().toISOString(),
+    });
+    localStorage.setItem(KEY_SPIN_REQUESTS, JSON.stringify(reqs));
+    this.notify();
+    return {
+      success: true,
+      message: `${pkg.name} এর পেমেন্ট রিকোয়েস্ট জমা হয়েছে! এডমিন যাচাই করে ${pkg.spins}টি স্পিন যোগ করে দেবেন।`,
+    };
+  }
+
+  public approveSpinPurchaseRequest(adminId: string, reqId: string): boolean {
+    const reqs = this.getSpinPurchaseRequests();
+    const req = reqs.find((r) => r.id === reqId && r.status === 'pending');
+    if (!req) return false;
+
+    req.status = 'approved';
+    req.reviewed_at = new Date().toISOString();
+    localStorage.setItem(KEY_SPIN_REQUESTS, JSON.stringify(reqs));
+
+    this.addSpins(req.user_id, req.spins);
+    this.enqueueSmallPackagePrizes(req.user_id, req.package_id, req.price);
+    this.logAudit(
+      adminId,
+      'SPIN_PACKAGE_APPROVED',
+      'spin_request',
+      reqId,
+      `Approved ${req.spins} spins (${req.package_name}, ৳${req.price})`
+    );
+    this.notify();
+    return true;
+  }
+
+  public rejectSpinPurchaseRequest(adminId: string, reqId: string, reason?: string): boolean {
+    const reqs = this.getSpinPurchaseRequests();
+    const req = reqs.find((r) => r.id === reqId && r.status === 'pending');
+    if (!req) return false;
+
+    req.status = 'rejected';
+    req.rejection_reason = reason || 'ভুল TrxID বা পেমেন্ট না পাওয়ায় বাতিল।';
+    req.reviewed_at = new Date().toISOString();
+    localStorage.setItem(KEY_SPIN_REQUESTS, JSON.stringify(reqs));
+
+    this.logAudit(adminId, 'SPIN_PACKAGE_REJECTED', 'spin_request', reqId, req.rejection_reason);
     this.notify();
     return true;
   }

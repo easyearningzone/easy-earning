@@ -48,6 +48,7 @@ import {
 } from './pages/UserAccountPages';
 import { GmailMarketingPage, GmailHistoryPage } from './pages/GmailMarketingPage';
 import { FbMarketingPage, FbHistoryPage } from './pages/FbMarketingPage';
+import { SpinPage } from './pages/SpinPage';
 
 // Admin Multi-Page Views
 import { AdminDashboard } from './components/admin/AdminDashboard';
@@ -95,6 +96,7 @@ export default function App() {
     if (pathname.includes('fb-history')) return 'fb-history';
     if (pathname.includes('projects')) return 'projects';
     if (pathname.includes('bonus')) return 'bonus';
+    if (pathname.includes('/spin')) return 'spin';
     if (pathname.includes('leaderboard')) return 'leaderboard';
     if (pathname.includes('profile')) return 'profile';
     if (pathname.includes('edit-profile')) return 'edit-profile';
@@ -226,6 +228,8 @@ export default function App() {
         return <FbMarketingPage />;
       case 'fb-history':
         return <FbHistoryPage />;
+      case 'spin':
+        return <SpinPage />;
       case 'dashboard':
       default:
         // Main Dashboard / Landing Page
@@ -280,7 +284,8 @@ export default function App() {
                 if (project.modal_id === 'tasks') target = '/micro-jobs.html';
                 if (project.modal_id === 'typing_jobs') target = '/typing-jobs.html';
                 if (project.modal_id === 'quiz_jobs') target = '/quiz.html';
-                if (project.modal_id === 'daily_bonus' || project.modal_id === 'spin_wheel' || project.modal_id === 'gift_code') target = '/bonus.html';
+                if (project.modal_id === 'daily_bonus' || project.modal_id === 'gift_code') target = '/bonus.html';
+                if (project.modal_id === 'spin_wheel' || project.id === 'p10') target = '/spin.html';
                 if (project.modal_id === 'referral') target = '/referral.html';
                 if (project.modal_id === 'leaderboard') target = '/leaderboard.html';
                 if (project.modal_id === 'gmail_marketing' || project.id === 'p20') target = '/gmail-marketing.html';
