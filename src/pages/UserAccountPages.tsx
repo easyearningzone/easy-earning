@@ -727,7 +727,7 @@ export const NetworkPage: React.FC = () => {
                       <span className="text-[10px] text-slate-400">যোগদান: {new Date(ref.created_at).toLocaleDateString('bn-BD')}</span>
                     </div>
                   </div>
-                  <span className="text-emerald-700 font-extrabold">+৳১০.০০</span>
+                  <span className="text-emerald-700 font-extrabold">+৳{store.getSettings().referral_bonus.toFixed(2)}</span>
                 </div>
               ))
             )}

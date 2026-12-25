@@ -21,7 +21,7 @@ export const INITIAL_SETTINGS: SiteSettings = {
   min_withdrawal: 50,
   max_withdrawal: 25000,
   withdrawal_fee_pct: 2,
-  referral_bonus: 10,
+  referral_bonus: 40,
   referral_commission_pct: 10,
   daily_bonus_base: 5,
   welcome_bonus_amount: 25,
@@ -41,6 +41,10 @@ export const INITIAL_SETTINGS: SiteSettings = {
   fb_daily_limit: 200,
   fb_today_password: '@easybd2026',
   fb_report_time: '২–৩ দিন',
+  ad_view_url: 'https://asiafilm.org/4/d6c8e6bb0c8c305674f78bf055642031',
+  ad_view_reward: 0.20,
+  ad_view_daily_limit: 10,
+  ad_view_wait_seconds: 15,
   verification_fee: 100,
   verification_payment_url: 'https://easyearningbd.paymently.io/paymentlink/pay/M8YBE4GqOlug6TCNHtTe36BmN67kqosBkC3KoLPE',
   payment_numbers: {
@@ -61,7 +65,7 @@ export const INITIAL_BANNERS: Banner[] = [
   },
   {
     id: 'b2',
-    title: 'বন্ধুদের রেফার করে প্রতি রেফারে ১০৳ বোনাস + আজীবন ১০% কমিশন',
+    title: 'বন্ধুদের রেফার করে প্রতি রেফারে ৪০৳ বোনাস + আজীবন ১০% কমিশন',
     image_url: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1200&q=80',
     badge: 'রেফারেল স্পেশাল',
     status: 'active',
@@ -291,17 +295,17 @@ export const INITIAL_PROJECTS: ProjectItem[] = [
   {
     id: 'p9',
     title: 'Advertisement Tasks',
-    title_bn: 'বিজ্ঞাপন টাস্ক',
+    title_bn: 'এড ভিউ ইনকাম',
     category: 'ads',
     icon: 'fa-solid fa-rectangle-ad',
     icon_color: '#f97316',
     status: 'active',
     requires_verification: false,
-    action_type: 'modal',
-    modal_id: 'tasks',
-    badge: 'কামিং সুন',
-    is_coming_soon: true,
-    description: 'স্পন্সরড বিজ্ঞাপন দেখে পয়েন্ট ও ব্যালেন্স সংগ্রহের টাস্ক শীঘ্রই আসছে।'
+    action_type: 'route',
+    modal_id: 'ad_view',
+    badge: '৳০.২০ / এড',
+    is_coming_soon: false,
+    description: 'স্পন্সরড বিজ্ঞাপন দেখে প্রতিদিন সহজেই ইনস্ট্যান্ট টাকা আয় করুন।'
   },
   {
     id: 'p10',
@@ -419,7 +423,7 @@ export const INITIAL_PROJECTS: ProjectItem[] = [
     requires_verification: false,
     action_type: 'modal',
     modal_id: 'referral',
-    badge: '১০৳ + ১০%',
+    badge: '৪০৳ + ১০%',
     description: 'বন্ধু বা টিম মেম্বারদের জয়েন করিয়ে নিশ্চিত লাইফটাইম কমিশন নিন।'
   },
   {
@@ -553,6 +557,21 @@ export const INITIAL_PROJECTS: ProjectItem[] = [
     is_coming_soon: true,
     description: 'রিলস, শর্টস ও ইউটিউব ভিডিও এডিটিংয়ের নির্ভরযোগ্য সার্ভিস শীঘ্রই আসছে।'
   },
+  {
+    id: 'p_ludo',
+    title: 'Ludo vs Bot',
+    title_bn: 'লুডু গেম (বট)',
+    category: 'gaming',
+    icon: 'fa-solid fa-dice',
+    icon_color: '#2563eb',
+    status: 'active',
+    requires_verification: false,
+    action_type: 'route',
+    modal_id: 'ludo_game',
+    badge: '৳৯–৳৯০',
+    is_coming_soon: false,
+    description: '৳৫–৳৫০ এন্ট্রি ফিতে বটের সাথে লুডু খেলে জিতুন ৳৯ থেকে ৳৯০ পর্যন্ত!'
+  },
 ];
 
 export const INITIAL_TASKS: Task[] = [
@@ -649,6 +668,25 @@ export const INITIAL_TASKS: Task[] = [
     current_participants: 320,
     status: 'active',
     icon: 'fa-solid fa-globe',
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 't6',
+    title: 'লুডু গেম খেলে রিওয়ার্ড জিতুন',
+    category: 'গেমিং',
+    description: 'আমাদের বিল্ট-ইন লুডু গেম পেজে বটের সাথে খেলে জিতুন এবং সরাসরি ওয়ালেটে রিওয়ার্ড আয় করুন।',
+    instructions: [
+      'নিচের লিংকে ক্লিক করে লুডু গেম পেজে (/ludo.html) যান।',
+      'দ্রুত (২ গুটি) বা ক্লাসিক (৪ গুটি) মোড সিলেক্ট করে বটের সাথে ম্যাচ শুরু করুন।',
+      'বটকে হারালেই প্রতি জয়ে সরাসরি ৳২.০০ আপনার মেইন ওয়ালেটে যোগ হবে!'
+    ],
+    reward_amount: 2.00,
+    task_link: '/ludo.html',
+    required_proof: 'লুডু ম্যাচে বটকে হারানোর হিস্ট্রি/ফলাফল স্ক্রিনশট',
+    max_participants: 500,
+    current_participants: 0,
+    status: 'active',
+    icon: 'fa-solid fa-dice',
     created_at: new Date().toISOString()
   }
 ];

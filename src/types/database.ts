@@ -240,6 +240,10 @@ export interface SiteSettings {
   fb_daily_limit?: number;
   fb_today_password?: string;
   fb_report_time?: string;
+  ad_view_url?: string;
+  ad_view_reward?: number;
+  ad_view_daily_limit?: number;
+  ad_view_wait_seconds?: number;
   verification_fee: number;
   verification_payment_url?: string;
   payment_numbers: {

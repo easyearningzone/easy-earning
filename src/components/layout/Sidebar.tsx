@@ -61,6 +61,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
         { href: '/drive-offers.html', pageId: 'drive-offers', label: 'ড্রাইভ অফার প্যাক', icon: 'fa-solid fa-bolt-lightning' },
         { href: '/typing-jobs.html', pageId: 'typing-jobs', label: 'টাইপিং জবস', icon: 'fa-solid fa-keyboard' },
         { href: '/quiz.html', pageId: 'quiz', label: 'কুইজ ইনকাম', icon: 'fa-solid fa-lightbulb' },
+        { href: '/ad-view.html', pageId: 'ad-view', label: 'এড ভিউ ইনকাম (Ad View)', icon: 'fa-solid fa-rectangle-ad' },
+        { href: '/ludo.html', pageId: 'ludo', label: 'লুডু গেম (বটের সাথে খেলুন)', icon: 'fa-solid fa-dice' },
         { href: '/digital-services.html', pageId: 'digital-services', label: 'ডিজিটাল সার্ভিসেস', icon: 'fa-solid fa-globe' },
         { href: '/courses.html', pageId: 'courses', label: 'ফ্রিল্যান্সিং কোর্স', icon: 'fa-solid fa-graduation-cap' },
       ],

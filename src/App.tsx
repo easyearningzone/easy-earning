@@ -33,6 +33,8 @@ import {
   LeaderboardPage
 } from './pages/ProjectPages';
 import { QuizJobPage } from './pages/QuizJobPage';
+import { AdViewPage } from './pages/AdViewPage';
+import { LudoPage } from './pages/LudoPage';
 import {
   ProfilePage,
   EditProfilePage,
@@ -92,6 +94,8 @@ export default function App() {
     if (pathname.includes('drive-offers')) return 'drive-offers';
     if (pathname.includes('typing-jobs')) return 'typing-jobs';
     if (pathname.includes('quiz')) return 'quiz';
+    if (pathname.includes('ad-view') || pathname.includes('ads-view')) return 'ad-view';
+    if (pathname.includes('ludo')) return 'ludo';
     if (pathname.includes('gmail-marketing') || pathname.includes('gmail-sell')) return 'gmail-marketing';
     if (pathname.includes('gmail-history')) return 'gmail-history';
     if (pathname.includes('fb-marketing') || pathname.includes('fb-sell')) return 'fb-marketing';
@@ -197,6 +201,10 @@ export default function App() {
         return <TypingJobsPage />;
       case 'quiz':
         return <QuizJobPage />;
+      case 'ad-view':
+        return <AdViewPage />;
+      case 'ludo':
+        return <LudoPage />;
       case 'projects':
         return <ProjectsPage />;
       case 'bonus':
@@ -295,6 +303,8 @@ export default function App() {
                 if (project.modal_id === 'tasks') target = '/micro-jobs.html';
                 if (project.modal_id === 'typing_jobs') target = '/typing-jobs.html';
                 if (project.modal_id === 'quiz_jobs') target = '/quiz.html';
+                if (project.modal_id === 'ad_view' || project.id === 'p9') target = '/ad-view.html';
+                if (project.modal_id === 'ludo_game' || project.id === 'p_ludo') target = '/ludo.html';
                 if (project.modal_id === 'daily_bonus' || project.modal_id === 'gift_code') target = '/bonus.html';
                 if (project.modal_id === 'welcome_bonus' || project.id === 'p13') target = '/welcome-offer.html';
                 if (project.modal_id === 'spin_wheel' || project.id === 'p10') target = '/spin.html';

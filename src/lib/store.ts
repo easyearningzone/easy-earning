@@ -242,9 +242,36 @@ export class AppStore {
     }
     if (!localStorage.getItem(KEY_TASKS)) {
       localStorage.setItem(KEY_TASKS, JSON.stringify(INITIAL_TASKS));
+    } else if (!localStorage.getItem(STORAGE_PREFIX + 'ludo_task_v1')) {
+      try {
+        const cachedTasks: Task[] = JSON.parse(localStorage.getItem(KEY_TASKS) || '[]');
+        const ludoTask = INITIAL_TASKS.find((t) => t.id === 't6');
+        if (ludoTask && !cachedTasks.some((t) => t.id === 't6')) {
+          cachedTasks.unshift(ludoTask);
+          localStorage.setItem(KEY_TASKS, JSON.stringify(cachedTasks));
+        }
+        localStorage.setItem(STORAGE_PREFIX + 'ludo_task_v1', '1');
+      } catch {}
     }
     if (!localStorage.getItem(KEY_PROJECTS)) {
       localStorage.setItem(KEY_PROJECTS, JSON.stringify(INITIAL_PROJECTS));
+    } else if (!localStorage.getItem(STORAGE_PREFIX + 'ludo_project_v1')) {
+      try {
+        const cachedProjects: ProjectItem[] = JSON.parse(localStorage.getItem(KEY_PROJECTS) || '[]');
+        const ludoProject = INITIAL_PROJECTS.find((p) => p.id === 'p_ludo');
+        if (ludoProject && !cachedProjects.some((p) => p.id === 'p_ludo')) {
+          cachedProjects.splice(6, 0, ludoProject);
+          localStorage.setItem(KEY_PROJECTS, JSON.stringify(cachedProjects));
+        }
+        const cachedTasks: Task[] = JSON.parse(localStorage.getItem(KEY_TASKS) || '[]');
+        const updatedTasks = cachedTasks.map((t) =>
+          t.id === 't6' && t.task_link?.includes('play.google.com')
+            ? { ...t, task_link: '/ludo.html', reward_amount: 2.0 }
+            : t
+        );
+        localStorage.setItem(KEY_TASKS, JSON.stringify(updatedTasks));
+        localStorage.setItem(STORAGE_PREFIX + 'ludo_project_v1', '1');
+      } catch {}
     }
     if (!localStorage.getItem(KEY_BANNERS)) {
       localStorage.setItem(KEY_BANNERS, JSON.stringify(INITIAL_BANNERS));
@@ -257,6 +284,20 @@ export class AppStore {
     }
     if (!localStorage.getItem(KEY_SETTINGS)) {
       localStorage.setItem(KEY_SETTINGS, JSON.stringify(INITIAL_SETTINGS));
+    } else if (!localStorage.getItem(STORAGE_PREFIX + 'ref_bonus_40_v1')) {
+      try {
+        const cachedSettings = JSON.parse(localStorage.getItem(KEY_SETTINGS) || '{}');
+        cachedSettings.referral_bonus = 40;
+        localStorage.setItem(KEY_SETTINGS, JSON.stringify(cachedSettings));
+        const cachedBanners: Banner[] = JSON.parse(localStorage.getItem(KEY_BANNERS) || '[]');
+        const updatedBanners = cachedBanners.map((b) =>
+          b.id === 'b2' ? { ...b, title: 'বন্ধুদের রেফার করে প্রতি রেফারে ৪০৳ বোনাস + আজীবন ১০% কমিশন' } : b
+        );
+        if (updatedBanners.length > 0) {
+          localStorage.setItem(KEY_BANNERS, JSON.stringify(updatedBanners));
+        }
+        localStorage.setItem(STORAGE_PREFIX + 'ref_bonus_40_v1', '1');
+      } catch {}
     }
     if (!localStorage.getItem(KEY_GIFT_CODES)) {
       localStorage.setItem(KEY_GIFT_CODES, JSON.stringify(DEFAULT_GIFT_CODES));
@@ -1030,8 +1071,39 @@ export class AppStore {
     }
 
     this.logAudit(adminId, approved ? 'KYC_APPROVED' : 'KYC_REJECTED', 'profile', userId, notes);
+    if (approved) {
+      this.awardReferralBonusIfEligible(user);
+    }
     this.notify();
     return true;
+  }
+
+  private awardReferralBonusIfEligible(referredUser: UserProfile) {
+    if (!referredUser.referred_by) return;
+    const paidKey = STORAGE_PREFIX + 'ref_paid_ids';
+    try {
+      const paidIds: string[] = JSON.parse(localStorage.getItem(paidKey) || '[]');
+      if (paidIds.includes(referredUser.id)) return;
+
+      const refCode = referredUser.referred_by.trim().toLowerCase();
+      const referrer = this.getAllUsers().find(
+        (u) => u.referral_code.trim().toLowerCase() === refCode && u.id !== referredUser.id
+      );
+      if (!referrer) return;
+
+      const bonus = this.getSettings().referral_bonus || 40;
+      const credited = this.creditBalance(
+        referrer.id,
+        bonus,
+        'referral_bonus',
+        `রেফারেল বোনাস (${referredUser.full_name} ভেরিফাই হওয়ায়)`,
+        'ref-' + referredUser.id
+      );
+      if (credited) {
+        paidIds.push(referredUser.id);
+        localStorage.setItem(paidKey, JSON.stringify(paidIds));
+      }
+    } catch {}
   }
 
   public async setUserVerificationStatus(
@@ -1080,6 +1152,9 @@ export class AppStore {
           ? 'USER_UNVERIFIED'
           : 'KYC_REJECTED';
     this.logAudit(adminId, action, 'profile', userId, finalNotes);
+    if (status === 'verified') {
+      this.awardReferralBonusIfEligible(user);
+    }
     this.notify();
     return true;
   }
@@ -1205,7 +1280,8 @@ export class AppStore {
             is_coming_soon: init.is_coming_soon ?? item.is_coming_soon,
             badge: init.badge ?? item.badge,
             title_bn: init.title_bn || item.title_bn,
-            icon_color: init.icon_color || item.icon_color
+            icon_color: init.icon_color || item.icon_color,
+            modal_id: init.modal_id || item.modal_id
           };
         }
         return item;
@@ -1264,6 +1340,10 @@ export class AppStore {
         fb_daily_limit: parsed.fb_daily_limit ?? INITIAL_SETTINGS.fb_daily_limit,
         fb_today_password: parsed.fb_today_password || INITIAL_SETTINGS.fb_today_password,
         fb_report_time: parsed.fb_report_time || INITIAL_SETTINGS.fb_report_time,
+        ad_view_url: parsed.ad_view_url || INITIAL_SETTINGS.ad_view_url,
+        ad_view_reward: parsed.ad_view_reward ?? INITIAL_SETTINGS.ad_view_reward,
+        ad_view_daily_limit: parsed.ad_view_daily_limit ?? INITIAL_SETTINGS.ad_view_daily_limit,
+        ad_view_wait_seconds: parsed.ad_view_wait_seconds ?? INITIAL_SETTINGS.ad_view_wait_seconds,
         payment_numbers: {
           ...INITIAL_SETTINGS.payment_numbers,
           ...(parsed.payment_numbers || {})
@@ -2126,6 +2206,41 @@ export class AppStore {
     this.logAudit(adminId, 'BALANCE_ADJUSTMENT', 'wallet', userId, `Adjusted balance by ৳${amount}. Reason: ${reason}`);
     this.notify();
     return true;
+  }
+
+  public chargeLudoEntry(
+    userId: string,
+    entryFee: number,
+    mode: 2 | 4
+  ): { success: boolean; message: string } {
+    if (entryFee <= 0) {
+      return { success: false, message: 'সঠিক এন্ট্রি ফি সিলেক্ট করুন।' };
+    }
+    const wallet = this.getWallet(userId);
+    if (wallet.available_balance < entryFee) {
+      return {
+        success: false,
+        message: `আপনার ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই! প্রয়োজন ৳${entryFee.toFixed(2)}, আছে ৳${wallet.available_balance.toFixed(2)}।`,
+      };
+    }
+    const wallets = this.getWalletsMap();
+    wallet.available_balance = parseFloat((wallet.available_balance - entryFee).toFixed(2));
+    wallet.total_balance = parseFloat((wallet.total_balance - entryFee).toFixed(2));
+    wallet.updated_at = new Date().toISOString();
+    wallets[userId] = wallet;
+    localStorage.setItem(KEY_WALLETS, JSON.stringify(wallets));
+
+    this.addTransaction({
+      user_id: userId,
+      amount: -entryFee,
+      type: 'admin_adjustment',
+      description: `লুডু ম্যাচ এন্ট্রি ফি (বটের সাথে ${mode} গুটি ম্যাচ)`,
+      reference_id: 'ludo-entry-' + Date.now(),
+      status: 'completed',
+    });
+
+    this.notify();
+    return { success: true, message: 'এন্ট্রি ফি কাটা হয়েছে। ম্যাচ শুরু!' };
   }
 }
 

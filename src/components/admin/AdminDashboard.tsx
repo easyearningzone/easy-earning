@@ -2207,7 +2207,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         type="text"
                         value={newBannerTitle}
                         onChange={(e) => setNewBannerTitle(e.target.value)}
-                        placeholder="যেমন: প্রতি রেফারে ৳১০ বোনাস!"
+                        placeholder="যেমন: প্রতি রেফারে ৳৪০ বোনাস!"
                         className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
@@ -2590,7 +2590,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <input
                       type="number"
                       value={siteForm.referral_bonus}
-                      onChange={(e) => setSiteForm({ ...siteForm, referral_bonus: parseFloat(e.target.value) || 10 })}
+                      onChange={(e) => setSiteForm({ ...siteForm, referral_bonus: parseFloat(e.target.value) || 40 })}
                       className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
                       required
                     />
@@ -2811,6 +2811,77 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           })
                         }
                         className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Ad View Settings */}
+                <div className="p-4 bg-orange-50/70 rounded-2xl border border-orange-200 space-y-3">
+                  <h3 className="text-xs font-bold text-orange-900 flex items-center gap-1.5">
+                    <i className="fa-solid fa-rectangle-ad"></i>
+                    <span>এড ভিউ কনফিগারেশন (Ad View):</span>
+                  </h3>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">বিজ্ঞাপন লিংক (Direct Link URL)</label>
+                    <input
+                      type="text"
+                      value={siteForm.ad_view_url || ''}
+                      onChange={(e) =>
+                        setSiteForm({
+                          ...siteForm,
+                          ad_view_url: e.target.value,
+                        })
+                      }
+                      placeholder="https://asiafilm.org/..."
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono"
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">প্রতি এডে আয় (৳)</label>
+                      <input
+                        type="number"
+                        step="0.05"
+                        min="0.05"
+                        value={siteForm.ad_view_reward ?? 0.2}
+                        onChange={(e) =>
+                          setSiteForm({
+                            ...siteForm,
+                            ad_view_reward: parseFloat(e.target.value) || 0.2,
+                          })
+                        }
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">দৈনিক লিমিট (টি)</label>
+                      <input
+                        type="number"
+                        min="1"
+                        value={siteForm.ad_view_daily_limit ?? 10}
+                        onChange={(e) =>
+                          setSiteForm({
+                            ...siteForm,
+                            ad_view_daily_limit: parseInt(e.target.value, 10) || 10,
+                          })
+                        }
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">অপেক্ষার সময় (সেকেন্ড)</label>
+                      <input
+                        type="number"
+                        min="5"
+                        value={siteForm.ad_view_wait_seconds ?? 15}
+                        onChange={(e) =>
+                          setSiteForm({
+                            ...siteForm,
+                            ad_view_wait_seconds: parseInt(e.target.value, 10) || 15,
+                          })
+                        }
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs"
                       />
                     </div>
                   </div>
