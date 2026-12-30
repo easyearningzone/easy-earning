@@ -34,7 +34,7 @@ export const INITIAL_SETTINGS: SiteSettings = {
   is_maintenance: false,
   gmail_sell_price: 14.00,
   gmail_daily_limit: 1000,
-  gmail_today_password: '@easybd2026',
+  gmail_today_password: 'aass1122',
   gmail_tutorial_url: 'https://youtu.be/SVnx1ErWc0s?si=_TNFeyqdNl_J_TQV',
   gmail_report_time: '২-৩ দিন',
   fb_sell_price: 3.00,

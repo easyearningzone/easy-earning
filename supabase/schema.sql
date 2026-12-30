@@ -251,7 +251,7 @@ CREATE TABLE public.site_settings (
     payment_rocket TEXT NOT NULL DEFAULT '01700000003',
     gmail_sell_price NUMERIC(10, 2) NOT NULL DEFAULT 14.00,
     gmail_daily_limit INT NOT NULL DEFAULT 1000,
-    gmail_today_password TEXT NOT NULL DEFAULT '@easybd2026',
+    gmail_today_password TEXT NOT NULL DEFAULT 'aass1122',
     gmail_tutorial_url TEXT NOT NULL DEFAULT 'https://youtu.be/SVnx1ErWc0s?si=_TNFeyqdNl_J_TQV',
     gmail_report_time TEXT NOT NULL DEFAULT '২-৩ দিন',
     verification_fee NUMERIC(10, 2) NOT NULL DEFAULT 100.00,
@@ -348,7 +348,7 @@ INSERT INTO public.site_settings (
     '+8801712345678', 'https://t.me/easyearningbd', 'support@easyearningbd.com', '+8801812345678',
     '🎉 শুভ স্বাগতম EASY EARNING BD তে! একাউন্ট ভেরিফাই করলেই পেয়ে যাবেন স্পেশাল ওয়েলকাম বোনাস।',
     '01712345678', '01812345678', '01912345678',
-    14.00, 1000, '@easybd2026', 'https://youtu.be/SVnx1ErWc0s?si=_TNFeyqdNl_J_TQV', '২-৩ দিন'
+    14.00, 1000, 'aass1122', 'https://youtu.be/SVnx1ErWc0s?si=_TNFeyqdNl_J_TQV', '২-৩ দিন'
 ) ON CONFLICT (id) DO UPDATE SET
     site_name = EXCLUDED.site_name,
     gmail_sell_price = EXCLUDED.gmail_sell_price,

@@ -13,7 +13,7 @@ export const GmailMarketingPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState<{ success: boolean; message: string } | null>(null);
 
-  const todayPassword = settings.gmail_today_password || '@easybd2026';
+  const todayPassword = settings.gmail_today_password || 'aass1122';
   const price = settings.gmail_sell_price || 14.0;
   const limit = settings.gmail_daily_limit || 1000;
   const reportTime = settings.gmail_report_time || '২-৩ দিন';

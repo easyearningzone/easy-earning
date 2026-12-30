@@ -15,7 +15,7 @@ INSERT INTO public.site_settings (
     '+8801712345678', 'https://t.me/easyearningbd', 'support@easyearningbd.com', '+8801812345678',
     '🎉 শুভ স্বাগতম EASY EARNING BD তে! একাউন্ট ভেরিফাই করলেই পেয়ে যাবেন স্পেশাল ওয়েলকাম বোনাস।',
     '01712345678', '01812345678', '01912345678',
-    14.00, 1000, '@easybd2026', 'https://youtu.be/SVnx1ErWc0s?si=_TNFeyqdNl_J_TQV', '২-৩ দিন'
+    14.00, 1000, 'aass1122', 'https://youtu.be/SVnx1ErWc0s?si=_TNFeyqdNl_J_TQV', '২-৩ দিন'
 ) ON CONFLICT (id) DO NOTHING;
 
 -- 2. Initial Banners

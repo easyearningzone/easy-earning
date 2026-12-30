@@ -296,9 +296,26 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [editBannerLink, setEditBannerLink] = useState('');
   const [confirmDeleteBannerId, setConfirmDeleteBannerId] = useState<string | null>(null);
 
+  // Quick Gmail & FB password manager state
+  const [gmailPwdInput, setGmailPwdInput] = useState<string>(settings.gmail_today_password || 'aass1122');
+  const [gmailPwdSaving, setGmailPwdSaving] = useState(false);
+  const [gmailPwdFeedback, setGmailPwdFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+
+  const [fbPwdInput, setFbPwdInput] = useState<string>(settings.fb_today_password || '@easybd2026');
+  const [fbPwdSaving, setFbPwdSaving] = useState(false);
+  const [fbPwdFeedback, setFbPwdFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+
   useEffect(() => {
     setLogoDraft(settings.logo_url || DEFAULT_LOGO_URL);
   }, [settings.logo_url]);
+
+  useEffect(() => {
+    setGmailPwdInput(settings.gmail_today_password || 'aass1122');
+  }, [settings.gmail_today_password]);
+
+  useEffect(() => {
+    setFbPwdInput(settings.fb_today_password || '@easybd2026');
+  }, [settings.fb_today_password]);
 
   const readImageAsDataUrl = (
     file: File,
@@ -314,29 +331,61 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       onError(`ফাইলের সাইজ সর্বোচ্চ ${maxMb}MB হতে পারবে। ছোট ইমেজ অথবা ইমেজ লিংক ব্যবহার করুন।`);
       return;
     }
+    const maxWidth = maxMb <= 1.5 ? 256 : 1000;
     const reader = new FileReader();
     reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        onLoaded(reader.result);
-      } else {
+      if (typeof reader.result !== 'string') {
         onError('ছবিটি লোড করা যায়নি। আবার চেষ্টা করুন।');
+        return;
       }
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            onLoaded(reader.result as string);
+            return;
+          }
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressed = canvas.toDataURL('image/jpeg', 0.8);
+          onLoaded(compressed);
+        } catch {
+          onLoaded(reader.result as string);
+        }
+      };
+      img.onerror = () => onLoaded(reader.result as string);
+      img.src = reader.result;
     };
     reader.onerror = () => onError('ছবিটি পড়তে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
     reader.readAsDataURL(file);
   };
 
-  const handleSaveLogo = () => {
+  const handleSaveLogo = async () => {
     const cleanUrl = logoDraft.trim();
     if (!cleanUrl) {
       setLogoFeedback({ type: 'error', text: 'লোগোর ছবি আপলোড করুন অথবা সঠিক লিংক দিন।' });
       return;
     }
+    setLogoFeedback({ type: 'success', text: 'সার্ভারে সেভ হচ্ছে...' });
     try {
       const updated = { ...settings, logo_url: cleanUrl };
-      store.saveSettings(updated);
+      const res = await store.saveSettings(updated);
       setSiteForm((prev) => ({ ...prev, logo_url: cleanUrl }));
-      setLogoFeedback({ type: 'success', text: 'ওয়েবসাইটের লোগো সফলভাবে পরিবর্তন হয়েছে!' });
+      if (res.synced) {
+        setLogoFeedback({
+          type: 'success',
+          text: 'ওয়েবসাইটের লোগো সার্ভারে সেভ হয়েছে! এখন সব ইমেইল ও ডিভাইসে দেখাবে।',
+        });
+      } else {
+        setLogoFeedback({
+          type: 'error',
+          text: `লোকালি সেভ হয়েছে, তবে সার্ভারে সিঙ্ক হয়নি (${res.error || 'SQL চেক করুন'})।`,
+        });
+      }
     } catch {
       setLogoFeedback({
         type: 'error',
@@ -345,19 +394,24 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     }
   };
 
-  const handleResetLogo = () => {
+  const handleResetLogo = async () => {
+    setLogoFeedback({ type: 'success', text: 'ডিফল্ট লোগো রিসেট হচ্ছে...' });
     try {
       const updated = { ...settings, logo_url: DEFAULT_LOGO_URL };
-      store.saveSettings(updated);
+      const res = await store.saveSettings(updated);
       setSiteForm((prev) => ({ ...prev, logo_url: DEFAULT_LOGO_URL }));
       setLogoDraft(DEFAULT_LOGO_URL);
-      setLogoFeedback({ type: 'success', text: 'ডিফল্ট লোগো সফলভাবে ফিরিয়ে আনা হয়েছে।' });
+      if (res.synced) {
+        setLogoFeedback({ type: 'success', text: 'ডিফল্ট লোগো সফলভাবে সব ডিভাইসে ফিরিয়ে আনা হয়েছে।' });
+      } else {
+        setLogoFeedback({ type: 'error', text: `লোকালি রিসেট হয়েছে, তবে সার্ভারে যায়নি (${res.error || 'ত্রুটি'})।` });
+      }
     } catch {
       setLogoFeedback({ type: 'error', text: 'রিসেট করতে সমস্যা হয়েছে।' });
     }
   };
 
-  const handleAddBanner = (e: React.FormEvent) => {
+  const handleAddBanner = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newBannerTitle.trim() || !newBannerImage.trim()) {
       setBannerFeedback({ type: 'error', text: 'ব্যানারের শিরোনাম এবং ছবি (আপলোড বা লিংক) আবশ্যক।' });
@@ -373,13 +427,24 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       status: 'active',
       order_index: maxOrder + 1,
     };
+    setBannerFeedback({ type: 'success', text: 'সার্ভারে ব্যানার সেভ হচ্ছে...' });
     try {
-      store.saveBanners([...banners, created]);
+      const res = await store.saveBanners([...banners, created]);
       setNewBannerTitle('');
       setNewBannerBadge('');
       setNewBannerImage('');
       setNewBannerLink('');
-      setBannerFeedback({ type: 'success', text: 'নতুন ব্যানার সফলভাবে যোগ করা হয়েছে!' });
+      if (res.synced) {
+        setBannerFeedback({
+          type: 'success',
+          text: 'নতুন ব্যানার সার্ভারে সেভ হয়েছে! এখন সব ইমেইল ও ডিভাইসে দেখাবে।',
+        });
+      } else {
+        setBannerFeedback({
+          type: 'error',
+          text: `লোকালি যোগ হয়েছে, তবে সার্ভারে সিঙ্ক হয়নি (${res.error || 'SQL চেক করুন'})।`,
+        });
+      }
     } catch {
       setBannerFeedback({
         type: 'error',
@@ -397,7 +462,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     setBannerFeedback(null);
   };
 
-  const handleSaveEditBanner = (id: string) => {
+  const handleSaveEditBanner = async (id: string) => {
     if (!editBannerTitle.trim() || !editBannerImage.trim()) {
       setBannerFeedback({ type: 'error', text: 'শিরোনাম ও ছবি খালি রাখা যাবে না।' });
       return;
@@ -414,9 +479,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             }
           : b
       );
-      store.saveBanners(updated);
+      const res = await store.saveBanners(updated);
       setEditingBannerId(null);
-      setBannerFeedback({ type: 'success', text: 'ব্যানার সফলভাবে আপডেট হয়েছে!' });
+      if (res.synced) {
+        setBannerFeedback({ type: 'success', text: 'ব্যানার আপডেট সার্ভারে সেভ হয়েছে! সব ডিভাইসে দেখাবে।' });
+      } else {
+        setBannerFeedback({ type: 'error', text: `লোকালি আপডেট হয়েছে, সার্ভারে হয়নি (${res.error || 'ত্রুটি'})।` });
+      }
     } catch {
       setBannerFeedback({
         type: 'error',
@@ -425,29 +494,33 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     }
   };
 
-  const handleToggleBannerStatus = (id: string) => {
+  const handleToggleBannerStatus = async (id: string) => {
     const updated = banners.map((b) =>
       b.id === id ? { ...b, status: (b.status === 'active' ? 'inactive' : 'active') as 'active' | 'inactive' } : b
     );
-    store.saveBanners(updated);
+    await store.saveBanners(updated);
   };
 
-  const handleMoveBanner = (index: number, direction: -1 | 1) => {
+  const handleMoveBanner = async (index: number, direction: -1 | 1) => {
     const target = index + direction;
     if (target < 0 || target >= banners.length) return;
     const copy = [...banners];
     const [item] = copy.splice(index, 1);
     copy.splice(target, 0, item);
     const reordered = copy.map((b, i) => ({ ...b, order_index: i + 1 }));
-    store.saveBanners(reordered);
+    await store.saveBanners(reordered);
   };
 
-  const handleDeleteBanner = (id: string) => {
+  const handleDeleteBanner = async (id: string) => {
     const updated = banners.filter((b) => b.id !== id).map((b, i) => ({ ...b, order_index: i + 1 }));
-    store.saveBanners(updated);
+    const res = await store.saveBanners(updated);
     setConfirmDeleteBannerId(null);
     if (editingBannerId === id) setEditingBannerId(null);
-    setBannerFeedback({ type: 'success', text: 'ব্যানার মুছে ফেলা হয়েছে।' });
+    setBannerFeedback(
+      res.synced
+        ? { type: 'success', text: 'ব্যানার সব ডিভাইস থেকে মুছে ফেলা হয়েছে।' }
+        : { type: 'error', text: `লোকালি মুছেছে, তবে সার্ভার থেকে হয়নি (${res.error || 'ত্রুটি'})।` }
+    );
   };
 
   // Supabase test form
@@ -580,10 +653,79 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   };
 
   // Save Settings
-  const handleSaveSettings = (e: React.FormEvent) => {
+  const handleSaveSettings = async (e: React.FormEvent) => {
     e.preventDefault();
-    store.saveSettings(siteForm);
-    alert('ওয়েবসাইট সেটিংস সফলভাবে সেভ হয়েছে!');
+    const res = await store.saveSettings(siteForm);
+    if (res.synced) {
+      setLogoFeedback({ type: 'success', text: 'সব সেটিংস সার্ভারে সেভ হয়েছে! সব ডিভাইসে আপডেট হবে।' });
+    } else {
+      setLogoFeedback({ type: 'error', text: `লোকালি সেভ হয়েছে, সার্ভারে হয়নি (${res.error || 'SQL চেক করুন'})।` });
+    }
+    setSbTestResult(
+      res.synced
+        ? 'ওয়েবসাইট সেটিংস সফলভাবে সার্ভারে সংরক্ষণ হয়েছে!'
+        : `লোকালি সেভ হয়েছে, সার্ভারে সিঙ্ক হয়নি: ${res.error || 'অজানা ত্রুটি'}`
+    );
+  };
+
+  // Quick Save Gmail Sell Password
+  const handleSaveGmailPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleaned = gmailPwdInput.trim();
+    if (!cleaned) {
+      setGmailPwdFeedback({ type: 'error', text: 'পাসওয়ার্ড খালি রাখা যাবে না।' });
+      return;
+    }
+    setGmailPwdSaving(true);
+    setGmailPwdFeedback(null);
+    const updated: SiteSettings = {
+      ...store.getSettings(),
+      gmail_today_password: cleaned,
+    };
+    const res = await store.saveSettings(updated);
+    setSiteForm((prev) => ({ ...prev, gmail_today_password: cleaned }));
+    setGmailPwdSaving(false);
+    if (res.synced) {
+      setGmailPwdFeedback({
+        type: 'success',
+        text: `পাসওয়ার্ড "${cleaned}" সার্ভারে সেভ হয়েছে! সব ইমেইল/ডিভাইসে এখন এটাই দেখাবে।`,
+      });
+    } else {
+      setGmailPwdFeedback({
+        type: 'error',
+        text: `লোকালি সেভ হয়েছে, কিন্তু সার্ভারে সিঙ্ক হয়নি (${res.error || 'SQL চেক করুন'})।`,
+      });
+    }
+  };
+
+  // Quick Save Facebook Sell Password
+  const handleSaveFbPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleaned = fbPwdInput.trim();
+    if (!cleaned) {
+      setFbPwdFeedback({ type: 'error', text: 'পাসওয়ার্ড খালি রাখা যাবে না।' });
+      return;
+    }
+    setFbPwdSaving(true);
+    setFbPwdFeedback(null);
+    const updated: SiteSettings = {
+      ...store.getSettings(),
+      fb_today_password: cleaned,
+    };
+    const res = await store.saveSettings(updated);
+    setSiteForm((prev) => ({ ...prev, fb_today_password: cleaned }));
+    setFbPwdSaving(false);
+    if (res.synced) {
+      setFbPwdFeedback({
+        type: 'success',
+        text: `FB পাসওয়ার্ড "${cleaned}" সার্ভারে সেভ হয়েছে! সব ইমেইল/ডিভাইসে এখন এটাই দেখাবে।`,
+      });
+    } else {
+      setFbPwdFeedback({
+        type: 'error',
+        text: `লোকালি সেভ হয়েছে, কিন্তু সার্ভারে সিঙ্ক হয়নি (${res.error || 'SQL চেক করুন'})।`,
+      });
+    }
   };
 
   // Test Supabase Connection
@@ -1060,6 +1202,64 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 </div>
               </div>
 
+              {/* Quick Gmail Sell Password Card */}
+              <form
+                onSubmit={handleSaveGmailPassword}
+                className="p-4 rounded-2xl bg-gradient-to-br from-blue-50 to-slate-50 border border-blue-200 space-y-3"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <div className="w-8 h-8 rounded-xl bg-blue-900 text-white flex items-center justify-center shrink-0">
+                      <i className="fa-solid fa-key text-xs"></i>
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-bold text-blue-950">আজকের Gmail Sell পাসওয়ার্ড সেট করুন</h3>
+                      <p className="text-[11px] text-slate-600">
+                        ইউজাররা জিমেইল সাবমিট করার সময় এই পাসওয়ার্ডটিই দেখতে ও ব্যবহার করতে পারবে
+                      </p>
+                    </div>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-white border border-blue-200 text-blue-900 text-[11px] font-bold font-mono self-start sm:self-center">
+                    বর্তমান: {settings.gmail_today_password || 'aass1122'}
+                  </span>
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="text"
+                    value={gmailPwdInput}
+                    onChange={(e) => setGmailPwdInput(e.target.value)}
+                    placeholder="নতুন জিমেইল পাসওয়ার্ড লিখুন (যেমন: aass1122)"
+                    className="flex-1 px-3 py-2.5 rounded-xl border border-blue-200 bg-white text-sm font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  />
+                  <button
+                    type="submit"
+                    disabled={gmailPwdSaving}
+                    className="px-5 py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 disabled:opacity-60 text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition shrink-0"
+                  >
+                    <i className={`fa-solid ${gmailPwdSaving ? 'fa-spinner fa-spin' : 'fa-floppy-disk'}`}></i>
+                    {gmailPwdSaving ? 'সেভ হচ্ছে...' : 'পাসওয়ার্ড সেভ করুন'}
+                  </button>
+                </div>
+
+                {gmailPwdFeedback && (
+                  <div
+                    className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 ${
+                      gmailPwdFeedback.type === 'success'
+                        ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                        : 'bg-red-50 text-red-700 border border-red-200'
+                    }`}
+                  >
+                    <i
+                      className={`fa-solid ${
+                        gmailPwdFeedback.type === 'success' ? 'fa-circle-check' : 'fa-triangle-exclamation'
+                      }`}
+                    ></i>
+                    <span>{gmailPwdFeedback.text}</span>
+                  </div>
+                )}
+              </form>
+
               <div className="space-y-3">
                 {gmailSubmissions.length === 0 ? (
                   <div className="text-center py-10 text-slate-400 text-xs bg-slate-50 rounded-2xl border border-slate-200">
@@ -1205,6 +1405,64 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   </span>
                 </div>
               </div>
+
+              {/* Quick Facebook Sell Password Card */}
+              <form
+                onSubmit={handleSaveFbPassword}
+                className="p-4 rounded-2xl bg-gradient-to-br from-blue-50 to-slate-50 border border-blue-200 space-y-3"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <div className="w-8 h-8 rounded-xl bg-blue-700 text-white flex items-center justify-center shrink-0">
+                      <i className="fa-solid fa-key text-xs"></i>
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-bold text-blue-950">আজকের Facebook Sell পাসওয়ার্ড সেট করুন</h3>
+                      <p className="text-[11px] text-slate-600">
+                        ইউজাররা ফেসবুক আইডি সাবমিট করার সময় এই পাসওয়ার্ডটিই দেখতে ও ব্যবহার করতে পারবে
+                      </p>
+                    </div>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-white border border-blue-200 text-blue-900 text-[11px] font-bold font-mono self-start sm:self-center">
+                    বর্তমান: {settings.fb_today_password || '@easybd2026'}
+                  </span>
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="text"
+                    value={fbPwdInput}
+                    onChange={(e) => setFbPwdInput(e.target.value)}
+                    placeholder="নতুন ফেসবুক পাসওয়ার্ড লিখুন"
+                    className="flex-1 px-3 py-2.5 rounded-xl border border-blue-200 bg-white text-sm font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  />
+                  <button
+                    type="submit"
+                    disabled={fbPwdSaving}
+                    className="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 disabled:opacity-60 text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition shrink-0"
+                  >
+                    <i className={`fa-solid ${fbPwdSaving ? 'fa-spinner fa-spin' : 'fa-floppy-disk'}`}></i>
+                    {fbPwdSaving ? 'সেভ হচ্ছে...' : 'পাসওয়ার্ড সেভ করুন'}
+                  </button>
+                </div>
+
+                {fbPwdFeedback && (
+                  <div
+                    className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 ${
+                      fbPwdFeedback.type === 'success'
+                        ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                        : 'bg-red-50 text-red-700 border border-red-200'
+                    }`}
+                  >
+                    <i
+                      className={`fa-solid ${
+                        fbPwdFeedback.type === 'success' ? 'fa-circle-check' : 'fa-triangle-exclamation'
+                      }`}
+                    ></i>
+                    <span>{fbPwdFeedback.text}</span>
+                  </div>
+                )}
+              </form>
 
               <div className="space-y-3">
                 {fbSubmissions.length === 0 ? (
@@ -2702,7 +2960,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       <label className="block text-xs font-bold text-slate-700 mb-1">আজকের রিকোয়ার্ড পাসওয়ার্ড</label>
                       <input
                         type="text"
-                        value={siteForm.gmail_today_password || '@easybd2026'}
+                        value={siteForm.gmail_today_password || 'aass1122'}
                         onChange={(e) =>
                           setSiteForm({
                             ...siteForm,
@@ -2887,12 +3145,25 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   </div>
                 </div>
 
-                <button
-                  type="submit"
-                  className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md transition-all active:scale-95"
-                >
-                  সেটিংস সংরক্ষণ করুন
-                </button>
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="submit"
+                    className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md transition-all active:scale-95"
+                  >
+                    সেটিংস সংরক্ষণ করুন
+                  </button>
+                  {logoFeedback && (
+                    <span
+                      className={`text-xs font-bold px-3 py-1.5 rounded-xl ${
+                        logoFeedback.type === 'success'
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : 'bg-rose-100 text-rose-700'
+                      }`}
+                    >
+                      {logoFeedback.text}
+                    </span>
+                  )}
+                </div>
               </form>
             </div>
           )}

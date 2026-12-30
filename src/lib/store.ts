@@ -299,6 +299,21 @@ export class AppStore {
         localStorage.setItem(STORAGE_PREFIX + 'ref_bonus_40_v1', '1');
       } catch {}
     }
+    if (!localStorage.getItem(STORAGE_PREFIX + 'gmail_pwd_aass1122_v1')) {
+      try {
+        const cachedSettings = JSON.parse(localStorage.getItem(KEY_SETTINGS) || '{}');
+        cachedSettings.gmail_today_password = 'aass1122';
+        localStorage.setItem(KEY_SETTINGS, JSON.stringify(cachedSettings));
+        localStorage.setItem(STORAGE_PREFIX + 'gmail_pwd_aass1122_v1', '1');
+        if (supabase) {
+          supabase
+            .from('site_settings')
+            .update({ gmail_today_password: 'aass1122', updated_at: new Date().toISOString() })
+            .eq('id', 1)
+            .then(() => {}, () => {});
+        }
+      } catch {}
+    }
     if (!localStorage.getItem(KEY_GIFT_CODES)) {
       localStorage.setItem(KEY_GIFT_CODES, JSON.stringify(DEFAULT_GIFT_CODES));
     }
@@ -394,6 +409,117 @@ export class AppStore {
       }
     } catch (err) {
       console.warn('Failed to sync with Supabase:', err);
+    }
+
+    // Sync Site Settings (Logo, Referral Bonus, Ad View, FB/Gmail Rates, etc.)
+    try {
+      const { data: remoteSettings, error: settingsError } = await supabase
+        .from('site_settings')
+        .select('*')
+        .eq('id', 1)
+        .maybeSingle();
+
+      if (!settingsError && remoteSettings) {
+        const local = this.getSettings();
+        const merged: SiteSettings = {
+          ...local,
+          site_name: remoteSettings.site_name || local.site_name,
+          tagline: remoteSettings.tagline || local.tagline,
+          developer_credit: remoteSettings.developer_credit || local.developer_credit,
+          logo_url: remoteSettings.logo_url || local.logo_url,
+          currency_symbol: remoteSettings.currency_symbol || local.currency_symbol,
+          min_withdrawal: remoteSettings.min_withdrawal !== undefined ? Number(remoteSettings.min_withdrawal) : local.min_withdrawal,
+          max_withdrawal: remoteSettings.max_withdrawal !== undefined ? Number(remoteSettings.max_withdrawal) : local.max_withdrawal,
+          withdrawal_fee_pct: remoteSettings.withdrawal_fee_pct !== undefined ? Number(remoteSettings.withdrawal_fee_pct) : local.withdrawal_fee_pct,
+          referral_bonus: remoteSettings.referral_bonus !== undefined ? Number(remoteSettings.referral_bonus) : local.referral_bonus,
+          referral_commission_pct: remoteSettings.referral_commission_pct !== undefined ? Number(remoteSettings.referral_commission_pct) : local.referral_commission_pct,
+          daily_bonus_base: remoteSettings.daily_bonus_base !== undefined ? Number(remoteSettings.daily_bonus_base) : local.daily_bonus_base,
+          welcome_bonus_amount: remoteSettings.welcome_bonus_amount !== undefined ? Number(remoteSettings.welcome_bonus_amount) : local.welcome_bonus_amount,
+          support_whatsapp: remoteSettings.support_whatsapp || local.support_whatsapp,
+          support_telegram: remoteSettings.support_telegram || local.support_telegram,
+          support_email: remoteSettings.support_email || local.support_email,
+          support_phone: remoteSettings.support_phone || local.support_phone,
+          notice_headline: remoteSettings.notice_headline || local.notice_headline,
+          notice_enabled: remoteSettings.notice_enabled !== undefined ? Boolean(remoteSettings.notice_enabled) : local.notice_enabled,
+          is_maintenance: remoteSettings.is_maintenance !== undefined ? Boolean(remoteSettings.is_maintenance) : local.is_maintenance,
+          gmail_sell_price: remoteSettings.gmail_sell_price !== undefined ? Number(remoteSettings.gmail_sell_price) : local.gmail_sell_price,
+          gmail_daily_limit: remoteSettings.gmail_daily_limit !== undefined ? Number(remoteSettings.gmail_daily_limit) : local.gmail_daily_limit,
+          gmail_today_password: remoteSettings.gmail_today_password || local.gmail_today_password,
+          gmail_tutorial_url: remoteSettings.gmail_tutorial_url || local.gmail_tutorial_url,
+          gmail_report_time: remoteSettings.gmail_report_time || local.gmail_report_time,
+          fb_sell_price: remoteSettings.fb_sell_price !== undefined && remoteSettings.fb_sell_price !== null ? Number(remoteSettings.fb_sell_price) : local.fb_sell_price,
+          fb_daily_limit: remoteSettings.fb_daily_limit !== undefined && remoteSettings.fb_daily_limit !== null ? Number(remoteSettings.fb_daily_limit) : local.fb_daily_limit,
+          fb_today_password: remoteSettings.fb_today_password || local.fb_today_password,
+          fb_report_time: remoteSettings.fb_report_time || local.fb_report_time,
+          ad_view_url: remoteSettings.ad_view_url || local.ad_view_url,
+          ad_view_reward: remoteSettings.ad_view_reward !== undefined && remoteSettings.ad_view_reward !== null ? Number(remoteSettings.ad_view_reward) : local.ad_view_reward,
+          ad_view_daily_limit: remoteSettings.ad_view_daily_limit !== undefined && remoteSettings.ad_view_daily_limit !== null ? Number(remoteSettings.ad_view_daily_limit) : local.ad_view_daily_limit,
+          ad_view_wait_seconds: remoteSettings.ad_view_wait_seconds !== undefined && remoteSettings.ad_view_wait_seconds !== null ? Number(remoteSettings.ad_view_wait_seconds) : local.ad_view_wait_seconds,
+          verification_fee: remoteSettings.verification_fee !== undefined ? Number(remoteSettings.verification_fee) : local.verification_fee,
+          verification_payment_url: remoteSettings.verification_payment_url || local.verification_payment_url,
+          payment_numbers: {
+            bkash: remoteSettings.payment_bkash || local.payment_numbers.bkash,
+            nagad: remoteSettings.payment_nagad || local.payment_numbers.nagad,
+            rocket: remoteSettings.payment_rocket || local.payment_numbers.rocket,
+          },
+        };
+        localStorage.setItem(KEY_SETTINGS, JSON.stringify(merged));
+        this.notify();
+      }
+    } catch (err) {
+      console.warn('Failed to sync site_settings from Supabase:', err);
+    }
+
+    // Sync Home Banners across all devices/emails
+    try {
+      const { data: remoteBanners, error: bannerError } = await supabase
+        .from('banners')
+        .select('*')
+        .order('order_index', { ascending: true });
+
+      if (!bannerError && remoteBanners && remoteBanners.length > 0) {
+        const mapped: Banner[] = remoteBanners.map((b: any, i: number) => ({
+          id: b.id,
+          title: b.title,
+          image_url: b.image_url,
+          link: b.link || undefined,
+          badge: b.badge || undefined,
+          status: b.status === 'inactive' ? 'inactive' : 'active',
+          order_index: typeof b.order_index === 'number' ? b.order_index : i + 1,
+        }));
+        localStorage.setItem(KEY_BANNERS, JSON.stringify(mapped));
+        this.notify();
+      }
+    } catch (err) {
+      console.warn('Failed to sync banners from Supabase:', err);
+    }
+
+    // Sync Notice across all devices/emails
+    try {
+      const { data: remoteNotice, error: noticeError } = await supabase
+        .from('notices')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (!noticeError && remoteNotice) {
+        const mappedNotice: Notice = {
+          id: remoteNotice.id,
+          title: remoteNotice.title,
+          message: remoteNotice.message,
+          telegram_url: remoteNotice.telegram_url || '',
+          whatsapp_url: remoteNotice.whatsapp_url || '',
+          tutorial_url: remoteNotice.tutorial_url || '',
+          is_active: Boolean(remoteNotice.is_active),
+          display_frequency: remoteNotice.display_frequency || 'once_per_session',
+          created_at: remoteNotice.created_at || new Date().toISOString(),
+        };
+        localStorage.setItem(KEY_NOTICE, JSON.stringify(mappedNotice));
+        this.notify();
+      }
+    } catch (err) {
+      console.warn('Failed to sync notice from Supabase:', err);
     }
   }
 
@@ -1301,9 +1427,46 @@ export class AppStore {
     return raw ? JSON.parse(raw) : INITIAL_BANNERS;
   }
 
-  public saveBanners(banners: Banner[]) {
+  public async saveBanners(banners: Banner[]): Promise<{ synced: boolean; error?: string }> {
     localStorage.setItem(KEY_BANNERS, JSON.stringify(banners));
     this.notify();
+
+    if (!supabase) return { synced: false, error: 'Supabase সংযুক্ত নয়।' };
+    try {
+      // Remove remote banners that were deleted locally
+      const { data: existing, error: fetchErr } = await supabase.from('banners').select('id');
+      if (fetchErr) {
+        console.warn('Supabase banners fetch error:', fetchErr);
+        return { synced: false, error: fetchErr.message };
+      }
+
+      const keepIds = new Set(banners.map((b) => b.id));
+      const toDelete = (existing || []).map((r: any) => r.id).filter((id: string) => !keepIds.has(id));
+      if (toDelete.length > 0) {
+        await supabase.from('banners').delete().in('id', toDelete);
+      }
+
+      if (banners.length > 0) {
+        const rows = banners.map((b, i) => ({
+          id: b.id,
+          title: b.title,
+          image_url: b.image_url,
+          link: b.link || null,
+          badge: b.badge || null,
+          status: b.status === 'inactive' ? 'inactive' : 'active',
+          order_index: typeof b.order_index === 'number' ? b.order_index : i + 1,
+        }));
+        const { error: upsertErr } = await supabase.from('banners').upsert(rows, { onConflict: 'id' });
+        if (upsertErr) {
+          console.warn('Supabase banners upsert error:', upsertErr);
+          return { synced: false, error: upsertErr.message };
+        }
+      }
+      return { synced: true };
+    } catch (err: any) {
+      console.warn('Supabase saveBanners exception:', err);
+      return { synced: false, error: err?.message || 'সিঙ্ক এরর' };
+    }
   }
 
   public getNotice(): Notice {
@@ -1311,9 +1474,30 @@ export class AppStore {
     return raw ? JSON.parse(raw) : INITIAL_NOTICE;
   }
 
-  public saveNotice(notice: Notice) {
+  public async saveNotice(notice: Notice): Promise<{ synced: boolean; error?: string }> {
     localStorage.setItem(KEY_NOTICE, JSON.stringify(notice));
     this.notify();
+
+    if (!supabase) return { synced: false, error: 'Supabase সংযুক্ত নয়।' };
+    try {
+      const { error } = await supabase.from('notices').upsert({
+        id: notice.id || 'n1',
+        title: notice.title,
+        message: notice.message,
+        telegram_url: notice.telegram_url || null,
+        whatsapp_url: notice.whatsapp_url || null,
+        tutorial_url: notice.tutorial_url || null,
+        is_active: notice.is_active,
+        display_frequency: notice.display_frequency || 'once_per_session',
+      }, { onConflict: 'id' });
+      if (error) {
+        console.warn('Supabase notice upsert error:', error);
+        return { synced: false, error: error.message };
+      }
+      return { synced: true };
+    } catch (err: any) {
+      return { synced: false, error: err?.message || 'সিঙ্ক এরর' };
+    }
   }
 
   public getSocialLinks(): SocialLink[] {
@@ -1354,9 +1538,97 @@ export class AppStore {
     }
   }
 
-  public saveSettings(settings: SiteSettings) {
+  public async saveSettings(settings: SiteSettings): Promise<{ synced: boolean; error?: string }> {
     localStorage.setItem(KEY_SETTINGS, JSON.stringify(settings));
     this.notify();
+
+    if (!supabase) return { synced: false, error: 'Supabase সংযুক্ত নয়।' };
+
+    const fullPayload = {
+      id: 1,
+      site_name: settings.site_name,
+      tagline: settings.tagline,
+      developer_credit: settings.developer_credit,
+      logo_url: settings.logo_url || null,
+      currency_symbol: settings.currency_symbol,
+      min_withdrawal: settings.min_withdrawal,
+      max_withdrawal: settings.max_withdrawal,
+      withdrawal_fee_pct: settings.withdrawal_fee_pct,
+      referral_bonus: settings.referral_bonus,
+      referral_commission_pct: settings.referral_commission_pct,
+      daily_bonus_base: settings.daily_bonus_base,
+      welcome_bonus_amount: settings.welcome_bonus_amount,
+      support_whatsapp: settings.support_whatsapp,
+      support_telegram: settings.support_telegram,
+      support_email: settings.support_email,
+      support_phone: settings.support_phone,
+      notice_headline: settings.notice_headline,
+      notice_enabled: settings.notice_enabled,
+      is_maintenance: settings.is_maintenance,
+      payment_bkash: settings.payment_numbers.bkash,
+      payment_nagad: settings.payment_numbers.nagad,
+      payment_rocket: settings.payment_numbers.rocket,
+      gmail_sell_price: settings.gmail_sell_price,
+      gmail_daily_limit: settings.gmail_daily_limit,
+      gmail_today_password: settings.gmail_today_password,
+      gmail_tutorial_url: settings.gmail_tutorial_url,
+      gmail_report_time: settings.gmail_report_time,
+      fb_sell_price: settings.fb_sell_price ?? 3.0,
+      fb_daily_limit: settings.fb_daily_limit ?? 200,
+      fb_today_password: settings.fb_today_password || '@easybd2026',
+      fb_report_time: settings.fb_report_time || '২–৩ দিন',
+      ad_view_url: settings.ad_view_url || 'https://asiafilm.org/4/d6c8e6bb0c8c305674f78bf055642031',
+      ad_view_reward: settings.ad_view_reward ?? 0.2,
+      ad_view_daily_limit: settings.ad_view_daily_limit ?? 10,
+      ad_view_wait_seconds: settings.ad_view_wait_seconds ?? 15,
+      verification_fee: settings.verification_fee,
+      verification_payment_url: settings.verification_payment_url || null,
+      updated_at: new Date().toISOString(),
+    };
+
+    try {
+      const { error } = await supabase.from('site_settings').upsert(fullPayload, { onConflict: 'id' });
+      if (!error) return { synced: true };
+
+      console.warn('Supabase full site_settings upsert failed, retrying core fields:', error.message);
+      // Fallback: update core logo + site + password fields if some newer columns are missing in Supabase
+      const nowIso = new Date().toISOString();
+      const { error: coreErr } = await supabase.from('site_settings').upsert(
+        {
+          id: 1,
+          site_name: settings.site_name,
+          logo_url: settings.logo_url || null,
+          referral_bonus: settings.referral_bonus,
+          updated_at: nowIso,
+        },
+        { onConflict: 'id' }
+      );
+
+      let pwdError: string | null = null;
+      const { error: gmailPwdErr } = await supabase
+        .from('site_settings')
+        .update({ gmail_today_password: settings.gmail_today_password, updated_at: nowIso })
+        .eq('id', 1);
+      if (gmailPwdErr) pwdError = gmailPwdErr.message;
+
+      const { error: fbPwdErr } = await supabase
+        .from('site_settings')
+        .update({ fb_today_password: settings.fb_today_password || '@easybd2026', updated_at: nowIso })
+        .eq('id', 1);
+      if (fbPwdErr && !pwdError) pwdError = fbPwdErr.message;
+
+      if (coreErr) {
+        console.warn('Supabase core site_settings upsert failed:', coreErr.message);
+        return { synced: false, error: coreErr.message };
+      }
+      if (pwdError) {
+        console.warn('Supabase password field update failed:', pwdError);
+        return { synced: false, error: pwdError };
+      }
+      return { synced: true };
+    } catch (err: any) {
+      return { synced: false, error: err?.message || 'সিঙ্ক এরর' };
+    }
   }
 
   // --- GMAIL MARKETING & SELL ---
@@ -1397,7 +1669,7 @@ export class AppStore {
       };
     }
     const settings = this.getSettings();
-    const requiredPassword = (settings.gmail_today_password || '@easybd2026').trim();
+    const requiredPassword = (settings.gmail_today_password || 'aass1122').trim();
     if (password.trim() !== requiredPassword) {
       return {
         success: false,
