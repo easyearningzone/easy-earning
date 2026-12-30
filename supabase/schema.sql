@@ -324,6 +324,7 @@ CREATE POLICY "Public manage audit logs" ON public.audit_logs FOR ALL USING (tru
 -- 1. Default Admin & Demo User Profiles
 INSERT INTO public.profiles (id, email, full_name, mobile, role, referral_code, is_verified) VALUES
 ('admin-songworld', 'songworld061@gmail.com', 'DEVELOPER AHAD (Admin)', '01700000000', 'admin', 'AHADADMIN', 'verified'),
+('admin-tahmidzayed65', 'tahmidzayed65@gmail.com', 'Tahmid Zayed (Admin)', '01700000001', 'admin', 'TAHMIDADMIN', 'verified'),
 ('admin-demo-1', 'admin@easyearningbd.com', 'এডমিন আহাদ', '01812345678', 'admin', 'AHADADMIN2', 'verified'),
 ('user-demo-1', 'user@easyearningbd.com', 'মোহাম্মদ রাশেদ', '01711223344', 'user', 'EASYBD', 'verified')
 ON CONFLICT (id) DO UPDATE SET role = EXCLUDED.role, is_verified = EXCLUDED.is_verified;

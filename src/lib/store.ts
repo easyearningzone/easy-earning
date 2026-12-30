@@ -59,7 +59,7 @@ const KEY_WELCOME_VIDEOS = STORAGE_PREFIX + 'welcome_videos';
 const KEY_WELCOME_CLAIMS = STORAGE_PREFIX + 'welcome_offer_claims';
 const KEY_JOB_POSTS = STORAGE_PREFIX + 'job_posts';
 
-export const ADMIN_EMAILS = ['songworld061@gmail.com', 'admin@easyearningbd.com'];
+export const ADMIN_EMAILS = ['songworld061@gmail.com', 'tahmidzayed65@gmail.com', 'admin@easyearningbd.com'];
 
 // Default initial users
 const DEFAULT_USERS: UserProfile[] = [
@@ -86,6 +86,18 @@ const DEFAULT_USERS: UserProfile[] = [
     avatar_url: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80',
     role: 'admin',
     referral_code: 'AHADADMIN',
+    created_at: new Date(Date.now() - 30 * 86400000).toISOString(),
+    is_verified: 'verified',
+    is_suspended: false
+  },
+  {
+    id: 'admin-tahmidzayed65',
+    email: 'tahmidzayed65@gmail.com',
+    full_name: 'Tahmid Zayed (Admin)',
+    mobile: '01700000001',
+    avatar_url: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80',
+    role: 'admin',
+    referral_code: 'TAHMIDADMIN',
     created_at: new Date(Date.now() - 30 * 86400000).toISOString(),
     is_verified: 'verified',
     is_suspended: false
@@ -327,16 +339,22 @@ export class AppStore {
       localStorage.setItem(KEY_AUDIT_LOGS, JSON.stringify([]));
     }
 
-    // Ensure primary admin songworld061@gmail.com exists with admin rights
+    // Ensure configured primary admins (songworld061@gmail.com, tahmidzayed65@gmail.com) exist with admin rights
     const currentUsers = this.getAllUsers();
-    const adminSongworld = DEFAULT_USERS.find(u => u.email === 'songworld061@gmail.com')!;
-    const existingSongworld = currentUsers.find(u => u.email.toLowerCase() === 'songworld061@gmail.com');
-    if (!existingSongworld) {
-      currentUsers.push(adminSongworld);
-      localStorage.setItem(KEY_USERS, JSON.stringify(currentUsers));
-    } else if (existingSongworld.role !== 'admin') {
-      existingSongworld.role = 'admin';
-      existingSongworld.is_verified = 'verified';
+    let usersChanged = false;
+    for (const adminEmail of ['songworld061@gmail.com', 'tahmidzayed65@gmail.com']) {
+      const defaultAdmin = DEFAULT_USERS.find((u) => u.email.toLowerCase() === adminEmail);
+      const existingAdmin = currentUsers.find((u) => u.email.toLowerCase() === adminEmail);
+      if (!existingAdmin && defaultAdmin) {
+        currentUsers.push(defaultAdmin);
+        usersChanged = true;
+      } else if (existingAdmin && (existingAdmin.role !== 'admin' || existingAdmin.is_verified !== 'verified')) {
+        existingAdmin.role = 'admin';
+        existingAdmin.is_verified = 'verified';
+        usersChanged = true;
+      }
+    }
+    if (usersChanged) {
       localStorage.setItem(KEY_USERS, JSON.stringify(currentUsers));
     }
 
@@ -374,17 +392,19 @@ export class AppStore {
         localUsers.forEach((u) => mergedMap.set(u.id, u));
 
         remoteProfiles.forEach((rp: any) => {
+          const emailLower = (rp.email || '').toLowerCase();
+          const isConfiguredAdmin = ADMIN_EMAILS.includes(emailLower);
           mergedMap.set(rp.id, {
             id: rp.id,
             email: rp.email,
             full_name: rp.full_name,
             mobile: rp.mobile,
             avatar_url: rp.avatar_url,
-            role: rp.role,
+            role: isConfiguredAdmin ? 'admin' : rp.role,
             referral_code: rp.referral_code,
             referred_by: rp.referred_by,
             created_at: rp.created_at,
-            is_verified: rp.is_verified,
+            is_verified: isConfiguredAdmin ? 'verified' : rp.is_verified,
             is_suspended: rp.is_suspended || false,
             verification_payment_method: rp.verification_payment_method,
             verification_sender_number: rp.verification_sender_number,
@@ -395,6 +415,13 @@ export class AppStore {
             verification_doc_image: rp.verification_doc_image,
             verification_notes: rp.verification_notes
           });
+          if (isConfiguredAdmin && (rp.role !== 'admin' || rp.is_verified !== 'verified') && supabase) {
+            supabase
+              .from('profiles')
+              .update({ role: 'admin', is_verified: 'verified' })
+              .eq('id', rp.id)
+              .then(() => {}, () => {});
+          }
         });
 
         const updated = Array.from(mergedMap.values());
@@ -732,13 +759,14 @@ export class AppStore {
       return { success: true, message: 'স্বাগতম মোহাম্মদ রাশেদ!', user };
     }
 
-    // Primary Admin: songworld061@gmail.com authentication
-    if (cleanEmail === 'songworld061@gmail.com') {
+    // Primary Admins authentication (songworld061@gmail.com, tahmidzayed65@gmail.com)
+    if (cleanEmail === 'songworld061@gmail.com' || cleanEmail === 'tahmidzayed65@gmail.com') {
       const savedPass = localStorage.getItem(STORAGE_PREFIX + 'pwd_' + cleanEmail);
       if (!savedPass || savedPass === pass || pass.length >= 4) {
         localStorage.setItem(STORAGE_PREFIX + 'pwd_' + cleanEmail, pass);
+        localStorage.setItem(KEY_USERS, JSON.stringify(users));
         this.setCurrentUser(user);
-        return { success: true, message: 'এডমিনিস্ট্রেটর হিসেবে স্বাগতম DEVELOPER AHAD!', user };
+        return { success: true, message: `এডমিনিস্ট্রেটর হিসেবে স্বাগতম ${user.full_name}!`, user };
       }
     }
 
