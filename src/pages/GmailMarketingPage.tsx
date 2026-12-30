@@ -4,6 +4,9 @@ import { AuthGuard } from '../components/layout/AuthGuard';
 import { store } from '../lib/store';
 
 export const GmailMarketingPage: React.FC = () => {
+  const [, setTick] = useState(0);
+  React.useEffect(() => store.subscribe(() => setTick((t) => t + 1)), []);
+
   const user = store.getCurrentUser();
   const settings = store.getSettings();
 
@@ -13,7 +16,7 @@ export const GmailMarketingPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState<{ success: boolean; message: string } | null>(null);
 
-  const todayPassword = settings.gmail_today_password || 'aass1122';
+  const todayPassword = settings.gmail_today_password || '@first212';
   const price = settings.gmail_sell_price || 14.0;
   const limit = settings.gmail_daily_limit || 1000;
   const reportTime = settings.gmail_report_time || '২-৩ দিন';

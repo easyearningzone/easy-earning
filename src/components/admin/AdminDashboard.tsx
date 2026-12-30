@@ -297,7 +297,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [confirmDeleteBannerId, setConfirmDeleteBannerId] = useState<string | null>(null);
 
   // Quick Gmail & FB password manager state
-  const [gmailPwdInput, setGmailPwdInput] = useState<string>(settings.gmail_today_password || 'aass1122');
+  const [gmailPwdInput, setGmailPwdInput] = useState<string>(settings.gmail_today_password || '@first212');
   const [gmailPwdSaving, setGmailPwdSaving] = useState(false);
   const [gmailPwdFeedback, setGmailPwdFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
@@ -310,7 +310,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   }, [settings.logo_url]);
 
   useEffect(() => {
-    setGmailPwdInput(settings.gmail_today_password || 'aass1122');
+    setGmailPwdInput(settings.gmail_today_password || '@first212');
   }, [settings.gmail_today_password]);
 
   useEffect(() => {
@@ -1220,7 +1220,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     </div>
                   </div>
                   <span className="px-2.5 py-1 rounded-full bg-white border border-blue-200 text-blue-900 text-[11px] font-bold font-mono self-start sm:self-center">
-                    বর্তমান: {settings.gmail_today_password || 'aass1122'}
+                    বর্তমান: {settings.gmail_today_password || '@first212'}
                   </span>
                 </div>
 
@@ -1229,7 +1229,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     type="text"
                     value={gmailPwdInput}
                     onChange={(e) => setGmailPwdInput(e.target.value)}
-                    placeholder="নতুন জিমেইল পাসওয়ার্ড লিখুন (যেমন: aass1122)"
+                    placeholder="নতুন জিমেইল পাসওয়ার্ড লিখুন (যেমন: @first212)"
                     className="flex-1 px-3 py-2.5 rounded-xl border border-blue-200 bg-white text-sm font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
                   <button
@@ -2960,7 +2960,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       <label className="block text-xs font-bold text-slate-700 mb-1">আজকের রিকোয়ার্ড পাসওয়ার্ড</label>
                       <input
                         type="text"
-                        value={siteForm.gmail_today_password || 'aass1122'}
+                        value={siteForm.gmail_today_password || '@first212'}
                         onChange={(e) =>
                           setSiteForm({
                             ...siteForm,

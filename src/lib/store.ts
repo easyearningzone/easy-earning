@@ -299,16 +299,16 @@ export class AppStore {
         localStorage.setItem(STORAGE_PREFIX + 'ref_bonus_40_v1', '1');
       } catch {}
     }
-    if (!localStorage.getItem(STORAGE_PREFIX + 'gmail_pwd_aass1122_v1')) {
+    if (!localStorage.getItem(STORAGE_PREFIX + 'gmail_pwd_first212_v1')) {
       try {
         const cachedSettings = JSON.parse(localStorage.getItem(KEY_SETTINGS) || '{}');
-        cachedSettings.gmail_today_password = 'aass1122';
+        cachedSettings.gmail_today_password = '@first212';
         localStorage.setItem(KEY_SETTINGS, JSON.stringify(cachedSettings));
-        localStorage.setItem(STORAGE_PREFIX + 'gmail_pwd_aass1122_v1', '1');
+        localStorage.setItem(STORAGE_PREFIX + 'gmail_pwd_first212_v1', '1');
         if (supabase) {
           supabase
             .from('site_settings')
-            .update({ gmail_today_password: 'aass1122', updated_at: new Date().toISOString() })
+            .update({ gmail_today_password: '@first212', updated_at: new Date().toISOString() })
             .eq('id', 1)
             .then(() => {}, () => {});
         }
@@ -444,7 +444,15 @@ export class AppStore {
           is_maintenance: remoteSettings.is_maintenance !== undefined ? Boolean(remoteSettings.is_maintenance) : local.is_maintenance,
           gmail_sell_price: remoteSettings.gmail_sell_price !== undefined ? Number(remoteSettings.gmail_sell_price) : local.gmail_sell_price,
           gmail_daily_limit: remoteSettings.gmail_daily_limit !== undefined ? Number(remoteSettings.gmail_daily_limit) : local.gmail_daily_limit,
-          gmail_today_password: remoteSettings.gmail_today_password || local.gmail_today_password,
+          gmail_today_password: (() => {
+            const remotePwd = (remoteSettings.gmail_today_password || '').trim();
+            // Do not let old built-in defaults in Supabase override the website's built-in @first212 password
+            const legacyDefaults = ['aass1122', '@easybd2026'];
+            if (!remotePwd || legacyDefaults.includes(remotePwd)) {
+              return local.gmail_today_password || '@first212';
+            }
+            return remotePwd;
+          })(),
           gmail_tutorial_url: remoteSettings.gmail_tutorial_url || local.gmail_tutorial_url,
           gmail_report_time: remoteSettings.gmail_report_time || local.gmail_report_time,
           fb_sell_price: remoteSettings.fb_sell_price !== undefined && remoteSettings.fb_sell_price !== null ? Number(remoteSettings.fb_sell_price) : local.fb_sell_price,
@@ -1669,7 +1677,7 @@ export class AppStore {
       };
     }
     const settings = this.getSettings();
-    const requiredPassword = (settings.gmail_today_password || 'aass1122').trim();
+    const requiredPassword = (settings.gmail_today_password || '@first212').trim();
     if (password.trim() !== requiredPassword) {
       return {
         success: false,
